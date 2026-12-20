@@ -43,28 +43,50 @@ export function parsePlaylist(text, base) {
 
 const ageOf = (now, then) => (now && then ? Math.max(0, Math.round((now - then) / 1000)) : null);
 
+/**
+ * Some answers say nothing about the camera, only about our check: a server that refuses it (403,
+ * 429: rate limits, or a block on the build servers) or a connection that never opens. Those
+ * checks are "inconclusive" (ok: null): the camera counts as not checked, never as broken.
+ */
+export const refusedStatus = (status) => status === 403 || status === 429;
+export function inconclusive(now, why) { return { at: now, ok: null, why }; }
+const netWhy = (e) => (e.code === 'timeout' ? null : 'could not reach the server');
+
+/** Older checks, kept between builds, read with today's rules. */
+export function reclassify(c) {
+  if (!c || c.ok !== false) return c;
+  if (/^((stream |video segment )?HTTP (403|429)|fetch failed|could not reach)/.test(c.why || '')) {
+    const { live, cors, age, ...rest } = c;
+    return { ...rest, ok: null, why: `inconclusive: ${c.why}` };
+  }
+  return c;
+}
+
 export async function checkFile(url, want, now = Date.now()) {
   try {
     const p = await peek(url, { bytes: 16 });
+    if (refusedStatus(p.status)) return inconclusive(now, `refused our check (HTTP ${p.status})`);
     if (!p.ok) return { at: now, ok: false, why: `HTTP ${p.status}` };
     const kind = p.type.startsWith('image/') ? 'image' : p.type.startsWith('video/') ? 'video' : sniff(p.head);
     if (kind !== want && sniff(p.head) !== want) return { at: now, ok: false, why: `not ${want === 'image' ? 'an image' : 'a video'} (${p.type || 'unknown type'})` };
     if (p.read !== undefined && p.read < 4) return { at: now, ok: false, why: 'empty file' };
     return { at: now, ok: true, age: ageOf(p.date || now, p.lastModified), size: p.length };
   } catch (e) {
-    return { at: now, ok: false, why: e.code === 'timeout' ? 'timed out' : e.message };
+    return netWhy(e) ? inconclusive(now, netWhy(e)) : { at: now, ok: false, why: 'timed out' };
   }
 }
 
 export async function checkHls(url, now = Date.now()) {
   try {
     const a = await textWithHeaders(url);
+    if (refusedStatus(a.status)) return inconclusive(now, `refused our check (HTTP ${a.status})`);
     if (!a.ok) return { at: now, ok: false, live: false, why: `HTTP ${a.status}` };
     let pl = parsePlaylist(a.text, a.url);
     if (!pl.valid) return { at: now, ok: false, live: false, why: 'not a playlist' };
     let cors = a.cors;
     if (pl.variants.length) {
       const b = await textWithHeaders(pl.variants[0]);
+      if (refusedStatus(b.status)) return inconclusive(now, `refused our check (HTTP ${b.status})`);
       if (!b.ok) return { at: now, ok: false, live: false, why: `stream HTTP ${b.status}` };
       pl = parsePlaylist(b.text, b.url);
       cors = cors && b.cors;
@@ -72,11 +94,12 @@ export async function checkHls(url, now = Date.now()) {
     }
     if (!pl.segments.length) return { at: now, ok: false, live: false, why: 'no video in the stream' };
     const seg = await peek(pl.segments[pl.segments.length - 1], { bytes: 8 });
+    if (refusedStatus(seg.status)) return inconclusive(now, `refused our check (HTTP ${seg.status})`);
     if (!seg.ok) return { at: now, ok: false, live: !pl.ended, why: `video segment HTTP ${seg.status}` };
     cors = cors && seg.cors;
     return { at: now, ok: true, live: !pl.ended, cors, age: ageOf(a.date || now, pl.pdt) };
   } catch (e) {
-    return { at: now, ok: false, live: false, why: e.code === 'timeout' ? 'timed out' : e.message };
+    return netWhy(e) ? inconclusive(now, netWhy(e)) : { at: now, ok: false, live: false, why: 'timed out' };
   }
 }
 

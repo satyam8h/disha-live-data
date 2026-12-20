@@ -42,6 +42,12 @@ npm test                 # the builder's tests, no network needed
 node builder/run.mjs     # build into _site/ (FULL_CHECK=1 checks every camera)
 ```
 
+Each build checks 250 cameras per source, so every camera is checked within 2 days without bursts.
+A full check (the "Check every camera" box when running the workflow by hand) sends thousands of
+requests in under an hour; use it rarely. On 20 Dec 2026 a third full check in one day made
+Caltrans's stream server refuse checks (HTTP 403) and DriveBC drop connections. Refused checks now
+count as "not checked", never as broken, and those two servers get fewer requests at a time.
+
 ## Adding an official stream
 
 Add it to `sources/youtube.json` with the channel id, the position, and `official`: a page of the

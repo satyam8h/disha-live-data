@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { normalize, mediaKey, compass } from '../builder/lib/record.mjs';
 import { dedupe } from '../builder/lib/dedupe.mjs';
 import { cellOf, buildTiles, forTile } from '../builder/lib/tiles.mjs';
-import { parsePlaylist, sniff, pickForCheck } from '../builder/lib/check.mjs';
+import { parsePlaylist, sniff, pickForCheck, reclassify, refusedStatus } from '../builder/lib/check.mjs';
 import { classify, staleAfter } from '../builder/lib/report.mjs';
 import { corsAllowed } from '../builder/lib/net.mjs';
 import * as fx from './fixtures.mjs';
@@ -114,6 +114,23 @@ test('classify: only what was seen working counts, photos are never live', () =>
   assert.equal(classify(yt, { at: ago(1), ok: true, live: null }, now), 'untested');
   assert.equal(classify(yt, { at: ago(1), ok: true, live: true }, now), 'live');
   assert.equal(staleAfter({ every: 2400 }), 7200);
+  // a refused check says nothing about the camera
+  assert.equal(classify(photo, { at: ago(1), ok: null, why: 'refused our check (HTTP 403)' }, now), 'untested');
+  assert.equal(classify(stream, { at: ago(1), ok: null, why: 'refused our check (HTTP 403)', photo: { ok: true, age: 30 } }, now), 'photo');
+  assert.equal(classify(stream, { at: ago(1), ok: null, why: 'could not reach the server' }, now), 'untested');
+});
+
+test('refusals and dropped connections from older builds are read as inconclusive', () => {
+  assert.equal(refusedStatus(403), true);
+  assert.equal(refusedStatus(429), true);
+  assert.equal(refusedStatus(404), false);
+  assert.deepEqual(reclassify({ at: 1, ok: false, live: false, why: 'HTTP 403', photo: { ok: true } }), { at: 1, ok: null, why: 'inconclusive: HTTP 403', photo: { ok: true } });
+  assert.equal(reclassify({ at: 1, ok: false, why: 'stream HTTP 403' }).ok, null);
+  assert.equal(reclassify({ at: 1, ok: false, why: 'video segment HTTP 429' }).ok, null);
+  assert.equal(reclassify({ at: 1, ok: false, why: 'fetch failed' }).ok, null);
+  assert.equal(reclassify({ at: 1, ok: false, why: 'HTTP 404' }).ok, false);
+  assert.equal(reclassify({ at: 1, ok: false, why: 'timed out' }).ok, false);
+  assert.equal(reclassify({ at: 1, ok: true }).ok, true);
 });
 
 test('cors: only an open or Disha-specific answer counts', () => {

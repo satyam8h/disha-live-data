@@ -14,16 +14,18 @@ export const staleAfter = (rec) => Math.max(3600, 3 * (rec.every || 600));
  */
 export function classify(rec, check, now) {
   if (rec.kind === 'page') return 'external';
-  if (!check || !check.at || now - check.at > RECENT_MS || check.ok == null) return 'untested';
+  if (!check || !check.at || now - check.at > RECENT_MS) return 'untested';
   const v = rec.views[0] || {};
   if (v.hls || v.yt) {
     if (check.ok && check.live === true) return 'live';
     if (v.yt && check.ok && check.live == null) return 'untested'; // embeddable, but live not checked
     const p = check.photo;
     if (p && p.ok) return Number.isFinite(p.age) && p.age > staleAfter(rec) ? 'stale' : 'photo';
+    if (check.ok == null) return 'untested'; // the server refused the check: nothing known
     if (check.ok && check.live === false) return 'stale';
     return 'failing';
   }
+  if (check.ok == null) return 'untested';
   if (!check.ok) return 'failing';
   if (Number.isFinite(check.age) && check.age > staleAfter(rec)) return 'stale';
   return v.vid ? 'clip' : 'photo';
@@ -66,7 +68,7 @@ export function buildReport({ generated, build, records, status, sources, dupes,
       external: 'Only an official page to open; nothing plays inside Disha.',
       stale: 'Loaded, but older than allowed, or a stream that had ended.',
       failing: 'Did not load when last checked.',
-      untested: 'Not checked in the last 48 hours (checks are spread over builds), or a YouTube stream whose live state needs the API key.',
+      untested: 'Not checked in the last 48 hours (checks are spread over builds), a check the camera\'s server refused (rate limits, or a block on the build servers: this says nothing about the camera), or a YouTube stream whose live state needs the API key.',
       providerOff: 'Cameras the provider itself marks as off, removed or out of service; left out of the app.',
     },
     totals: {

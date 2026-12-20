@@ -16,7 +16,7 @@ import path from 'node:path';
 import { getJSON, getText, request } from './lib/net.mjs';
 import { normalize } from './lib/record.mjs';
 import { dedupe } from './lib/dedupe.mjs';
-import { pickForCheck, runChecks } from './lib/check.mjs';
+import { pickForCheck, runChecks, reclassify } from './lib/check.mjs';
 import { buildTiles } from './lib/tiles.mjs';
 import { buildReport } from './lib/report.mjs';
 import { renderPage } from './lib/page.mjs';
@@ -48,7 +48,8 @@ export async function build(env = process.env) {
   const BUDGET = Number(env.CHECK_BUDGET || 250);
   const ONLY = env.ONLY ? new Set(env.ONLY.split(',').map((s) => s.trim())) : null;
 
-  const prevStatus = readJSON(path.join(CARRY, 'status.json'), {});
+  const prevStatus = {};
+  for (const [id, c] of Object.entries(readJSON(path.join(CARRY, 'status.json'), {}))) prevStatus[id] = reclassify(c);
   const ctx = { getJSON, getText, request, env, now, log };
 
   const sources = [], all = [], invalid = [], skipped = [];
@@ -101,7 +102,13 @@ export async function build(env = process.env) {
   const keptIds = new Set(kept.map((r) => r.id));
   const status = {};
   for (const [id, c] of Object.entries(prevStatus)) if (keptIds.has(id) || now - (c?.at || 0) < KEEP_CHECK_MS) status[id] = c;
-  Object.assign(status, fresh, adapterChecks);
+  // An inconclusive check (the server refused it) does not replace a real answer from the last 2 days.
+  for (const [id, c] of Object.entries(fresh)) {
+    const prev = status[id];
+    if (c.ok == null && prev && prev.ok != null && now - prev.at < KEEP_LIST_MS) continue;
+    status[id] = c;
+  }
+  Object.assign(status, adapterChecks);
   writeJSON(path.join(CARRY, 'status.json'), status);
 
   // ---- the site ----

@@ -28,6 +28,7 @@ function fakeFetch(overrides = {}) {
     if (u.pathname.endsWith('.mp4')) return body(fx.MP4, 'video/mp4', 200, { 'last-modified': new Date('2026-12-20T16:58:00Z').toUTCString() });
     if (/\.jpe?g$/i.test(u.pathname)) {
       if (u.pathname.includes('H210F')) return body('<html>down</html>', 'text/html', 503);
+      if (u.pathname.includes('C0155500')) return body('<html>slow down</html>', 'text/html', 429);
       return body(fx.JPEG, 'image/jpeg', 200, { 'last-modified': new Date(u.host === 'www.drivebc.ca' ? '2026-12-20T12:00:00Z' : '2026-12-20T16:55:00Z').toUTCString() });
     }
     return body('not found', 'text/plain', 404);
@@ -68,10 +69,10 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   assert.equal(t.verified.liveAlsoPlayableWithHlsJs, 1);
   assert.equal(t.verified.liveWithWorkingPhoto, 1);
   assert.equal(t.verified.clip, 1, 'the TfL clip');
-  assert.equal(t.verified.photo, 2 + 1 + 1, 'two Finnish, one Hong Kong, one Caltrans still');
+  assert.equal(t.verified.photo, 1 + 1 + 1, 'one Finnish, one Hong Kong, one Caltrans still');
   assert.equal(t.failing, 1, 'the Hong Kong camera answering 503');
   assert.equal(t.stale, 1, 'the DriveBC photo five hours old');
-  assert.equal(t.untested, 1, 'the YouTube stream: live needs the API key');
+  assert.equal(t.untested, 2, 'the YouTube stream (live needs the API key) and the Finnish camera whose server refused the check (429)');
   assert.equal(t.providerOff, 1 + 1 + 1 + 1, 'fi removed, tfl unavailable, caltrans out of service, bc off');
   assert.deepEqual(t.countries, ['CA', 'FI', 'GB', 'HK', 'IN', 'US']);
   assert.equal(t.india, 1);
@@ -82,6 +83,17 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   // every request said who we are; Digitraffic got its own header
   assert.ok(fake.seen.every((r) => /DishaLive/.test(r.headers['user-agent'])));
   assert.ok(fake.seen.filter((r) => r.url.includes('digitraffic')).every((r) => r.headers['digitraffic-user']));
+});
+
+test('build: a refused check does not replace a real answer from the last two days', async () => {
+  const out = tmp(), carry = tmp();
+  await withFetch(fakeFetch(), () => build({ OUT_DIR: out, CARRY_DIR: carry, FULL_CHECK: '1' }));
+  const before = JSON.parse(fs.readFileSync(path.join(carry, 'status.json'), 'utf8'))['fi:C01503'];
+  assert.equal(before.ok, true);
+  const refuse = { 'https://weathercam.digitraffic.fi/C0150301.jpg': () => new Response('no', { status: 403 }) };
+  await withFetch(fakeFetch(refuse), () => build({ OUT_DIR: out, CARRY_DIR: carry, FULL_CHECK: '1' }));
+  const after = JSON.parse(fs.readFileSync(path.join(carry, 'status.json'), 'utf8'))['fi:C01503'];
+  assert.deepEqual(after, before);
 });
 
 test('build: a source that fails falls back to its last list, and checks carry over', async () => {

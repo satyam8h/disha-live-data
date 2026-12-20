@@ -6,6 +6,10 @@ export const ORIGIN = 'https://satyam8h.github.io';
 
 const perHost = new Map(); // host -> { active, queue }
 const MAX_PER_HOST = Number(process.env.MAX_PER_HOST || 4);
+// Servers that refused checks when asked faster (20 Dec 2026): Caltrans's stream server answered
+// 403 and DriveBC dropped connections during a check of every camera. They get fewer at a time.
+const HOST_CAPS = { 'wzmedia.dot.ca.gov': 2, 'www.drivebc.ca': 2 };
+const capOf = (host) => Math.min(MAX_PER_HOST, HOST_CAPS[host] || MAX_PER_HOST);
 
 function slot(host) {
   let s = perHost.get(host);
@@ -15,7 +19,7 @@ function slot(host) {
 
 async function acquire(host) {
   const s = slot(host);
-  if (s.active < MAX_PER_HOST) { s.active++; return; }
+  if (s.active < capOf(host)) { s.active++; return; }
   await new Promise((resolve) => s.queue.push(resolve));
   s.active++;
 }
