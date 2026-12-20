@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalize, mediaKey } from '../builder/lib/record.mjs';
+import { normalize, mediaKey, compass } from '../builder/lib/record.mjs';
 import { dedupe } from '../builder/lib/dedupe.mjs';
 import { cellOf, buildTiles, forTile } from '../builder/lib/tiles.mjs';
 import { parsePlaylist, sniff, pickForCheck } from '../builder/lib/check.mjs';
@@ -30,6 +30,16 @@ test('normalize: rejects bad positions, names and ids', () => {
   assert.equal(r.lat, 10.12346);
   assert.equal(r.lon, 20.76543);
   assert.equal(r.name, 'a b');
+});
+
+test('directions become compass points, anything else is dropped', () => {
+  assert.equal(compass('North East'), 'NE');
+  assert.equal(compass('Westbound'), 'W');
+  assert.equal(compass('w'), 'W');
+  assert.equal(compass('SB'), 'S');
+  assert.equal(compass('Both Directions'), '');
+  assert.equal(normalize({ ...base, dir: 'South' }).rec.dir, 'S');
+  assert.equal(normalize({ ...base, dir: 'Unknown' }).rec.dir, undefined);
 });
 
 test('dedupe: same id, same feed, or same place and name in another source', () => {
