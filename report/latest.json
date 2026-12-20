@@ -1,0 +1,359 @@
+{
+  "generated": "2026-12-20T18:05:16.322Z",
+  "build": "202612201805",
+  "definitions": {
+    "entries": "Rows read from the providers that passed the checks on position, name and https media.",
+    "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
+    "views": "Separate feeds: some camera sites have several (one per direction).",
+    "live": "A video stream that answered as a live stream (playlist with video, no end marker, newest piece of video loads) when checked in the last 48 hours.",
+    "clip": "A short recent video clip that loaded and was under an hour old (or under 3 update intervals) when checked in the last 48 hours. Not live video.",
+    "photo": "A photo that loaded and was fresh by the same rule. Photos are never counted as live video.",
+    "external": "Only an official page to open; nothing plays inside Disha.",
+    "stale": "Loaded, but older than allowed, or a stream that had ended.",
+    "failing": "Did not load when last checked.",
+    "untested": "Not checked in the last 48 hours (checks are spread over builds), or a YouTube stream whose live state needs the API key.",
+    "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
+  },
+  "totals": {
+    "providerRows": 7429,
+    "entries": 7129,
+    "duplicatesRemoved": 3,
+    "uniqueCameras": 7126,
+    "views": 8585,
+    "byKind": {
+      "photo": 4130,
+      "clip": 797,
+      "live": 2199
+    },
+    "verified": {
+      "live": 9,
+      "liveAlsoPlayableWithHlsJs": 9,
+      "liveWithWorkingPhoto": 8,
+      "clip": 120,
+      "photo": 471
+    },
+    "externalOnly": 0,
+    "stale": 0,
+    "failing": 0,
+    "untested": 6526,
+    "providerOff": 300,
+    "invalid": 0,
+    "countries": [
+      "CA",
+      "FI",
+      "GB",
+      "HK",
+      "IN",
+      "US"
+    ],
+    "india": 1
+  },
+  "checks": {
+    "thisBuild": 600,
+    "fullCheck": false,
+    "perSourceBudget": 120
+  },
+  "sources": [
+    {
+      "id": "fintraffic",
+      "name": "Fintraffic road weather cameras",
+      "status": "ok",
+      "rows": 810,
+      "published": 810,
+      "skipped": 0,
+      "invalid": 0,
+      "ms": 413,
+      "entries": 810,
+      "views": 2269,
+      "kinds": {
+        "photo": 810
+      },
+      "classes": {
+        "photo": 120,
+        "untested": 690
+      },
+      "licence": "CC BY 4.0",
+      "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
+    },
+    {
+      "id": "tfl",
+      "name": "TfL JamCams",
+      "status": "ok",
+      "rows": 889,
+      "published": 797,
+      "skipped": 92,
+      "invalid": 0,
+      "ms": 318,
+      "entries": 797,
+      "views": 797,
+      "kinds": {
+        "clip": 797
+      },
+      "classes": {
+        "untested": 677,
+        "clip": 120
+      },
+      "licence": "TfL open data licence (based on the Open Government Licence v2.0)",
+      "credit": "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]"
+    },
+    {
+      "id": "caltrans",
+      "name": "Caltrans traffic cameras",
+      "status": "ok",
+      "rows": 3641,
+      "published": 3454,
+      "skipped": 184,
+      "invalid": 0,
+      "ms": 9935,
+      "entries": 3454,
+      "views": 3454,
+      "kinds": {
+        "photo": 1256,
+        "live": 2198
+      },
+      "classes": {
+        "photo": 111,
+        "untested": 3334,
+        "live": 9
+      },
+      "licence": "Public data published by Caltrans for third-party use",
+      "credit": "Camera: Caltrans (California Department of Transportation)"
+    },
+    {
+      "id": "hktd",
+      "name": "Hong Kong traffic snapshots",
+      "status": "ok",
+      "rows": 1015,
+      "published": 1015,
+      "skipped": 0,
+      "invalid": 0,
+      "ms": 252,
+      "entries": 1015,
+      "views": 1015,
+      "kinds": {
+        "photo": 1015
+      },
+      "classes": {
+        "untested": 895,
+        "photo": 120
+      },
+      "licence": "DATA.GOV.HK terms and conditions",
+      "credit": "Source: Transport Department, HKSAR Government (DATA.GOV.HK)"
+    },
+    {
+      "id": "drivebc",
+      "name": "DriveBC highway cameras",
+      "status": "ok",
+      "rows": 1073,
+      "published": 1049,
+      "skipped": 24,
+      "invalid": 0,
+      "ms": 975,
+      "entries": 1049,
+      "views": 1049,
+      "kinds": {
+        "photo": 1049
+      },
+      "classes": {
+        "untested": 929,
+        "photo": 120
+      },
+      "licence": "Open Government Licence – British Columbia",
+      "credit": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)"
+    },
+    {
+      "id": "on511",
+      "name": "Ontario 511 cameras",
+      "status": "needs key",
+      "rows": 0,
+      "published": 0,
+      "skipped": 0,
+      "invalid": 0,
+      "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
+      "ms": 0,
+      "entries": 0,
+      "views": 0,
+      "kinds": {},
+      "classes": {},
+      "licence": "Open Government Licence – Ontario",
+      "credit": "Contains information licensed under the Open Government Licence – Ontario"
+    },
+    {
+      "id": "youtube",
+      "name": "Official live streams on YouTube",
+      "status": "ok",
+      "rows": 1,
+      "published": 1,
+      "skipped": 0,
+      "invalid": 0,
+      "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
+      "ms": 63,
+      "entries": 1,
+      "views": 1,
+      "kinds": {
+        "live": 1
+      },
+      "classes": {
+        "untested": 1
+      },
+      "licence": "Shown in YouTube’s own player under YouTube’s terms",
+      "credit": "Stream shown with YouTube’s player; it belongs to its channel"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Directories of unsecured or exposed cameras (Insecam and similar), and scanning tools",
+      "why": "Cameras whose owners never meant them to be public. Never used."
+    },
+    {
+      "name": "Licence-plate reader and surveillance-camera maps",
+      "why": "Built for tracking people and vehicles. Never used."
+    },
+    {
+      "name": "Police or crime-prevention CCTV lists",
+      "why": "Not published for public viewing."
+    },
+    {
+      "name": "Windy webcams (free plan)",
+      "why": "Its terms forbid storing and republishing its list, image links expire after minutes, and the key may not be put in an app. Needs a small server first; later phase."
+    },
+    {
+      "name": "Relaying or re-hosting any provider’s video",
+      "why": "Video always loads from the provider itself; Disha never copies or records it."
+    },
+    {
+      "name": "NYC DOT cameras",
+      "why": "No clear permission for use in other apps."
+    },
+    {
+      "name": "Lithuania road cameras",
+      "why": "No clear permission for use in other apps."
+    },
+    {
+      "name": "Commercial webcam sites without an API",
+      "why": "No permission to embed or list them."
+    }
+  ],
+  "samples": {
+    "invalid": [],
+    "duplicates": [
+      {
+        "id": "ca:d4-tv813i80atjct680",
+        "of": "ca:d4-tv981i80eastofi680",
+        "why": "same feed"
+      },
+      {
+        "id": "ca:d7-i560soroxfordst",
+        "of": "ca:d7-i559rte405",
+        "why": "same feed"
+      },
+      {
+        "id": "ca:d11-c086i15westbernardodrivepomerdo",
+        "of": "ca:d11-c085nb15justnorthofranchobernardoroad",
+        "why": "same feed"
+      }
+    ],
+    "skipped": [
+      {
+        "id": "tfl:JamCams_00001.07929",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.03751",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.05825",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.04546",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.09609",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.06522",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.03815",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.01438",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.01606",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.08300",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.02109",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.04279",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.06694",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.03752",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.01417",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00002.00324",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.02269",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.01430",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.01419",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.09738",
+        "why": "provider: not available",
+        "src": "tfl"
+      }
+    ]
+  }
+}
