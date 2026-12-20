@@ -83,7 +83,7 @@ test('which cameras get checked: never-checked first, then the oldest, per sourc
   const mk = (id, src) => normalize({ ...base, id, src, views: [{ img: `https://e.com/${id}.jpg` }] }).rec;
   const recs = [mk('a:1', 'a'), mk('a:2', 'a'), mk('a:3', 'a'), mk('b:1', 'b'), normalize({ ...base, id: 'yt:z', src: 'youtube', views: [{ yt: { v: 'Dr-7_xI1l8E' } }] }).rec];
   const prev = { 'a:1': { at: 50 }, 'a:2': { at: 10 } };
-  assert.deepEqual(pickForCheck(recs, prev, { budget: 2 }).map((r) => r.id), ['a:3', 'a:2', 'b:1']);
+  assert.deepEqual(pickForCheck(recs, prev, { budget: 2 }).map((r) => r.id), ['a:3', 'b:1', 'a:2']);
   assert.equal(pickForCheck(recs, prev, { full: true }).length, 4);
 });
 
