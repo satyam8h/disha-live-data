@@ -7,7 +7,7 @@
 //   CARRY_DIR      what is kept between builds: check results and the last good list of each
 //                  source (default .carry; GitHub Actions keeps it with actions/cache)
 //   FULL_CHECK=1   check every camera now instead of a sample (run by hand for a report)
-//   CHECK_BUDGET   cameras checked per source per build (default 120)
+//   CHECK_BUDGET   cameras checked per source per build (default 250: with 8 builds a day every camera is checked within 2 days)
 //   ONLY           comma-separated source ids, to build just those
 //   TFL_APP_KEY, ON511_KEY, YOUTUBE_API_KEY   provider keys, from GitHub secrets; never printed
 
@@ -45,7 +45,7 @@ export async function build(env = process.env) {
   const OUT = path.resolve(env.OUT_DIR || '_site');
   const CARRY = path.resolve(env.CARRY_DIR || '.carry');
   const FULL = /^(1|true|yes)$/i.test(env.FULL_CHECK || '');
-  const BUDGET = Number(env.CHECK_BUDGET || 120);
+  const BUDGET = Number(env.CHECK_BUDGET || 250);
   const ONLY = env.ONLY ? new Set(env.ONLY.split(',').map((s) => s.trim())) : null;
 
   const prevStatus = readJSON(path.join(CARRY, 'status.json'), {});

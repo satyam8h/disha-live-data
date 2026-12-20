@@ -104,7 +104,7 @@ export async function checkRecord(rec, now = Date.now()) {
  * Which cameras to check this build: per source, those never checked first, then the oldest
  * checks, up to `budget` each. `full` checks everything (run by hand, for a report).
  */
-export function pickForCheck(records, prev, { budget = 120, full = false, skip = new Set(['youtube']) } = {}) {
+export function pickForCheck(records, prev, { budget = 250, full = false, skip = new Set(['youtube']) } = {}) {
   const bySrc = new Map();
   for (const r of records) {
     if (skip.has(r.src)) continue;
