@@ -1,0 +1,107 @@
+name: Build the camera catalogue
+
+# Every 3 hours: read each provider's camera list, check a sample of cameras, and publish the
+# catalogue with GitHub Pages at https://satyam8h.github.io/disha-live-data/.
+# Run it by hand from the Actions tab; tick "Check every camera" for a full coverage report.
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      full_check:
+        description: 'Check every camera now (slower; for a coverage report)'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['builder/**', 'sources/**', 'test/**', '.github/workflows/build.yml', 'package.json']
+
+permissions:
+  contents: write   # the daily report is committed to report/latest.json
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the builder
+        run: npm test
+        env:
+          RETRY_MS: '1'
+
+      - name: Restore what earlier builds learned
+        uses: actions/cache/restore@v4
+        with:
+          path: .carry
+          key: carry-${{ github.run_id }}
+          restore-keys: carry-
+
+      - name: Build the catalogue
+        env:
+          FULL_CHECK: ${{ inputs.full_check && '1' || '' }}
+          TFL_APP_KEY: ${{ secrets.TFL_APP_KEY }}
+          ON511_KEY: ${{ secrets.ON511_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node builder/run.mjs
+
+      - name: Keep what this build learned
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .carry
+          key: carry-${{ github.run_id }}
+
+      # The Live feature is tested from the disha-maps "live" branch before it goes into the app.
+      # It is served at /disha-live-data/preview/ without the offline service worker, so it
+      # cannot touch the installed app's saved files.
+      - name: Add the app preview
+        continue-on-error: true
+        run: |
+          if git clone --quiet --depth 1 --branch live https://github.com/satyam8h/disha-maps.git /tmp/app; then
+            mkdir -p _site/preview
+            cp -r /tmp/app/index.html /tmp/app/manifest.webmanifest /tmp/app/css /tmp/app/js /tmp/app/icons _site/preview/
+            sed -i 's#<head>#<head>\n<meta name="disha-no-sw" content="preview">#' _site/preview/index.html
+            echo "preview from $(git -C /tmp/app rev-parse --short HEAD)" > _site/preview/VERSION.txt
+          fi
+
+      - name: Save the report in the repository (daily, and on runs started by hand)
+        run: |
+          hour=$(date -u +%H)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$GITHUB_EVENT_NAME" = "push" ] || [ "$hour" -lt 3 ]; then
+            mkdir -p report
+            cp _site/v1/report.json report/latest.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add report/latest.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Coverage report $(date -u +%Y-%m-%d) (run ${GITHUB_RUN_NUMBER})"
+              git pull --rebase --quiet origin main && git push --quiet origin HEAD:main || echo "could not save the report this time"
+            fi
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
