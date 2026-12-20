@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T18:05:16.322Z",
-  "build": "202612201805",
+  "generated": "2026-12-20T18:07:52.846Z",
+  "build": "202612201807",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -26,16 +26,16 @@
       "live": 2199
     },
     "verified": {
-      "live": 9,
-      "liveAlsoPlayableWithHlsJs": 9,
-      "liveWithWorkingPhoto": 8,
-      "clip": 120,
-      "photo": 471
+      "live": 165,
+      "liveAlsoPlayableWithHlsJs": 165,
+      "liveWithWorkingPhoto": 164,
+      "clip": 370,
+      "photo": 1250
     },
     "externalOnly": 0,
     "stale": 0,
-    "failing": 0,
-    "untested": 6526,
+    "failing": 65,
+    "untested": 5276,
     "providerOff": 300,
     "invalid": 0,
     "countries": [
@@ -49,9 +49,9 @@
     "india": 1
   },
   "checks": {
-    "thisBuild": 600,
+    "thisBuild": 1250,
     "fullCheck": false,
-    "perSourceBudget": 120
+    "perSourceBudget": 250
   },
   "sources": [
     {
@@ -62,15 +62,15 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 413,
+      "ms": 301,
       "entries": 810,
       "views": 2269,
       "kinds": {
         "photo": 810
       },
       "classes": {
-        "photo": 120,
-        "untested": 690
+        "photo": 370,
+        "untested": 440
       },
       "licence": "CC BY 4.0",
       "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
@@ -83,15 +83,15 @@
       "published": 797,
       "skipped": 92,
       "invalid": 0,
-      "ms": 318,
+      "ms": 464,
       "entries": 797,
       "views": 797,
       "kinds": {
         "clip": 797
       },
       "classes": {
-        "untested": 677,
-        "clip": 120
+        "untested": 427,
+        "clip": 370
       },
       "licence": "TfL open data licence (based on the Open Government Licence v2.0)",
       "credit": "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]"
@@ -104,7 +104,7 @@
       "published": 3454,
       "skipped": 184,
       "invalid": 0,
-      "ms": 9935,
+      "ms": 9284,
       "entries": 3454,
       "views": 3454,
       "kinds": {
@@ -112,9 +112,9 @@
         "live": 2198
       },
       "classes": {
-        "photo": 111,
-        "untested": 3334,
-        "live": 9
+        "photo": 205,
+        "live": 165,
+        "untested": 3084
       },
       "licence": "Public data published by Caltrans for third-party use",
       "credit": "Camera: Caltrans (California Department of Transportation)"
@@ -127,15 +127,15 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 252,
+      "ms": 142,
       "entries": 1015,
       "views": 1015,
       "kinds": {
         "photo": 1015
       },
       "classes": {
-        "untested": 895,
-        "photo": 120
+        "untested": 645,
+        "photo": 370
       },
       "licence": "DATA.GOV.HK terms and conditions",
       "credit": "Source: Transport Department, HKSAR Government (DATA.GOV.HK)"
@@ -148,15 +148,16 @@
       "published": 1049,
       "skipped": 24,
       "invalid": 0,
-      "ms": 975,
+      "ms": 842,
       "entries": 1049,
       "views": 1049,
       "kinds": {
         "photo": 1049
       },
       "classes": {
-        "untested": 929,
-        "photo": 120
+        "untested": 679,
+        "failing": 65,
+        "photo": 305
       },
       "licence": "Open Government Licence – British Columbia",
       "credit": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)"
@@ -170,7 +171,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 0,
+      "ms": 1,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -187,7 +188,7 @@
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 63,
+      "ms": 61,
       "entries": 1,
       "views": 1,
       "kinds": {
