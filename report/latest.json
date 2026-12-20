@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T18:07:52.846Z",
-  "build": "202612201807",
+  "generated": "2026-12-20T23:06:48.323Z",
+  "build": "202612202306",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -26,16 +26,16 @@
       "live": 2199
     },
     "verified": {
-      "live": 165,
-      "liveAlsoPlayableWithHlsJs": 165,
-      "liveWithWorkingPhoto": 164,
-      "clip": 370,
-      "photo": 1250
+      "live": 375,
+      "liveAlsoPlayableWithHlsJs": 375,
+      "liveWithWorkingPhoto": 374,
+      "clip": 797,
+      "photo": 3357
     },
     "externalOnly": 0,
-    "stale": 0,
-    "failing": 65,
-    "untested": 5276,
+    "stale": 4,
+    "failing": 258,
+    "untested": 2335,
     "providerOff": 300,
     "invalid": 0,
     "countries": [
@@ -62,15 +62,15 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 301,
+      "ms": 512,
       "entries": 810,
       "views": 2269,
       "kinds": {
         "photo": 810
       },
       "classes": {
-        "photo": 370,
-        "untested": 440
+        "photo": 806,
+        "stale": 4
       },
       "licence": "CC BY 4.0",
       "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
@@ -83,15 +83,14 @@
       "published": 797,
       "skipped": 92,
       "invalid": 0,
-      "ms": 464,
+      "ms": 234,
       "entries": 797,
       "views": 797,
       "kinds": {
         "clip": 797
       },
       "classes": {
-        "untested": 427,
-        "clip": 370
+        "clip": 797
       },
       "licence": "TfL open data licence (based on the Open Government Licence v2.0)",
       "credit": "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]"
@@ -104,7 +103,7 @@
       "published": 3454,
       "skipped": 184,
       "invalid": 0,
-      "ms": 9284,
+      "ms": 5905,
       "entries": 3454,
       "views": 3454,
       "kinds": {
@@ -112,9 +111,9 @@
         "live": 2198
       },
       "classes": {
-        "photo": 205,
-        "live": 165,
-        "untested": 3084
+        "photo": 745,
+        "live": 375,
+        "untested": 2334
       },
       "licence": "Public data published by Caltrans for third-party use",
       "credit": "Camera: Caltrans (California Department of Transportation)"
@@ -127,15 +126,14 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 142,
+      "ms": 100,
       "entries": 1015,
       "views": 1015,
       "kinds": {
         "photo": 1015
       },
       "classes": {
-        "untested": 645,
-        "photo": 370
+        "photo": 1015
       },
       "licence": "DATA.GOV.HK terms and conditions",
       "credit": "Source: Transport Department, HKSAR Government (DATA.GOV.HK)"
@@ -148,16 +146,15 @@
       "published": 1049,
       "skipped": 24,
       "invalid": 0,
-      "ms": 842,
+      "ms": 172,
       "entries": 1049,
       "views": 1049,
       "kinds": {
         "photo": 1049
       },
       "classes": {
-        "untested": 679,
-        "failing": 65,
-        "photo": 305
+        "photo": 791,
+        "failing": 258
       },
       "licence": "Open Government Licence – British Columbia",
       "credit": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)"
@@ -188,7 +185,7 @@
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 61,
+      "ms": 69,
       "entries": 1,
       "views": 1,
       "kinds": {
