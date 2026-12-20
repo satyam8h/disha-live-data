@@ -95,6 +95,8 @@ test('drivebc: cameras that are off are left out; the rest keep their update per
   assert.equal(r.about, 'Highway 5 at Great Bear Snowshed, looking north.');
   assert.equal(r.region, 'Southern Interior · Highway 5');
   assert.equal(drivebc.parseList({ results: fx.DRIVEBC_LIST }).cameras.length, 1);
+  const named = drivebc.parseList([{ ...fx.DRIVEBC_LIST[1], highway_display: 'Knight Street' }]).cameras[0];
+  assert.equal(named.region, 'Southern Interior · Knight Street');
 });
 
 test('ontario: without a key nothing is fetched and the source says it needs one', async () => {

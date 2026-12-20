@@ -23,7 +23,7 @@ export function parseList(json) {
       about: c.caption_override || c.caption || '',
       lat, lon,
       cc: 'CA',
-      region: [c.region_name, hwy ? `Highway ${hwy}` : ''].filter(Boolean).join(' · ') || 'British Columbia',
+      region: [c.region_name, hwy ? (/^\d+[A-Z]?$/i.test(hwy) ? `Highway ${hwy}` : hwy) : ''].filter(Boolean).join(' · ') || 'British Columbia',
       cat: 'road',
       views: [{ img: `https://www.drivebc.ca/images/${c.id}.jpg` }],
       every: Number.isFinite(c.update_period_mean) && c.update_period_mean > 0 ? c.update_period_mean : undefined,
