@@ -77,6 +77,21 @@ jobs:
             echo "preview from $(git -C /tmp/app rev-parse --short HEAD)" > _site/preview/VERSION.txt
           fi
 
+      # Runs started by hand also keep a copy of the whole site on the "site" branch (one commit,
+      # replaced each time), so it can be looked at or served from the branch if Pages is off.
+      - name: Keep a copy of the site on the site branch (runs started by hand)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf /tmp/sitebranch && cp -r _site /tmp/sitebranch && cd /tmp/sitebranch
+          git init -q -b site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Catalogue built $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" site
+
       - name: Save the report in the repository (daily, and on runs started by hand)
         run: |
           hour=$(date -u +%H)
