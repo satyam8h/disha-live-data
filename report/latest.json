@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T23:51:52.396Z",
-  "build": "202612202351",
+  "generated": "2026-12-21T01:37:11.915Z",
+  "build": "202612210137",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -26,16 +26,16 @@
       "live": 2199
     },
     "verified": {
-      "live": 622,
-      "liveAlsoPlayableWithHlsJs": 622,
-      "liveWithWorkingPhoto": 622,
+      "live": 698,
+      "liveAlsoPlayableWithHlsJs": 698,
+      "liveWithWorkingPhoto": 698,
       "clip": 797,
-      "photo": 5375
+      "photo": 5437
     },
     "externalOnly": 0,
     "stale": 4,
-    "failing": 1,
-    "untested": 327,
+    "failing": 7,
+    "untested": 183,
     "providerOff": 300,
     "invalid": 0,
     "countries": [
@@ -62,7 +62,7 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 538,
+      "ms": 560,
       "entries": 810,
       "views": 2269,
       "kinds": {
@@ -83,7 +83,7 @@
       "published": 797,
       "skipped": 92,
       "invalid": 0,
-      "ms": 289,
+      "ms": 228,
       "entries": 797,
       "views": 797,
       "kinds": {
@@ -103,7 +103,7 @@
       "published": 3454,
       "skipped": 184,
       "invalid": 0,
-      "ms": 10572,
+      "ms": 5470,
       "entries": 3454,
       "views": 3454,
       "kinds": {
@@ -111,8 +111,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2827,
-        "live": 622,
+        "photo": 2751,
+        "live": 698,
         "untested": 3,
         "stale": 1,
         "failing": 1
@@ -128,14 +128,15 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 113,
+      "ms": 386,
       "entries": 1015,
       "views": 1015,
       "kinds": {
         "photo": 1015
       },
       "classes": {
-        "photo": 1015
+        "photo": 1009,
+        "failing": 6
       },
       "licence": "DATA.GOV.HK terms and conditions",
       "credit": "Source: Transport Department, HKSAR Government (DATA.GOV.HK)"
@@ -148,15 +149,15 @@
       "published": 1049,
       "skipped": 24,
       "invalid": 0,
-      "ms": 1045,
+      "ms": 932,
       "entries": 1049,
       "views": 1049,
       "kinds": {
         "photo": 1049
       },
       "classes": {
-        "photo": 726,
-        "untested": 323
+        "photo": 870,
+        "untested": 179
       },
       "licence": "Open Government Licence – British Columbia",
       "credit": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)"
@@ -170,7 +171,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 0,
+      "ms": 1,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -187,7 +188,7 @@
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 40,
+      "ms": 114,
       "entries": 1,
       "views": 1,
       "kinds": {
