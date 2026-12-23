@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T07:32:56.084Z",
-  "build": "202612230732",
+  "generated": "2026-12-23T07:37:32.872Z",
+  "build": "202612230737",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -26,11 +26,11 @@
       "live": 2206
     },
     "verified": {
-      "live": 1315,
-      "liveAlsoPlayableWithHlsJs": 1315,
-      "liveWithWorkingPhoto": 1313,
+      "live": 1314,
+      "liveAlsoPlayableWithHlsJs": 1314,
+      "liveWithWorkingPhoto": 1312,
       "clip": 793,
-      "photo": 5004
+      "photo": 5005
     },
     "externalOnly": 0,
     "stale": 3,
@@ -62,7 +62,7 @@
       "published": 811,
       "skipped": 0,
       "invalid": 0,
-      "ms": 522,
+      "ms": 658,
       "entries": 811,
       "views": 2270,
       "kinds": {
@@ -83,7 +83,7 @@
       "published": 793,
       "skipped": 96,
       "invalid": 0,
-      "ms": 648,
+      "ms": 405,
       "entries": 793,
       "views": 793,
       "kinds": {
@@ -103,7 +103,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 7220,
+      "ms": 4336,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -111,8 +111,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2133,
-        "live": 1315,
+        "photo": 2134,
+        "live": 1314,
         "failing": 2,
         "stale": 1
       },
@@ -127,7 +127,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 96,
+      "ms": 238,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -147,7 +147,7 @@
       "published": 1056,
       "skipped": 17,
       "invalid": 0,
-      "ms": 165,
+      "ms": 692,
       "entries": 1056,
       "views": 1056,
       "kinds": {
@@ -169,7 +169,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 1,
+      "ms": 0,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -186,7 +186,7 @@
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 119,
+      "ms": 135,
       "entries": 8,
       "views": 8,
       "kinds": {
