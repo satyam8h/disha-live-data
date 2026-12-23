@@ -8,7 +8,7 @@ publishes this site every 3 hours, takes them along. If they are missing, it pub
 without them, and the app asks its backup services instead.
 
 - https://satyam8h.github.io/disha-live-data/places/ : how many places there are
-- `places/v1/index.json` : the squares that have a file, per kind of place, and which areas have data at all
+- `places/v1/index.json` : the squares that have a file, per kind of place, and `cover`, the squares inside the outline of Geofabrik's file: there "nothing found" is a true answer, elsewhere Disha asks other services
 - `places/v1/<kind>/<level>_<x>_<y>.json` : `{ "p": [[id, lat, lon, tags], ...] }`, at most about 800 places
 - `places/v1/check.json` : what the app's own search finds in 18 metros, towns and villages
 

@@ -7,6 +7,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 curl -fsSL --retry 4 --retry-delay 20 -o "$work/india.osm.pbf" https://download.geofabrik.de/asia/india-latest.osm.pbf
 ls -lh "$work/india.osm.pbf"
+# The outline of the area in that file: inside it, an empty search really means that nothing is mapped.
+curl -fsSL --retry 4 --retry-delay 20 -o "$work/india.poly" https://download.geofabrik.de/asia/india.poly
+export OUTLINE="$work/india.poly"
 OSM_DATE=$(osmium fileinfo -g header.option.osmosis_replication_timestamp "$work/india.osm.pbf")
 export OSM_DATE
 node "$here/filters.mjs" > "$work/filters.txt"

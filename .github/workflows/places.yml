@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write   # the places branch
+  actions: write    # starts the camera build, which publishes the site
 
 concurrency:
   group: places
@@ -53,3 +54,8 @@ jobs:
           git add -A
           git commit -q -m "Places built $(date -u +%Y-%m-%d)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" places
+      - name: Publish them now, not with the next camera build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref main

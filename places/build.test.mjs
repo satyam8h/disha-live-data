@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { matcher, osmiumFilters, osmId, middle, cut, keepTags, LEAF, BASE } from './lib.mjs';
+import { matcher, osmiumFilters, osmId, middle, cut, keepTags, readPoly, isInside, Cover, LEAF, BASE } from './lib.mjs';
 import { build } from './build.mjs';
 
 const CATS = [
@@ -61,4 +61,27 @@ test('a whole build, and a broken one does not replace a good one', async () => 
   assert.equal(leaf.p[1][0], 'w5');
   await assert.rejects(build(path.join(dir, 'in'), out, { categories: CATS, previous: { places: 100 } }), /last build had 100/);
   await assert.rejects(build(path.join(dir, 'in'), out, { categories: CATS, least: 1 }), /Nothing found for/);
+});
+
+const POLY = ['india', '1', '   7.0E+01   1.0E+01', '   8.0E+01   1.0E+01', '   8.0E+01   3.0E+01', '   7.0E+01   3.0E+01', '   7.0E+01   1.0E+01', 'END',
+  '!2', '   74.0 20.0', '   76.0 20.0', '   76.0 22.0', '   74.0 22.0', 'END', 'islands', '92 6', '94 6', '94 14', '92 14', 'END', 'END', ''].join('\n');
+
+test('the outline of the map data: rings, holes and islands', () => {
+  const o = readPoly(POLY);
+  assert.deepEqual(o.map((r) => [r.hole, r.ring.length]), [[false, 5], [true, 4], [false, 4]]);
+  assert.deepEqual([[75, 15], [75, 21], [93, 10], [85, 15], [75, 31]].map(([x, y]) => isInside(o, x, y)), [true, false, true, false, false]);
+  assert.throws(() => readPoly('india\nEND\n'));
+  assert.throws(() => readPoly('<html>\n<p>busy</p>\n<b>x</b>\n'));
+  const c = new Cover();
+  c.addOutline(o);
+  assert.ok(c.has(70.01, 10.01) && c.has(79.99, 29.99) && !c.has(80.01, 15) && !c.has(75, 21));
+  assert.equal(c.squares, 100 * 200 - 20 * 20 + 20 * 80);
+});
+
+test('squares inside the outline count as known, also without a place; a wrong outline is refused', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'places-'));
+  fs.writeFileSync(path.join(dir, 'in'), JSON.stringify({ type: 'Feature', id: 'n1', geometry: { type: 'Point', coordinates: [75, 15] }, properties: { amenity: 'atm' } }));
+  const r = await build(path.join(dir, 'in'), path.join(dir, 'v1'), { categories: CATS, outline: readPoly(POLY) });
+  assert.deepEqual([r.squaresWithPlaces, r.squares], [1, 21200]);
+  await assert.rejects(build(path.join(dir, 'in'), path.join(dir, 'v1'), { categories: CATS, outline: readPoly('x\n1\n1 1\n2 1\n2 2\n1 2\nEND\nEND') }), /outside the outline/);
 });

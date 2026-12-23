@@ -96,7 +96,41 @@ export function cut(places, level = 0, out = new Map()) {
   return out;
 }
 
-/** One bit per 0.1 degree square that has any place at all: where this data can be believed. */
+/** An Osmosis polygon file (Geofabrik's outline of what its file holds) -> [{ hole, ring: [[lon, lat], ...] }]. */
+export function readPoly(text) {
+  const rings = [];
+  let ring = null;
+  for (const line of text.split(/\r?\n/).slice(1)) { // the first line is its name
+    const words = line.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) continue;
+    if (words[0] === 'END') { if (ring) rings.push(ring); ring = null; continue; }
+    if (!ring) { ring = { hole: words[0].startsWith('!'), ring: [] }; continue; }
+    const [lon, lat] = words.map(Number);
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) throw new Error(`Cannot read the outline: ${line}`);
+    ring.ring.push([lon, lat]);
+  }
+  if (!rings.some((r) => !r.hole && r.ring.length > 3)) throw new Error('The outline is empty');
+  return rings;
+}
+
+/** Is a point inside the outline? */
+export function isInside(rings, lon, lat) {
+  const inRing = (pts) => {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, yi] = pts[i], [xj, yj] = pts[j];
+      if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+  return rings.some((r) => !r.hole && inRing(r.ring)) && !rings.some((r) => r.hole && inRing(r.ring));
+}
+
+/**
+ * One bit per 0.1 degree square: where this data can be believed. That is every square whose middle
+ * is inside the outline of the source file, also when nothing is mapped there ("nothing here" is
+ * then the true answer), and every square that has a place.
+ */
 export class Cover {
   constructor() {
     this.cols = Math.round((COVER.east - COVER.west) / COVER.step);
@@ -109,5 +143,18 @@ export class Cover {
     const i = y * this.cols + x;
     this.bits[i >> 3] |= 1 << (i & 7);
   }
+  addOutline(rings) {
+    for (let y = 0; y < this.rows; y++) for (let x = 0; x < this.cols; x++) {
+      const lon = COVER.west + (x + 0.5) * COVER.step, lat = COVER.south + (y + 0.5) * COVER.step;
+      if (isInside(rings, lon, lat)) this.add(lon, lat);
+    }
+  }
+  has(lon, lat) {
+    const x = Math.floor((lon - COVER.west) / COVER.step + 1e-9), y = Math.floor((lat - COVER.south) / COVER.step + 1e-9);
+    if (x < 0 || y < 0 || x >= this.cols || y >= this.rows) return false;
+    const i = y * this.cols + x;
+    return !!(this.bits[i >> 3] & (1 << (i & 7)));
+  }
+  get squares() { return this.bits.reduce((n, b) => n + b.toString(2).replaceAll('0', '').length, 0); }
   toJSON() { return { ...COVER, cols: this.cols, rows: this.rows, bits: Buffer.from(this.bits).toString('base64') }; }
 }

@@ -1,14 +1,15 @@
 // node places/build.mjs <places.geojsonseq> <out folder>
 // Environment: KINDS (path to Disha's js/kinds.js), OSM_DATE (how old the map data is),
+// OUTLINE (Geofabrik's india.poly: the area the map data covers),
 // PREVIOUS (address or file of the last published index.json, optional).
 
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { pathToFileURL } from 'node:url';
-import { matcher, readPlace, keepTags, cut, Cover, BASE, MAX_LEVEL } from './lib.mjs';
+import { matcher, readPlace, readPoly, keepTags, cut, Cover, BASE, MAX_LEVEL } from './lib.mjs';
 
-export async function build(input, out, { categories, osmDate = '', previous = null, least = 0 }) {
+export async function build(input, out, { categories, osmDate = '', previous = null, least = 0, outline = null }) {
   const cats = categories.map((c) => ({ id: c.id, tests: c.sel.map(matcher), places: new Map() }));
   const cover = new Cover();
   const all = new Set();
@@ -25,6 +26,18 @@ export async function build(input, out, { categories, osmDate = '', previous = n
       c.places.set(p[0], kept);
     }
     if (kept) { cover.add(p[2], p[1]); all.add(p[0]); }
+  }
+
+  const withPlaces = cover.squares;
+  if (outline) {
+    const own = new Cover();
+    own.addOutline(outline);
+    // A wrong outline would make Disha say "nothing here" abroad, or not trust its own data at home.
+    let outside = 0;
+    for (const c of cats) for (const p of c.places.values()) if (!own.has(p[2], p[1])) outside++;
+    const total = cats.reduce((n, c) => n + c.places.size, 0);
+    if (outside > total * 0.02) throw new Error(`${outside} of ${total} places are outside the outline`);
+    cover.addOutline(outline);
   }
 
   const counts = Object.fromEntries(cats.map((c) => [c.id, c.places.size]));
@@ -53,7 +66,7 @@ export async function build(input, out, { categories, osmDate = '', previous = n
     grid: { base: BASE, levels: MAX_LEVEL }, cover, leaves,
   };
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index));
-  return { lines, places: all.size, counts, files, bytes, largest, indexBytes: fs.statSync(path.join(out, 'index.json')).size };
+  return { lines, places: all.size, squares: cover.squares, squaresWithPlaces: withPlaces, counts, files, bytes, largest, indexBytes: fs.statSync(path.join(out, 'index.json')).size };
 }
 
 async function readPrevious(from) {
@@ -64,7 +77,7 @@ async function readPrevious(from) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { CATEGORIES } = await import(pathToFileURL(path.resolve(process.env.KINDS)).href);
-  const report = await build(process.argv[2], process.argv[3], { categories: CATEGORIES, osmDate: process.env.OSM_DATE, previous: await readPrevious(process.env.PREVIOUS), least: 200000 });
+  const report = await build(process.argv[2], process.argv[3], { categories: CATEGORIES, osmDate: process.env.OSM_DATE, previous: await readPrevious(process.env.PREVIOUS), least: 200000, outline: readPoly(fs.readFileSync(process.env.OUTLINE, 'utf8')) });
   console.log(JSON.stringify(report, null, 1));
   fs.writeFileSync(path.join(process.argv[3], 'report.json'), JSON.stringify(report, null, 1));
 }

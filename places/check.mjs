@@ -36,6 +36,24 @@ globalThis.fetch = async (url, init = {}) => {
 };
 
 const problems = [], rows = [];
+
+// Everywhere in India the files must answer by themselves, also where nothing is mapped; abroad they must not.
+const INSIDE = { Leh: [34.16, 77.58], Tawang: [27.59, 91.87], 'Port Blair': [11.62, 92.73], Kanyakumari: [8.09, 77.55], Bhuj: [23.25, 69.67], Gangtok: [27.33, 88.61], Ganganagar: [29.92, 73.88], Agartala: [23.83, 91.28], Kavaratti: [10.57, 72.64], Raxaul: [26.98, 84.85] };
+const ABROAD = { Kathmandu: [27.7, 85.32], Lahore: [31.55, 74.34], Dhaka: [23.81, 90.41], Colombo: [6.93, 79.86], Thimphu: [27.47, 89.64], Mandalay: [21.97, 96.08] };
+const ask = (id, lat, lon) => searchCategory(CATEGORIES.find((c) => c.id === id), { center: [lon, lat], ids: ['disha'] });
+for (const [name, at] of Object.entries(INSIDE)) await ask('fuel', ...at).catch((e) => problems.push(`${name} is not answered: ${e.message}`));
+for (const [name, at] of Object.entries(ABROAD)) await ask('fuel', ...at).then(() => problems.push(`${name} is answered from the files for India`), () => {});
+const index = JSON.parse(fs.readFileSync(path.join(folder, 'index.json')));
+const bits = Buffer.from(index.cover.bits, 'base64');
+let squares = 0, answered = 0, found = 0;
+for (let i = 0; i < index.cover.cols * index.cover.rows; i++) {
+  if (!(bits[i >> 3] & (1 << (i & 7))) || squares++ % 40) continue; // one in 40 of all squares of India
+  const lon = index.cover.west + ((i % index.cover.cols) + 0.5) * index.cover.step, lat = index.cover.south + (Math.floor(i / index.cover.cols) + 0.5) * index.cover.step;
+  answered++;
+  try { if ((await ask('fuel', lat, lon)).places.length) found++; } catch (e) { problems.push(`${lat.toFixed(2)},${lon.toFixed(2)}: ${e.message}`); }
+}
+console.log(`${squares} squares in India; ${answered} tried, fuel found from ${Math.round((100 * found) / answered)}% of them`);
+
 for (const [size, name, lat, lon] of SPOTS) {
   const row = { size, name, found: {} };
   for (const cat of CATEGORIES) {
