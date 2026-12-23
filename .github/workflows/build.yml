@@ -107,6 +107,17 @@ jobs:
             fi
           fi
 
+      # Built once a week by places.yml. Without them the cameras are published as usual, and the app
+      # asks its backup services for nearby places.
+      - name: Add the places in India
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          rm -rf /tmp/places
+          git clone --quiet --depth 1 --branch places "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/places
+          test -s /tmp/places/v1/index.json
+          rm -rf /tmp/places/.git && cp -r /tmp/places _site/places
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

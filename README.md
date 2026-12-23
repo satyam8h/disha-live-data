@@ -57,3 +57,8 @@ A road or street camera must be streamed by its own owner, on the owner's own ch
 ## Reporting a camera
 
 If a camera should not be listed, [open an issue](https://github.com/satyam8h/disha-live-data/issues/new).
+
+## Places in India
+
+This site also carries the places behind Disha's nearby search, under `places/`. They have their own
+weekly build: see [places/README.md](places/README.md).
