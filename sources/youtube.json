@@ -4,18 +4,17 @@
     {
       "id": "yt:kashi-vishwanath",
       "name": "Shri Kashi Vishwanath Temple",
-      "about": "Live darshan from the temple, streamed by the temple trust",
+      "about": "Live darshan from the temple on some days, streamed by the temple trust",
       "region": "Varanasi, Uttar Pradesh",
       "cc": "IN",
       "cat": "temple",
       "lat": 25.31086,
       "lon": 83.01068,
-      "video": "Dr-7_xI1l8E",
       "channel": "UCdMj2twWfMHXrWgX5oVdoyA",
       "channelName": "Shree Kashi Vishwanath Mandir Trust",
       "official": "https://shrikashivishwanath.org/online/live_darshan",
-      "evidence": "The temple trust's own Live Darshan page plays this YouTube video (checked 20 Dec 2026).",
-      "hours": "about 7 am to 11 pm",
+      "evidence": "The temple trust's own Live Darshan page plays this channel's stream (checked 20 Dec 2026). Each stream is a new video and not every day has one, so the channel is followed, not one video (checked 23 Dec 2026).",
+      "hours": "some days, about 7 am to 11 pm",
       "tz": "Asia/Kolkata"
     },
     {
@@ -31,7 +30,7 @@
       "channel": "UCF9FdiMBENIbM6jb44zWmCQ",
       "channelName": "Shree Siddhivinayak Ganapati Temple Trust",
       "official": "https://siddhivinayak.org/live-darshan/",
-      "evidence": "The temple trust's own Live Darshan page plays this YouTube video (checked 23 Dec 2026). Hours from the Ministry of Tourism's live darshan list.",
+      "evidence": "The temple trust's own Live Darshan page plays this YouTube video (checked 23 Dec 2026). Hours from the Ministry of Tourism's live darshan list. This video has been live since 21 Dec 2026; when the temple starts a new one, change it here.",
       "hours": "about 6 am to 10 pm",
       "tz": "Asia/Kolkata"
     },
@@ -61,10 +60,10 @@
       "lat": 18.51643,
       "lon": 73.85611,
       "channel": "UCFUYpQptYcTT_IKWf2GlESg",
-      "channelName": "Dagdusheth Ganpati",
+      "channelName": "dagdushethganpati",
       "official": "https://www.dagdushethganpati.com/live-darshan/",
       "evidence": "The temple trust's own Live Darshan page links this channel, which streams the morning aarti daily (checked 23 Dec 2026).",
-      "hours": "early morning aarti only",
+      "hours": "early in the morning, for the aarti",
       "tz": "Asia/Kolkata"
     },
     {
@@ -80,7 +79,7 @@
       "channelName": "ISKCON Juhu Mumbai",
       "official": "https://www.iskconmumbai.com/live",
       "evidence": "The temple's own Live Darshan page plays this channel's stream of the day and gives the hours (checked 23 Dec 2026).",
-      "hours": "4:30 to 5:10 am, 7:15 am to 1 pm, 4:15 to 9 pm",
+      "hours": "7:15 am to 1 pm and 4:15 to 9 pm",
       "tz": "Asia/Kolkata"
     },
     {
@@ -112,7 +111,7 @@
       "channelName": "ISKCON Vrindavan",
       "official": "https://iskconvrindavan.com/live-darshan",
       "evidence": "The temple's own Live Darshan page plays this channel's stream; the channel was live when checked (23 Dec 2026).",
-      "hours": "morning and evening; temple closed 12:45 to 4:30 pm",
+      "hours": "mornings and evenings",
       "tz": "Asia/Kolkata"
     },
     {

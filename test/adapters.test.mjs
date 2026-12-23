@@ -116,22 +116,22 @@ test('youtube: without a key, oEmbed tells embeddable or not, and live stays unk
   assert.equal(keyed, false);
   const recs = valid(cameras);
   assert.ok(recs.length >= 1);
-  const k = recs.find((r) => r.id === 'yt:kashi-vishwanath');
+  const k = recs.find((r) => r.id === 'yt:siddhivinayak');
   assert.equal(k.kind, 'live');
-  assert.deepEqual(k.views[0].yt, { v: 'Dr-7_xI1l8E' });
+  assert.deepEqual(k.views[0].yt, { v: 'qiW284EssQk' });
   assert.equal(k.cc, 'IN');
-  assert.equal(k.page, 'https://shrikashivishwanath.org/online/live_darshan');
-  assert.equal(checks['yt:kashi-vishwanath'].ok, true);
-  assert.equal(checks['yt:kashi-vishwanath'].live, null);
+  assert.equal(k.page, 'https://siddhivinayak.org/live-darshan/');
+  assert.equal(checks['yt:siddhivinayak'].ok, true);
+  assert.equal(checks['yt:siddhivinayak'].live, null);
 });
 
 test('youtube: with a key, a video on another channel or not live is reported as such', async () => {
-  const getJSON = async () => ({ items: [{ id: 'Dr-7_xI1l8E', snippet: { channelId: 'UCdMj2twWfMHXrWgX5oVdoyA', liveBroadcastContent: 'live' }, status: { embeddable: true } }] });
+  const getJSON = async () => ({ items: [{ id: 'qiW284EssQk', snippet: { channelId: 'UCF9FdiMBENIbM6jb44zWmCQ', liveBroadcastContent: 'live' }, status: { embeddable: true } }] });
   const { checks } = await youtube.fetchCameras({ getJSON, env: { YOUTUBE_API_KEY: 'x' }, now: 5 });
-  assert.deepEqual(checks['yt:kashi-vishwanath'], { at: 5, ok: true, live: true, why: '' });
-  const other = async () => ({ items: [{ id: 'Dr-7_xI1l8E', snippet: { channelId: 'UCsomeoneelse000000000000', liveBroadcastContent: 'live' }, status: { embeddable: true } }] });
+  assert.deepEqual(checks['yt:siddhivinayak'], { at: 5, ok: true, live: true, why: '' });
+  const other = async () => ({ items: [{ id: 'qiW284EssQk', snippet: { channelId: 'UCsomeoneelse000000000000', liveBroadcastContent: 'live' }, status: { embeddable: true } }] });
   const r2 = await youtube.fetchCameras({ getJSON: other, env: { YOUTUBE_API_KEY: 'x' }, now: 5 });
-  assert.equal(r2.checks['yt:kashi-vishwanath'].ok, false);
+  assert.equal(r2.checks['yt:siddhivinayak'].ok, false);
 });
 
 test('youtube: every listed stream has its evidence and an official https page', () => {
@@ -139,6 +139,15 @@ test('youtube: every listed stream has its evidence and an official https page',
     assert.match(e.official, /^https:\/\//, e.id);
     assert.ok(e.evidence && e.evidence.length > 20, `${e.id} needs evidence`);
     assert.match(e.channel, /^UC[\w-]{22}$/, e.id);
+    assert.ok(!e.hours || e.hours.length <= 40, `${e.id}: hours longer than 40 letters are cut off in the app`);
     assert.ok(Number.isFinite(e.lat) && Number.isFinite(e.lon), e.id);
   }
+});
+
+test('youtube: a channel stream is followed by its channel and never claimed as live', async () => {
+  const { cameras, checks } = await youtube.fetchCameras({ request: async () => ({ res: { status: 200, body: null }, done() {} }), env: {}, now: 1, getJSON: async () => ({}) });
+  const k = valid(cameras).find((r) => r.id === 'yt:kashi-vishwanath');
+  assert.deepEqual(k.views[0].yt, { c: 'UCdMj2twWfMHXrWgX5oVdoyA' });
+  assert.equal(checks['yt:kashi-vishwanath'].live, null);
+  assert.equal(checks['yt:kashi-vishwanath'].ok, null);
 });
