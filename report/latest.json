@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T18:41:06.224Z",
-  "build": "202612231841",
+  "generated": "2026-12-23T19:03:39.058Z",
+  "build": "202612231903",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,27 +15,28 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7450,
-    "entries": 7157,
+    "providerRows": 7472,
+    "entries": 7179,
     "duplicatesRemoved": 3,
-    "uniqueCameras": 7154,
-    "views": 8611,
+    "uniqueCameras": 7176,
+    "views": 8612,
     "byKind": {
       "photo": 4134,
       "clip": 800,
-      "live": 2220
+      "live": 2221,
+      "page": 21
     },
     "verified": {
-      "live": 1298,
-      "liveAlsoPlayableWithHlsJs": 1298,
-      "liveWithWorkingPhoto": 1297,
+      "live": 1295,
+      "liveAlsoPlayableWithHlsJs": 1295,
+      "liveWithWorkingPhoto": 1294,
       "clip": 800,
-      "photo": 5024
+      "photo": 5027
     },
-    "externalOnly": 0,
+    "externalOnly": 21,
     "stale": 3,
     "failing": 3,
-    "untested": 26,
+    "untested": 27,
     "providerOff": 293,
     "invalid": 0,
     "countries": [
@@ -46,7 +47,7 @@
       "IN",
       "US"
     ],
-    "india": 22
+    "india": 44
   },
   "checks": {
     "thisBuild": 1250,
@@ -62,7 +63,7 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 776,
+      "ms": 402,
       "entries": 810,
       "views": 2267,
       "kinds": {
@@ -83,7 +84,7 @@
       "published": 800,
       "skipped": 89,
       "invalid": 0,
-      "ms": 388,
+      "ms": 282,
       "entries": 800,
       "views": 800,
       "kinds": {
@@ -103,7 +104,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 4203,
+      "ms": 10280,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -111,8 +112,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2149,
-        "live": 1298,
+        "photo": 2152,
+        "live": 1295,
         "failing": 3,
         "stale": 1
       },
@@ -127,7 +128,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 2024,
+      "ms": 286,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -147,7 +148,7 @@
       "published": 1056,
       "skipped": 17,
       "invalid": 0,
-      "ms": 337,
+      "ms": 965,
       "entries": 1056,
       "views": 1056,
       "kinds": {
@@ -169,7 +170,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 0,
+      "ms": 1,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -181,22 +182,42 @@
       "id": "youtube",
       "name": "Official live streams on YouTube",
       "status": "ok",
-      "rows": 22,
-      "published": 22,
+      "rows": 23,
+      "published": 23,
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 185,
-      "entries": 22,
-      "views": 22,
+      "ms": 119,
+      "entries": 23,
+      "views": 23,
       "kinds": {
-        "live": 22
+        "live": 23
       },
       "classes": {
-        "untested": 22
+        "untested": 23
       },
       "licence": "Shown in YouTube’s own player under YouTube’s terms",
       "credit": "Stream shown with YouTube’s player; it belongs to its channel"
+    },
+    {
+      "id": "aqiin",
+      "name": "AQI.in live cameras",
+      "status": "ok",
+      "rows": 21,
+      "published": 21,
+      "skipped": 0,
+      "invalid": 0,
+      "ms": 1,
+      "entries": 21,
+      "views": 0,
+      "kinds": {
+        "page": 21
+      },
+      "classes": {
+        "external": 21
+      },
+      "licence": "Link only: the feeds belong to AQI.in and are watched on its website",
+      "credit": "Camera: AQI.in, watched on its own website"
     }
   ],
   "rejected": [
