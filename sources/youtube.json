@@ -26,11 +26,10 @@
       "cat": "temple",
       "lat": 19.01694,
       "lon": 72.83028,
-      "video": "qiW284EssQk",
       "channel": "UCF9FdiMBENIbM6jb44zWmCQ",
       "channelName": "Shree Siddhivinayak Ganapati Temple Trust",
       "official": "https://siddhivinayak.org/live-darshan/",
-      "evidence": "The temple trust's own Live Darshan page plays this YouTube video (checked 23 Dec 2026). Hours from the Ministry of Tourism's live darshan list. This video has been live since 21 Dec 2026; when the temple starts a new one, change it here.",
+      "evidence": "The temple trust's own Live Darshan page plays this channel's stream (checked 23 Dec 2026). A stream runs for days and is then replaced by a new video, so the channel is followed. Hours from the Ministry of Tourism's live darshan list.",
       "hours": "about 6 am to 10 pm",
       "tz": "Asia/Kolkata"
     },

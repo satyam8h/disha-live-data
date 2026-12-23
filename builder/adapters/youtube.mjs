@@ -79,8 +79,7 @@ async function withoutKey(entries, request, now) {
   return out;
 }
 
-export async function fetchCameras({ getJSON, request, env, now }) {
-  const entries = readList();
+export async function fetchCameras({ getJSON, request, env, now, entries = readList() }) {
   const key = env.YOUTUBE_API_KEY;
   const rows = key ? await withKey(entries, key, getJSON, now) : await withoutKey(entries, request, now);
   return { cameras: rows.map((r) => r.rec), checks: Object.fromEntries(rows.map((r) => [r.rec.id, r.check])), skipped: [], keyed: !!key };

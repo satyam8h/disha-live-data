@@ -109,10 +109,13 @@ test('ontario: without a key nothing is fetched and the source says it needs one
   assert.equal(r.dir, undefined);
 });
 
+// One made-up entry with a fixed video: the real list may hold only channels.
+const FIXED = [{ id: 'yt:siddhivinayak', name: 'A temple', region: 'Mumbai', cc: 'IN', cat: 'temple', lat: 19.01694, lon: 72.83028, video: 'qiW284EssQk', channel: 'UCF9FdiMBENIbM6jb44zWmCQ', channelName: 'Trust', official: 'https://siddhivinayak.org/live-darshan/', evidence: 'x', tz: 'Asia/Kolkata' }];
+
 test('youtube: without a key, oEmbed tells embeddable or not, and live stays unknown', async () => {
   const answers = { 200: 0 };
   const request = async () => ({ res: { status: 200, body: null }, done: () => { answers[200]++; } });
-  const { cameras, checks, keyed } = await youtube.fetchCameras({ request, env: {}, now: 1000, getJSON: async () => { throw new Error('not used'); } });
+  const { cameras, checks, keyed } = await youtube.fetchCameras({ request, env: {}, entries: FIXED, now: 1000, getJSON: async () => { throw new Error('not used'); } });
   assert.equal(keyed, false);
   const recs = valid(cameras);
   assert.ok(recs.length >= 1);
@@ -127,10 +130,10 @@ test('youtube: without a key, oEmbed tells embeddable or not, and live stays unk
 
 test('youtube: with a key, a video on another channel or not live is reported as such', async () => {
   const getJSON = async () => ({ items: [{ id: 'qiW284EssQk', snippet: { channelId: 'UCF9FdiMBENIbM6jb44zWmCQ', liveBroadcastContent: 'live' }, status: { embeddable: true } }] });
-  const { checks } = await youtube.fetchCameras({ getJSON, env: { YOUTUBE_API_KEY: 'x' }, now: 5 });
+  const { checks } = await youtube.fetchCameras({ getJSON, env: { YOUTUBE_API_KEY: 'x' }, entries: FIXED, now: 5 });
   assert.deepEqual(checks['yt:siddhivinayak'], { at: 5, ok: true, live: true, why: '' });
   const other = async () => ({ items: [{ id: 'qiW284EssQk', snippet: { channelId: 'UCsomeoneelse000000000000', liveBroadcastContent: 'live' }, status: { embeddable: true } }] });
-  const r2 = await youtube.fetchCameras({ getJSON: other, env: { YOUTUBE_API_KEY: 'x' }, now: 5 });
+  const r2 = await youtube.fetchCameras({ getJSON: other, env: { YOUTUBE_API_KEY: 'x' }, entries: FIXED, now: 5 });
   assert.equal(r2.checks['yt:siddhivinayak'].ok, false);
 });
 
