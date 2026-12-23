@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T09:40:31.498Z",
-  "build": "202612230940",
+  "generated": "2026-12-23T10:17:04.785Z",
+  "build": "202612231017",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,15 +15,15 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7445,
-    "entries": 7145,
+    "providerRows": 7450,
+    "entries": 7150,
     "duplicatesRemoved": 3,
-    "uniqueCameras": 7142,
-    "views": 8601,
+    "uniqueCameras": 7147,
+    "views": 8606,
     "byKind": {
       "photo": 4135,
       "clip": 793,
-      "live": 2214
+      "live": 2219
     },
     "verified": {
       "live": 1327,
@@ -33,9 +33,9 @@
       "photo": 4997
     },
     "externalOnly": 0,
-    "stale": 3,
-    "failing": 2,
-    "untested": 20,
+    "stale": 2,
+    "failing": 3,
+    "untested": 25,
     "providerOff": 300,
     "invalid": 0,
     "countries": [
@@ -46,7 +46,7 @@
       "IN",
       "US"
     ],
-    "india": 16
+    "india": 21
   },
   "checks": {
     "thisBuild": 1250,
@@ -62,15 +62,15 @@
       "published": 811,
       "skipped": 0,
       "invalid": 0,
-      "ms": 584,
+      "ms": 1890,
       "entries": 811,
       "views": 2270,
       "kinds": {
         "photo": 811
       },
       "classes": {
-        "photo": 809,
-        "stale": 2
+        "photo": 810,
+        "stale": 1
       },
       "licence": "CC BY 4.0",
       "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
@@ -83,7 +83,7 @@
       "published": 793,
       "skipped": 96,
       "invalid": 0,
-      "ms": 282,
+      "ms": 342,
       "entries": 793,
       "views": 793,
       "kinds": {
@@ -103,7 +103,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 5074,
+      "ms": 10436,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -127,14 +127,15 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 219,
+      "ms": 103,
       "entries": 1015,
       "views": 1015,
       "kinds": {
         "photo": 1015
       },
       "classes": {
-        "photo": 1015
+        "photo": 1014,
+        "failing": 1
       },
       "licence": "DATA.GOV.HK terms and conditions",
       "credit": "Source: Transport Department, HKSAR Government (DATA.GOV.HK)"
@@ -147,7 +148,7 @@
       "published": 1056,
       "skipped": 17,
       "invalid": 0,
-      "ms": 539,
+      "ms": 981,
       "entries": 1056,
       "views": 1056,
       "kinds": {
@@ -181,19 +182,19 @@
       "id": "youtube",
       "name": "Official live streams on YouTube",
       "status": "ok",
-      "rows": 16,
-      "published": 16,
+      "rows": 21,
+      "published": 21,
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 157,
-      "entries": 16,
-      "views": 16,
+      "ms": 113,
+      "entries": 21,
+      "views": 21,
       "kinds": {
-        "live": 16
+        "live": 21
       },
       "classes": {
-        "untested": 16
+        "untested": 21
       },
       "licence": "Shown in YouTube’s own player under YouTube’s terms",
       "credit": "Stream shown with YouTube’s player; it belongs to its channel"
