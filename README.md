@@ -21,7 +21,7 @@ list, or an official stream:
 | Hong Kong Transport Department | photos, about every 2 min | DATA.GOV.HK terms |
 | DriveBC (British Columbia) | photos | Open Government Licence – BC |
 | Ontario 511 | photos (needs a free key) | Open Government Licence – Ontario |
-| YouTube, picked by hand | official live streams (temples, cities) | YouTube's player and terms |
+| YouTube, picked by hand | official live streams (temples, roads) | YouTube's player and terms |
 
 Never: cameras found by scanning, unsecured or "exposed" cameras, private CCTV, anything behind a
 login, plate readers, or anything that tracks people. Video is never copied, relayed or recorded:
@@ -52,6 +52,7 @@ count as "not checked", never as broken, and those two servers get fewer request
 
 Add it to `sources/youtube.json` with the channel id, the position, and `official`: a page of the
 place itself (its website) that shows or links the same stream. Without that page it is not added.
+A road or street camera must be streamed by its own owner, on the owner's own channel or website.
 
 ## Reporting a camera
 

@@ -340,6 +340,22 @@
       "evidence": "India's Ministry of Tourism lists this channel as the temple's live darshan; it streams several poojas every morning (checked 23 Dec 2026).",
       "hours": "poojas, mostly 6:30 am to noon",
       "tz": "Asia/Kolkata"
+    },
+    {
+      "id": "yt:coimbatore-avinashi-road",
+      "name": "Avinashi Road, Coimbatore",
+      "about": "Road traffic, live from the company Onwords, whose software counts the vehicles. Position is approximate",
+      "region": "Chinniyampalayam, Coimbatore, Tamil Nadu",
+      "cc": "IN",
+      "cat": "road",
+      "lat": 11.0536,
+      "lon": 77.0627,
+      "channel": "UCtTXCi1hqb2WZS9KNR_V5Wg",
+      "channelName": "Onwords Smart Solutions",
+      "official": "https://www.youtube.com/@OnwordsSmartSolutions/streams",
+      "evidence": "The company's own channel, linked from its website onwords.in; the video text says it is its own road camera. New videos start about 2 am, 8 am and 7:30 pm; the latest one ended on 22 December 2026 at about 3 pm (checked 23 Dec 2026). The stream names only Avinashi Road, so it is pinned on the road beside the company's office there.",
+      "hours": "most of the day and night, not every day",
+      "tz": "Asia/Kolkata"
     }
   ]
 }
