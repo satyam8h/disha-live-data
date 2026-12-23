@@ -6,6 +6,7 @@ import * as tfl from '../builder/adapters/tfl.mjs';
 import * as caltrans from '../builder/adapters/caltrans.mjs';
 import * as hktd from '../builder/adapters/hktd.mjs';
 import * as drivebc from '../builder/adapters/drivebc.mjs';
+import * as nsw from '../builder/adapters/nsw.mjs';
 import * as on511 from '../builder/adapters/on511.mjs';
 import * as youtube from '../builder/adapters/youtube.mjs';
 import { normalize } from '../builder/lib/record.mjs';
@@ -153,4 +154,17 @@ test('youtube: a channel stream is followed by its channel and never claimed as 
   assert.deepEqual(k.views[0].yt, { c: 'UCdMj2twWfMHXrWgX5oVdoyA' });
   assert.equal(checks['yt:kashi-vishwanath'].live, null);
   assert.equal(checks['yt:kashi-vishwanath'].ok, null);
+});
+
+test('new south wales: photos with their direction; a camera replaced by road works pictures is left out', () => {
+  const { cameras, skipped } = nsw.parseList(fx.NSW_LIST);
+  const [r, amp] = valid(cameras);
+  assert.equal(r.name, 'Alison Road (Randwick)');
+  assert.equal(r.dir, 'NW');
+  assert.equal(r.cc, 'AU');
+  assert.equal(r.region, 'Sydney');
+  assert.equal(r.kind, 'photo');
+  assert.ok(r.lat < 0 && r.lon > 150);
+  assert.match(amp.views[0].img, /king_st_&_sussex_st_sydney\.jpeg$/);
+  assert.deepEqual(skipped.map((s) => s.why), ['provider: camera switched off']);
 });

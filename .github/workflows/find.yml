@@ -1,0 +1,39 @@
+name: Look for live cameras in India
+
+# Four times a day, at different hours in India: see finder/find.mjs. It only writes a list to look
+# through, report/found.md. Needs the YOUTUBE_API_KEY secret; without it, it does nothing.
+
+on:
+  schedule:
+    - cron: '43 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the list is committed to report/
+
+concurrency:
+  group: finder
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Look
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node finder/find.mjs
+      - name: Save the list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add report
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Finder: live cameras in India, $(date -u +%Y-%m-%d)"
+            git pull --rebase --quiet origin main
+            git push --quiet origin HEAD:main
+          fi

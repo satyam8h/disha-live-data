@@ -52,6 +52,16 @@ export const SOURCES = {
     home: 'https://www.drivebc.ca/',
     media: 'photo',
   },
+  nsw: {
+    name: 'Live Traffic NSW cameras',
+    operator: 'Transport for NSW',
+    country: 'AU',
+    licence: 'Creative Commons Attribution',
+    licenceUrl: 'https://opendata.transport.nsw.gov.au/dataset/live-traffic-cameras',
+    credit: 'Source: Transport for NSW, Creative Commons Attribution',
+    home: 'https://www.livetraffic.com/',
+    media: 'photo',
+  },
   on511: {
     name: 'Ontario 511 cameras',
     operator: 'Ontario Ministry of Transportation',
@@ -95,5 +105,7 @@ export const REJECTED = [
   { name: 'Relaying or re-hosting any provider’s video', why: 'Video always loads from the provider itself; Disha never copies or records it.' },
   { name: 'NYC DOT cameras', why: 'No clear permission for use in other apps.' },
   { name: 'Lithuania road cameras', why: 'No clear permission for use in other apps.' },
+  { name: 'Singapore traffic images', why: 'Free to use, but every picture gets a new address, so a list built every 3 hours would show old photos. Needs work in the app first.' },
+  { name: 'New Zealand (NZTA) cameras', why: 'Its terms ask each publisher to register, and limit commercial use.' },
   { name: 'Commercial webcam sites without an API', why: 'No permission to embed or list them.' },
 ];

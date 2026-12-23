@@ -26,11 +26,12 @@ import * as tfl from './adapters/tfl.mjs';
 import * as caltrans from './adapters/caltrans.mjs';
 import * as hktd from './adapters/hktd.mjs';
 import * as drivebc from './adapters/drivebc.mjs';
+import * as nsw from './adapters/nsw.mjs';
 import * as on511 from './adapters/on511.mjs';
 import * as youtube from './adapters/youtube.mjs';
 import { pagesOf } from './adapters/pages.mjs';
 
-export const ADAPTERS = { fintraffic, tfl, caltrans, hktd, drivebc, on511, youtube, aqiin: pagesOf('aqiin') };
+export const ADAPTERS = { fintraffic, tfl, caltrans, hktd, drivebc, nsw, on511, youtube, aqiin: pagesOf('aqiin') };
 
 const KEEP_LIST_MS = 48 * 3600 * 1000;      // a failed source falls back to its last list this long
 const KEEP_CHECK_MS = 14 * 24 * 3600 * 1000; // checks of cameras no longer listed are dropped after this

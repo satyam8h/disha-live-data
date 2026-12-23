@@ -20,6 +20,7 @@ list, or an official stream:
 | Caltrans (California) | live video streams and photos | public data for third-party use |
 | Hong Kong Transport Department | photos, about every 2 min | DATA.GOV.HK terms |
 | DriveBC (British Columbia) | photos | Open Government Licence – BC |
+| Transport for NSW (Australia) | photos | Creative Commons Attribution |
 | Ontario 511 | photos (needs a free key) | Open Government Licence – Ontario |
 | YouTube, picked by hand | official live streams (temples, roads) | YouTube's player and terms |
 | AQI.in, picked by hand | a pin and a link to its live page, no picture (`sources/pages.json`) | feeds belong to AQI.in; link only |
@@ -54,6 +55,13 @@ count as "not checked", never as broken, and those two servers get fewer request
 Add it to `sources/youtube.json` with the channel id, the position, and `official`: a page of the
 place itself (its website) that shows or links the same stream. Without that page it is not added.
 A road or street camera must be streamed by its own owner, on the owner's own channel or website.
+
+## The finder
+
+Four times a day `.github/workflows/find.yml` searches YouTube for live cameras in India and writes
+the likely ones to [report/found.md](report/found.md). It never adds a camera by itself: each one is
+opened and checked first, by the rules above. It needs the `YOUTUBE_API_KEY` secret and uses 32 of
+YouTube's 100 free searches a day. A channel that did not pass goes in `finder/reviewed.json`.
 
 ## Reporting a camera
 

@@ -107,3 +107,9 @@ export const TS = Buffer.concat([Buffer.from([0x47, 0x40, 0x11, 0x10]), Buffer.a
 export const MASTER = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-STREAM-INF:BANDWIDTH=600000,RESOLUTION=640x360\nchunklist_w123.m3u8\n';
 export const MEDIA_LIVE = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:4\n#EXT-X-MEDIA-SEQUENCE:5021\n#EXT-X-PROGRAM-DATE-TIME:2026-12-20T16:59:52Z\n#EXTINF:4.0,\nmedia_w123_5021.ts\n#EXT-X-PROGRAM-DATE-TIME:2026-12-20T16:59:56Z\n#EXTINF:4.0,\nmedia_w123_5022.ts\n';
 export const MEDIA_ENDED = '#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:4.0,\nmedia_1.ts\n#EXT-X-ENDLIST\n';
+
+export const NSW_LIST = { type: 'FeatureCollection', features: [
+  { type: 'Feature', id: 'd103f206-1abb-4056-bf3d-2da06e579be4', geometry: { type: 'Point', coordinates: [151.23122, -33.90641] }, properties: { region: 'SYD_MET', title: 'Alison Road (Randwick)', view: 'Alison Road at Darley Road looking north-west towards Anzac Parade.', direction: 'N-W', href: 'https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/alison_road_randwick.jpeg' } },
+  { type: 'Feature', id: 'ddc95b81-9225-45e7-98b1-e54e369522a6', geometry: { type: 'Point', coordinates: [151.203629, -33.868728] }, properties: { region: 'SYD_MET', title: 'King St & Sussex St (Sydney)', view: 'King Street looking east towards the city.', direction: 'E', href: 'https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/king_st_&_sussex_st_sydney.jpeg' } },
+  { type: 'Feature', id: 'deed2090-7deb-429d-8cf7-0b247c17f653', geometry: { type: 'Point', coordinates: [150.2315, -33.582099] }, properties: { region: 'REG_WEST', title: 'Great Western Highway (Victoria Pass)', view: 'While the work is underway, the Live Traffic NSW camera at this location will be switched off.', direction: 'E', href: 'https://data.livetraffic.com/cameras/victoriapass_15.jpg' } },
+] };
