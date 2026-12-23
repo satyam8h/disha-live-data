@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '43 1,7,13,19 * * *'
   workflow_dispatch:
+    inputs:
+      all:
+        description: 'A large round: 44 of the 100 free searches of the day'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # the list is committed to report/
@@ -26,6 +31,7 @@ jobs:
       - name: Look
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ALL: ${{ inputs.all }}
         run: node finder/find.mjs
       - name: Save the list
         run: |

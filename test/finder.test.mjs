@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { find, keyShape, markdown, queriesFor, score, QUERIES, SEARCHES_PER_RUN } from '../finder/find.mjs';
+import { find, planFor, keyShape, markdown, queriesFor, score, QUERIES, SEARCHES_PER_RUN } from '../finder/find.mjs';
 
 const NOW = Date.parse('2026-12-24T07:43:00Z');
 const ch = (n) => `UC${String(n).padStart(22, '0')}`;
@@ -16,6 +16,8 @@ const VIDEOS = [
   vid(4, 'Street live camera Tokyo Japan'),
   vid(5, 'Market road live camera', { liveBroadcastContent: 'none' }),
   vid(6, 'Beach live camera Goa'),
+  vid(8, 'Street live camera Seoul 24/7'),
+  vid(10, 'Village road live camera'),
   vid(7, 'Highway live camera, already listed'),
 ];
 function api(calls = []) {
@@ -23,6 +25,7 @@ function api(calls = []) {
     calls.push({ url, opts });
     const u = new URL(url);
     if (u.pathname.endsWith('/search')) return { items: VIDEOS.map((v) => ({ id: { videoId: v.id }, snippet: { channelId: v.snippet.channelId } })) };
+    if (u.pathname.endsWith('/channels')) return { items: [{ id: ch(10), snippet: { country: 'IN' } }] };
     const ids = u.searchParams.get('id').split(',');
     return { items: VIDEOS.filter((v) => ids.includes(v.id)) };
   };
@@ -32,7 +35,7 @@ const quiet = { log: () => {} };
 test('finder: keeps fixed cameras in India, drops news, drives, other countries, ended and listed ones', async () => {
   const calls = [];
   const r = await find({ key: 'SECRET', now: NOW, get: api(calls), listed: [ch(7)], ...quiet });
-  assert.deepEqual(r.found.map((c) => c.channel).sort(), [ch(1), ch(6)]);
+  assert.deepEqual(r.found.map((c) => c.channel).sort(), [ch(1), ch(6), ch(10)]);
   assert.equal(calls.filter((c) => c.url.includes('/search')).length, SEARCHES_PER_RUN);
   assert.ok(calls.every((c) => !c.url.includes('SECRET')), 'the key is never in an address');
   assert.ok(calls.every((c) => c.opts.headers['x-goog-api-key'] === 'SECRET'));
@@ -42,7 +45,7 @@ test('finder: keeps fixed cameras in India, drops news, drives, other countries,
 test('finder: counts how often a stream was seen, forgets old ones, and never lists a rejected channel again', async () => {
   const a = await find({ key: 'k', now: NOW, get: api(), ...quiet });
   const later = NOW + 6 * 3600 * 1000;
-  const old = { channel: ch(9), name: 'x', title: 'x', video: 'x', score: 9, first: '2026-10-01T00:00:00Z', last: '2026-10-02T00:00:00Z', times: 3 };
+  const old = { channel: ch(9), name: 'x', title: 'x', video: 'x', score: 9, first: '2026-10-01T00:00:00Z', last: '2026-10-02T00:00:00Z', times: 3, india: true };
   const b = await find({ key: 'k', now: later, get: api(), seen: [...a.found, old], rejected: [ch(6)], ...quiet });
   const one = b.found.find((c) => c.channel === ch(1));
   assert.equal(one.times, 2);
@@ -65,9 +68,9 @@ test('finder: every search comes up within a day, and a day stays well under the
 
 test('finder: titles cannot break the page', () => {
   const at = new Date(NOW).toISOString();
-  const md = markdown([{ score: 5, title: 'A | [x](http://bad) <b> @someone', name: 'N', video: 'v', channel: 'c', times: 1, last: at }], at);
+  const md = markdown([{ score: 5, live: true, title: 'A | [x](http://bad) <b> @someone', name: 'N', video: 'v', channel: 'c', times: 1, last: at }], at);
   const row = md.trim().split('\n').at(-1);
-  assert.equal(row.split('|').length, 7);
+  assert.equal(row.split('|').length, 8);
   assert.ok(!row.includes('<b>') && !row.includes('](http://bad)') && !row.includes('@'));
   assert.ok(score({ ...VIDEOS[0], now: NOW }) > score({ ...VIDEOS[2], now: NOW }));
 });
@@ -79,4 +82,10 @@ test('finder: says what is wrong with a pasted key without showing it', () => {
   assert.match(keyShape(good.slice(0, 20)), /too short/);
   assert.match(keyShape('API key 1'), /name of the key/);
   for (const k of [good, `key=${good}`, good.slice(0, 20), 'zzzzqqqq']) assert.ok(!keyShape(k).includes(k));
+});
+
+test('finder: also finds cameras that are off right now, and a large round stays within the day', () => {
+  const D = 24 * 3600 * 1000;
+  assert.notEqual(planFor(NOW)[0].ended, planFor(NOW + D)[0].ended);
+  assert.ok(planFor(NOW, true).length <= 50);
 });
