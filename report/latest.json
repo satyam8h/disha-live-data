@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T19:12:30.337Z",
-  "build": "202612231912",
+  "generated": "2026-12-23T19:28:40.583Z",
+  "build": "202612231928",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -27,16 +27,16 @@
       "page": 21
     },
     "verified": {
-      "live": 1306,
-      "liveAlsoPlayableWithHlsJs": 1306,
-      "liveWithWorkingPhoto": 1305,
+      "live": 1314,
+      "liveAlsoPlayableWithHlsJs": 1314,
+      "liveWithWorkingPhoto": 1313,
       "clip": 800,
-      "photo": 5016
+      "photo": 5010
     },
     "externalOnly": 21,
     "stale": 3,
     "failing": 3,
-    "untested": 27,
+    "untested": 25,
     "providerOff": 293,
     "invalid": 0,
     "countries": [
@@ -63,7 +63,7 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 524,
+      "ms": 209,
       "entries": 810,
       "views": 2267,
       "kinds": {
@@ -84,7 +84,7 @@
       "published": 800,
       "skipped": 89,
       "invalid": 0,
-      "ms": 278,
+      "ms": 348,
       "entries": 800,
       "views": 800,
       "kinds": {
@@ -104,7 +104,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 9372,
+      "ms": 7339,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -112,8 +112,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2141,
-        "live": 1306,
+        "photo": 2133,
+        "live": 1314,
         "failing": 3,
         "stale": 1
       },
@@ -128,7 +128,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 268,
+      "ms": 185,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -148,15 +148,15 @@
       "published": 1056,
       "skipped": 17,
       "invalid": 0,
-      "ms": 635,
+      "ms": 474,
       "entries": 1056,
       "views": 1056,
       "kinds": {
         "photo": 1056
       },
       "classes": {
-        "photo": 1052,
-        "untested": 4
+        "photo": 1054,
+        "untested": 2
       },
       "licence": "Open Government Licence – British Columbia",
       "credit": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)"
@@ -187,7 +187,7 @@
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 178,
+      "ms": 315,
       "entries": 23,
       "views": 23,
       "kinds": {
