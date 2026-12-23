@@ -47,8 +47,10 @@ const index = JSON.parse(fs.readFileSync(path.join(folder, 'index.json')));
 const bits = Buffer.from(index.cover.bits, 'base64');
 let squares = 0, answered = 0, found = 0;
 for (let i = 0; i < index.cover.cols * index.cover.rows; i++) {
-  if (!(bits[i >> 3] & (1 << (i & 7))) || squares++ % 40) continue; // one in 40 of all squares of India
+  if (!(bits[i >> 3] & (1 << (i & 7))) || squares++ % 40) continue; // one in 40
   const lon = index.cover.west + ((i % index.cover.cols) + 0.5) * index.cover.step, lat = index.cover.south + (Math.floor(i / index.cover.cols) + 0.5) * index.cover.step;
+  const [west, south, east, north] = CONFIG.places.area; // open sea at the corners of the outline
+  if (lon < west || lon > east || lat < south || lat > north) continue;
   answered++;
   try { if ((await ask('fuel', lat, lon)).places.length) found++; } catch (e) { problems.push(`${lat.toFixed(2)},${lon.toFixed(2)}: ${e.message}`); }
 }
