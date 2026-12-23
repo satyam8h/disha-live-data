@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T01:15:33.324Z",
-  "build": "202612230115",
+  "generated": "2026-12-23T07:32:56.084Z",
+  "build": "202612230732",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,27 +15,27 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7430,
-    "entries": 7130,
+    "providerRows": 7437,
+    "entries": 7137,
     "duplicatesRemoved": 3,
-    "uniqueCameras": 7127,
-    "views": 8586,
+    "uniqueCameras": 7134,
+    "views": 8593,
     "byKind": {
       "photo": 4135,
       "clip": 793,
-      "live": 2199
+      "live": 2206
     },
     "verified": {
-      "live": 1317,
-      "liveAlsoPlayableWithHlsJs": 1317,
-      "liveWithWorkingPhoto": 1315,
+      "live": 1315,
+      "liveAlsoPlayableWithHlsJs": 1315,
+      "liveWithWorkingPhoto": 1313,
       "clip": 793,
-      "photo": 5001
+      "photo": 5004
     },
     "externalOnly": 0,
-    "stale": 4,
-    "failing": 1,
-    "untested": 11,
+    "stale": 3,
+    "failing": 2,
+    "untested": 17,
     "providerOff": 300,
     "invalid": 0,
     "countries": [
@@ -46,7 +46,7 @@
       "IN",
       "US"
     ],
-    "india": 1
+    "india": 8
   },
   "checks": {
     "thisBuild": 1250,
@@ -62,7 +62,7 @@
       "published": 811,
       "skipped": 0,
       "invalid": 0,
-      "ms": 952,
+      "ms": 522,
       "entries": 811,
       "views": 2270,
       "kinds": {
@@ -83,7 +83,7 @@
       "published": 793,
       "skipped": 96,
       "invalid": 0,
-      "ms": 311,
+      "ms": 648,
       "entries": 793,
       "views": 793,
       "kinds": {
@@ -103,7 +103,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 6015,
+      "ms": 7220,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -111,11 +111,10 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2130,
-        "live": 1317,
-        "untested": 1,
-        "stale": 2,
-        "failing": 1
+        "photo": 2133,
+        "live": 1315,
+        "failing": 2,
+        "stale": 1
       },
       "licence": "Public data published by Caltrans for third-party use",
       "credit": "Camera: Caltrans (California Department of Transportation)"
@@ -128,7 +127,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 189,
+      "ms": 96,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -148,7 +147,7 @@
       "published": 1056,
       "skipped": 17,
       "invalid": 0,
-      "ms": 348,
+      "ms": 165,
       "entries": 1056,
       "views": 1056,
       "kinds": {
@@ -182,19 +181,19 @@
       "id": "youtube",
       "name": "Official live streams on YouTube",
       "status": "ok",
-      "rows": 1,
-      "published": 1,
+      "rows": 8,
+      "published": 8,
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 56,
-      "entries": 1,
-      "views": 1,
+      "ms": 119,
+      "entries": 8,
+      "views": 8,
       "kinds": {
-        "live": 1
+        "live": 8
       },
       "classes": {
-        "untested": 1
+        "untested": 8
       },
       "licence": "Shown in YouTube’s own player under YouTube’s terms",
       "credit": "Stream shown with YouTube’s player; it belongs to its channel"
