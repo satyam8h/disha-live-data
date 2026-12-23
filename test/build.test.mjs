@@ -65,7 +65,7 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   }
 
   const t = report.totals;
-  assert.equal(t.uniqueCameras, 9);
+  assert.equal(t.uniqueCameras, 8 + readList().length);
   assert.equal(t.verified.live, 1, 'the Caltrans stream');
   assert.equal(t.verified.liveAlsoPlayableWithHlsJs, 1);
   assert.equal(t.verified.liveWithWorkingPhoto, 1);
@@ -73,10 +73,10 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   assert.equal(t.verified.photo, 1 + 1 + 1, 'one Finnish, one Hong Kong, one Caltrans still');
   assert.equal(t.failing, 1, 'the Hong Kong camera answering 503');
   assert.equal(t.stale, 1, 'the DriveBC photo five hours old');
-  assert.equal(t.untested, 2, 'the YouTube stream (live needs the API key) and the Finnish camera whose server refused the check (429)');
+  assert.equal(t.untested, 1 + readList().length, 'the YouTube streams (live needs the API key) and the Finnish camera whose server refused the check (429)');
   assert.equal(t.providerOff, 1 + 1 + 1 + 1, 'fi removed, tfl unavailable, caltrans out of service, bc off');
   assert.deepEqual(t.countries, ['CA', 'FI', 'GB', 'HK', 'IN', 'US']);
-  assert.equal(t.india, 1);
+  assert.equal(t.india, readList().filter((e) => e.cc === 'IN').length);
   const on = report.sources.find((s) => s.id === 'on511');
   assert.equal(on.status, 'needs key');
   assert.match(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), /Disha Live camera catalogue/);
