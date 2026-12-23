@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import * as fx from './fixtures.mjs';
 import { build } from '../builder/run.mjs';
+import { readList } from '../builder/adapters/youtube.mjs';
 
 function fakeFetch(overrides = {}) {
   const seen = [];
@@ -52,7 +53,7 @@ test('build: tiles, index, report and page from every source, with checks', asyn
 
   const index = JSON.parse(fs.readFileSync(path.join(out, 'v1/index.json'), 'utf8'));
   assert.equal(index.version, 1);
-  assert.equal(index.total, 2 + 1 + 2 + 2 + 1 + 1); // fi, tfl, caltrans, hk, bc, youtube
+  assert.equal(index.total, 2 + 1 + 2 + 2 + 1 + readList().length); // fi, tfl, caltrans, hk, bc, youtube
   assert.ok(index.cells['65_28'], 'Varanasi square');
   assert.equal(index.sources.on511, undefined, 'a source that published nothing has no credit line');
   assert.ok(index.sources.fintraffic.credit);
