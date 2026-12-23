@@ -1,5 +1,5 @@
 // New South Wales, Australia: Transport for NSW's Live Traffic cameras. Photos at fixed addresses,
-// with the time printed on each picture. One GeoJSON list per build, no key needed.
+// a new one about every minute, with the time printed on each. One GeoJSON list per build, no key needed.
 
 const LIST = 'https://data.livetraffic.com/cameras/traffic-cam.json';
 
@@ -27,6 +27,7 @@ export function parseList(json) {
       region: REGIONS[p.region] || 'New South Wales',
       cat: 'road',
       views: [{ img: p.href }],
+      every: 60,
       dir: dir(p.direction),
       prov: { on: true },
     });

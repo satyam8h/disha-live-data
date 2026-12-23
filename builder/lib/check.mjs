@@ -52,8 +52,17 @@ export const refusedStatus = (status) => status === 403 || status === 429;
 export function inconclusive(now, why) { return { at: now, ok: null, why }; }
 const netWhy = (e) => (e.code === 'timeout' ? null : 'could not reach the server');
 
+/**
+ * Picture servers that answer phones but give the build machine a web page instead of the photo.
+ * They are not asked again and again: their cameras count as not checked.
+ */
+const NOT_ASKED = new Set(['webcams.transport.nsw.gov.au']);
+const NOT_ASKED_WHY = 'its server does not answer our checks';
+export const notAsked = (rec) => { const v = rec.views[0] || {}; const u = v.hls || v.vid || v.img; return !!u && NOT_ASKED.has(new URL(u).hostname); };
+
 /** Older checks, kept between builds, read with today's rules. */
-export function reclassify(c) {
+export function reclassify(c, id = '') {
+  if (c && c.ok === false && id.startsWith('nsw:') && /text\/html/.test(c.why || '')) return inconclusive(c.at, NOT_ASKED_WHY);
   if (!c || c.ok !== false) return c;
   if (/^((stream |video segment )?HTTP (403|429)|fetch failed|could not reach)/.test(c.why || '')) {
     const { live, cors, age, ...rest } = c;
@@ -109,6 +118,7 @@ export async function checkHls(url, now = Date.now()) {
  * adapter instead.
  */
 export async function checkRecord(rec, now = Date.now()) {
+  if (notAsked(rec)) return inconclusive(now, NOT_ASKED_WHY);
   const v = rec.views[0] || {};
   if (v.hls) {
     const s = await checkHls(v.hls, now);

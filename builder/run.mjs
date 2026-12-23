@@ -51,7 +51,7 @@ export async function build(env = process.env) {
   const ONLY = env.ONLY ? new Set(env.ONLY.split(',').map((s) => s.trim())) : null;
 
   const prevStatus = {};
-  for (const [id, c] of Object.entries(readJSON(path.join(CARRY, 'status.json'), {}))) prevStatus[id] = reclassify(c);
+  for (const [id, c] of Object.entries(readJSON(path.join(CARRY, 'status.json'), {}))) prevStatus[id] = reclassify(c, id);
   const ctx = { getJSON, getText, request, env, now, log };
 
   const sources = [], all = [], invalid = [], skipped = [];

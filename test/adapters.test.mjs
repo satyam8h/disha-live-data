@@ -9,6 +9,7 @@ import * as drivebc from '../builder/adapters/drivebc.mjs';
 import * as nsw from '../builder/adapters/nsw.mjs';
 import * as on511 from '../builder/adapters/on511.mjs';
 import * as youtube from '../builder/adapters/youtube.mjs';
+import { checkRecord, reclassify } from '../builder/lib/check.mjs';
 import { normalize } from '../builder/lib/record.mjs';
 
 const valid = (list) => list.map((c) => { const n = normalize(c); assert.ok(n.rec, `${c.id}: ${n.error}`); return n.rec; });
@@ -167,4 +168,13 @@ test('new south wales: photos with their direction; a camera replaced by road wo
   assert.ok(r.lat < 0 && r.lon > 150);
   assert.match(amp.views[0].img, /king_st_&_sussex_st_sydney\.jpeg$/);
   assert.deepEqual(skipped.map((s) => s.why), ['provider: camera switched off']);
+});
+
+test('new south wales: its picture server is not asked by the build, and is never called broken for that', async () => {
+  const [r] = valid(nsw.parseList(fx.NSW_LIST).cameras);
+  const real = globalThis.fetch;
+  globalThis.fetch = () => { throw new Error('asked'); };
+  try { assert.equal((await checkRecord(r, 1)).ok, null); } finally { globalThis.fetch = real; }
+  assert.equal(reclassify({ at: 1, ok: false, why: 'not an image (text/html)' }, r.id).ok, null);
+  assert.equal(reclassify({ at: 1, ok: false, why: 'not an image (text/html)' }, 'hk:H210F').ok, false);
 });
