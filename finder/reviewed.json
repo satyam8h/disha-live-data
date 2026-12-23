@@ -1,4 +1,33 @@
 {
   "about": "Channels the finder must not list again, each with the reason.",
-  "no": []
+  "no": [
+    {
+      "channel": "UCJsmL53r99tBAqTPJPoUNqw",
+      "why": "construction videos, not a camera"
+    },
+    {
+      "channel": "UCS_VkBFpENVskkYJH3FOsyQ",
+      "why": "filmed by hand"
+    },
+    {
+      "channel": "UCfF7ObzLBmPtAvq_ABZP5gg",
+      "why": "filmed by hand"
+    },
+    {
+      "channel": "UCoaTQmtvZc3OfbxHxoe6nXg",
+      "why": "vlogs, not a camera"
+    },
+    {
+      "channel": "UCwwwn1Jol2Pp-YLWmKtkcAA",
+      "why": "gaming and phone videos"
+    },
+    {
+      "channel": "UCE4GB42V5snV_ptZ_hP4c3A",
+      "why": "in Singapore"
+    },
+    {
+      "channel": "UCjpE7UdNq6oK5mOBKGjpjgA",
+      "why": "in Singapore"
+    }
+  ]
 }

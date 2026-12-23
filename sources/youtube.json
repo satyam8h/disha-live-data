@@ -372,6 +372,38 @@
       "evidence": "The channel's own camera outside its shop: the video text says it shows live road traffic from a CCTV camera. Streams last one or two hours, at no fixed time; the latest was on 23 December 2026 (checked 24 Dec 2026). The channel also posts other videos. Pinned at Pajeer village, not at the shop.",
       "hours": "an hour or two, not every day",
       "tz": "Asia/Kolkata"
+    },
+    {
+      "id": "yt:karimkunnam",
+      "name": "Karimkunnam town, Kerala",
+      "about": "Town road with buses, shops and a zebra crossing. Position is approximate",
+      "region": "Karimkunnam, Idukki, Kerala",
+      "cc": "IN",
+      "cat": "road",
+      "lat": 9.84808,
+      "lon": 76.68527,
+      "channel": "UCeqL_S55ePyvJ00KGMttxTA",
+      "channelName": "KARIMKUNNAM COM",
+      "official": "https://www.youtube.com/@KARIMKUNNAMCOM/streams",
+      "evidence": "The town website's own channel, which links karimkunnam.com. Frames of past streams show one fixed camera over the main road, marked 'Live View from Karimkunnam, Kerala, India'. Streams run from under an hour to about 12 hours, with gaps of days; the latest was on 23 December 2026 (checked 24 Dec 2026). Pinned on the main road of the town.",
+      "hours": "some hours at a time, not every day",
+      "tz": "Asia/Kolkata"
+    },
+    {
+      "id": "yt:malda-gour-village",
+      "name": "Village road near Gour, Malda",
+      "about": "Village road with trucks, bikes and animals, from a home's own camera. Position is approximate",
+      "region": "Gour, Malda, West Bengal",
+      "cc": "IN",
+      "cat": "road",
+      "lat": 24.87,
+      "lon": 88.13,
+      "channel": "UCceweocqPv6Me69cm6sGDlA",
+      "channelName": "Village CCTV",
+      "official": "https://www.youtube.com/@villagecctv/streams",
+      "evidence": "The channel's own fixed camera: frames of different days show the same yard and road. Streams of one to two and a half hours on most days; the latest was on 22 December 2026 (checked 24 Dec 2026). The titles name only Malda and Gour, so it is pinned in the Gour area, not at the house.",
+      "hours": "one or two hours, most days",
+      "tz": "Asia/Kolkata"
     }
   ]
 }
