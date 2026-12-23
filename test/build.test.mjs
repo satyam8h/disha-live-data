@@ -123,6 +123,7 @@ test('link-only cameras: a pin and the owner’s page, never a picture or a chec
   for (const r of pins) {
     assert.equal(r.kind, 'page');
     assert.deepEqual(r.views, []);
+    assert.equal(r.by, undefined, 'the app reads "by" as a YouTube channel');
     assert.match(r.page, /^https:\/\/www\.aqi\.in\/in\/live-camera\/india\//);
     assert.ok(!status[r.id], 'never claimed as checked');
     assert.ok(r.lat > 6 && r.lat < 37.5 && r.lon > 68 && r.lon < 97.5, `${r.id} is in India`);

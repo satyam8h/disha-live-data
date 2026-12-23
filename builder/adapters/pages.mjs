@@ -15,7 +15,7 @@ export const readPages = (src, file = LIST_FILE) => JSON.parse(fs.readFileSync(f
 export const pagesOf = (src) => ({
   async fetchCameras({ entries = readPages(src) } = {}) {
     return {
-      cameras: entries.map(({ id, name, about, by, region, cc, cat, lat, lon, page }) => ({ id, src, name, about, by, region, cc, cat, lat, lon, page, views: [] })),
+      cameras: entries.map(({ id, name, about, region, cc, cat, lat, lon, page }) => ({ id, src, name, about, region, cc, cat, lat, lon, page, views: [] })),
       skipped: [],
     };
   },
