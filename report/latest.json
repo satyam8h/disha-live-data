@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T19:28:40.583Z",
-  "build": "202612231928",
+  "generated": "2026-12-23T19:41:22.114Z",
+  "build": "202612231941",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,31 +15,32 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7472,
-    "entries": 7179,
+    "providerRows": 7725,
+    "entries": 7431,
     "duplicatesRemoved": 3,
-    "uniqueCameras": 7176,
-    "views": 8612,
+    "uniqueCameras": 7428,
+    "views": 8864,
     "byKind": {
-      "photo": 4134,
+      "photo": 4386,
       "clip": 800,
       "live": 2221,
       "page": 21
     },
     "verified": {
-      "live": 1314,
-      "liveAlsoPlayableWithHlsJs": 1314,
-      "liveWithWorkingPhoto": 1313,
+      "live": 1319,
+      "liveAlsoPlayableWithHlsJs": 1319,
+      "liveWithWorkingPhoto": 1318,
       "clip": 800,
-      "photo": 5010
+      "photo": 5005
     },
     "externalOnly": 21,
     "stale": 3,
-    "failing": 3,
-    "untested": 25,
-    "providerOff": 293,
+    "failing": 253,
+    "untested": 27,
+    "providerOff": 294,
     "invalid": 0,
     "countries": [
+      "AU",
       "CA",
       "FI",
       "GB",
@@ -50,7 +51,7 @@
     "india": 44
   },
   "checks": {
-    "thisBuild": 1250,
+    "thisBuild": 1500,
     "fullCheck": false,
     "perSourceBudget": 250
   },
@@ -63,7 +64,7 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 209,
+      "ms": 500,
       "entries": 810,
       "views": 2267,
       "kinds": {
@@ -84,7 +85,7 @@
       "published": 800,
       "skipped": 89,
       "invalid": 0,
-      "ms": 348,
+      "ms": 209,
       "entries": 800,
       "views": 800,
       "kinds": {
@@ -104,7 +105,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 7339,
+      "ms": 2513,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -112,8 +113,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2133,
-        "live": 1314,
+        "photo": 2128,
+        "live": 1319,
         "failing": 3,
         "stale": 1
       },
@@ -128,7 +129,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 185,
+      "ms": 107,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -148,7 +149,7 @@
       "published": 1056,
       "skipped": 17,
       "invalid": 0,
-      "ms": 474,
+      "ms": 540,
       "entries": 1056,
       "views": 1056,
       "kinds": {
@@ -162,6 +163,27 @@
       "credit": "Contains information licensed under the Open Government Licence – British Columbia (DriveBC)"
     },
     {
+      "id": "nsw",
+      "name": "Live Traffic NSW cameras",
+      "status": "ok",
+      "rows": 253,
+      "published": 252,
+      "skipped": 1,
+      "invalid": 0,
+      "ms": 509,
+      "entries": 252,
+      "views": 252,
+      "kinds": {
+        "photo": 252
+      },
+      "classes": {
+        "failing": 250,
+        "untested": 2
+      },
+      "licence": "Creative Commons Attribution",
+      "credit": "Source: Transport for NSW, Creative Commons Attribution"
+    },
+    {
       "id": "on511",
       "name": "Ontario 511 cameras",
       "status": "needs key",
@@ -170,7 +192,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 0,
+      "ms": 1,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -187,7 +209,7 @@
       "skipped": 0,
       "invalid": 0,
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 315,
+      "ms": 278,
       "entries": 23,
       "views": 23,
       "kinds": {
@@ -207,7 +229,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 0,
+      "ms": 1,
       "entries": 21,
       "views": 0,
       "kinds": {
@@ -248,6 +270,14 @@
     {
       "name": "Lithuania road cameras",
       "why": "No clear permission for use in other apps."
+    },
+    {
+      "name": "Singapore traffic images",
+      "why": "Free to use, but every picture gets a new address, so a list built every 3 hours would show old photos. Needs work in the app first."
+    },
+    {
+      "name": "New Zealand (NZTA) cameras",
+      "why": "Its terms ask each publisher to register, and limit commercial use."
     },
     {
       "name": "Commercial webcam sites without an API",
