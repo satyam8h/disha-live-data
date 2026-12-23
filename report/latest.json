@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T19:50:15.769Z",
-  "build": "202612231950",
+  "generated": "2026-12-23T20:09:08.456Z",
+  "build": "202612232009",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,7 +15,7 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7725,
+    "providerRows": 7724,
     "entries": 7431,
     "duplicatesRemoved": 3,
     "uniqueCameras": 7428,
@@ -27,17 +27,17 @@
       "page": 21
     },
     "verified": {
-      "live": 1321,
-      "liveAlsoPlayableWithHlsJs": 1321,
-      "liveWithWorkingPhoto": 1320,
+      "live": 1307,
+      "liveAlsoPlayableWithHlsJs": 1307,
+      "liveWithWorkingPhoto": 1306,
       "clip": 800,
-      "photo": 5003
+      "photo": 5017
     },
     "externalOnly": 21,
     "stale": 3,
     "failing": 3,
     "untested": 277,
-    "providerOff": 294,
+    "providerOff": 293,
     "invalid": 0,
     "countries": [
       "AU",
@@ -64,7 +64,7 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 690,
+      "ms": 878,
       "entries": 810,
       "views": 2267,
       "kinds": {
@@ -85,7 +85,7 @@
       "published": 800,
       "skipped": 89,
       "invalid": 0,
-      "ms": 312,
+      "ms": 244,
       "entries": 800,
       "views": 800,
       "kinds": {
@@ -105,7 +105,7 @@
       "published": 3451,
       "skipped": 187,
       "invalid": 0,
-      "ms": 2890,
+      "ms": 9752,
       "entries": 3451,
       "views": 3451,
       "kinds": {
@@ -113,8 +113,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2126,
-        "live": 1321,
+        "photo": 2140,
+        "live": 1307,
         "failing": 3,
         "stale": 1
       },
@@ -129,7 +129,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 152,
+      "ms": 120,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -145,11 +145,11 @@
       "id": "drivebc",
       "name": "DriveBC highway cameras",
       "status": "ok",
-      "rows": 1073,
+      "rows": 1072,
       "published": 1056,
-      "skipped": 17,
+      "skipped": 16,
       "invalid": 0,
-      "ms": 808,
+      "ms": 969,
       "entries": 1056,
       "views": 1056,
       "kinds": {
@@ -170,7 +170,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 97,
+      "ms": 46,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -202,13 +202,14 @@
     {
       "id": "youtube",
       "name": "Official live streams on YouTube",
-      "status": "ok",
+      "status": "stale list",
       "rows": 23,
       "published": 23,
       "skipped": 0,
       "invalid": 0,
+      "error": "HTTP 400",
       "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 259,
+      "ms": 46,
       "entries": 23,
       "views": 23,
       "kinds": {
@@ -228,7 +229,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 0,
+      "ms": 1,
       "entries": 21,
       "views": 0,
       "kinds": {
