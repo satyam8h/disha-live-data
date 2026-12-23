@@ -68,6 +68,23 @@ export async function askGoogle(url, { headers }) {
   } finally { r.done(); }
 }
 
+/** What is wrong with a pasted key, without giving any of it away. */
+export function keyShape(key) {
+  if (/^AIza[\w-]{35}$/.test(key)) return 'has the shape of a Google API key';
+  if (/AIza[\w-]{35}/.test(key)) return 'has a Google API key in it, with something extra around it';
+  if (/^AIza/.test(key)) return `starts like a Google API key, but is too ${key.length < 39 ? 'short' : 'long'} or has odd characters`;
+  if (/[•*…]{3}/.test(key)) return 'is the hidden dots, not the key';
+  if (/apps\.googleusercontent\.com/.test(key)) return 'is a client ID, not an API key';
+  if (/^GOCSPX-/.test(key)) return 'is a client secret, not an API key';
+  if (/^https?:/.test(key)) return 'is a web address';
+  if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(key)) return 'is the ID of a key, not the key';
+  if (/^api key/i.test(key)) return 'is the name of the key, not the key';
+  if (/^YOUTUBE_API_KEY/i.test(key)) return 'is the name of the secret, not the key';
+  if (/^AQ\./.test(key)) return 'is one of Google’s newer keys (not the AIza kind)';
+  if (/^(gh[pousr]_|github_pat_)/.test(key)) return 'is a GitHub token, not a Google key';
+  return `is something else: ${key.length < 20 ? 'short' : key.length > 60 ? 'long' : 'about as long as a key'}${/\s/.test(key) ? ', with spaces' : ''}`;
+}
+
 const readJSON = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return fallback; throw e; } };
 const clean = (s, max) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, max);
 
@@ -129,7 +146,7 @@ ${rows.join('\n')}
 
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
   const key = (process.env.YOUTUBE_API_KEY || '').trim();
-  if (key) console.log(`the key ${/^AIza[\w-]{35}$/.test(key) ? 'looks like' : 'does not look like'} a usual Google API key`);
+  if (key) console.log(`the key: ${keyShape(key)}`);
   if (!key) { console.log('No YOUTUBE_API_KEY secret yet: nothing searched. See the README, "The finder".'); process.exit(0); }
   const F = path.join(ROOT, 'report', 'found.json');
   const now = Date.now();

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { find, markdown, queriesFor, score, QUERIES, SEARCHES_PER_RUN } from '../finder/find.mjs';
+import { find, keyShape, markdown, queriesFor, score, QUERIES, SEARCHES_PER_RUN } from '../finder/find.mjs';
 
 const NOW = Date.parse('2026-12-24T07:43:00Z');
 const ch = (n) => `UC${String(n).padStart(22, '0')}`;
@@ -70,4 +70,13 @@ test('finder: titles cannot break the page', () => {
   assert.equal(row.split('|').length, 7);
   assert.ok(!row.includes('<b>') && !row.includes('](http://bad)') && !row.includes('@'));
   assert.ok(score({ ...VIDEOS[0], now: NOW }) > score({ ...VIDEOS[2], now: NOW }));
+});
+
+test('finder: says what is wrong with a pasted key without showing it', () => {
+  const good = `AIza${'x'.repeat(35)}`;
+  assert.match(keyShape(good), /has the shape/);
+  assert.match(keyShape(`key=${good}`), /something extra/);
+  assert.match(keyShape(good.slice(0, 20)), /too short/);
+  assert.match(keyShape('API key 1'), /name of the key/);
+  for (const k of [good, `key=${good}`, good.slice(0, 20), 'zzzzqqqq']) assert.ok(!keyShape(k).includes(k));
 });
