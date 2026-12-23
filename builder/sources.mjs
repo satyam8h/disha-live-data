@@ -74,6 +74,16 @@ export const SOURCES = {
     media: 'live',
     key: 'YOUTUBE_API_KEY',
   },
+  aqiin: {
+    name: 'AQI.in live cameras',
+    operator: 'AQI.in; some cameras are run by volunteers in its camera programme',
+    country: 'IN',
+    licence: 'Link only: the feeds belong to AQI.in and are watched on its website',
+    licenceUrl: 'https://www.aqi.in/in/community-aqi-camera',
+    credit: 'Camera: AQI.in, watched on its own website',
+    home: 'https://www.aqi.in/in/live-camera',
+    media: 'page',
+  },
 };
 
 /** Looked at in the research phase and left out, with the reason. Listed in the report. */

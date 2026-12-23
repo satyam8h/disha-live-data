@@ -8,6 +8,9 @@ import path from 'node:path';
 import * as fx from './fixtures.mjs';
 import { build } from '../builder/run.mjs';
 import { readList } from '../builder/adapters/youtube.mjs';
+import { readPages } from '../builder/adapters/pages.mjs';
+
+const PAGES = readPages('aqiin');
 
 function fakeFetch(overrides = {}) {
   const seen = [];
@@ -53,7 +56,7 @@ test('build: tiles, index, report and page from every source, with checks', asyn
 
   const index = JSON.parse(fs.readFileSync(path.join(out, 'v1/index.json'), 'utf8'));
   assert.equal(index.version, 1);
-  assert.equal(index.total, 2 + 1 + 2 + 2 + 1 + readList().length); // fi, tfl, caltrans, hk, bc, youtube
+  assert.equal(index.total, 2 + 1 + 2 + 2 + 1 + readList().length + PAGES.length); // fi, tfl, caltrans, hk, bc, youtube, aqi.in
   assert.ok(index.cells['65_28'], 'Varanasi square');
   assert.equal(index.sources.on511, undefined, 'a source that published nothing has no credit line');
   assert.ok(index.sources.fintraffic.credit);
@@ -65,7 +68,7 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   }
 
   const t = report.totals;
-  assert.equal(t.uniqueCameras, 8 + readList().length);
+  assert.equal(t.uniqueCameras, 8 + readList().length + PAGES.length);
   assert.equal(t.verified.live, 1, 'the Caltrans stream');
   assert.equal(t.verified.liveAlsoPlayableWithHlsJs, 1);
   assert.equal(t.verified.liveWithWorkingPhoto, 1);
@@ -76,7 +79,7 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   assert.equal(t.untested, 1 + readList().length, 'the YouTube streams (live needs the API key) and the Finnish camera whose server refused the check (429)');
   assert.equal(t.providerOff, 1 + 1 + 1 + 1, 'fi removed, tfl unavailable, caltrans out of service, bc off');
   assert.deepEqual(t.countries, ['CA', 'FI', 'GB', 'HK', 'IN', 'US']);
-  assert.equal(t.india, readList().filter((e) => e.cc === 'IN').length);
+  assert.equal(t.india, readList().filter((e) => e.cc === 'IN').length + PAGES.length);
   const on = report.sources.find((s) => s.id === 'on511');
   assert.equal(on.status, 'needs key');
   assert.match(fs.readFileSync(path.join(out, 'index.html'), 'utf8'), /Disha Live camera catalogue/);
@@ -108,4 +111,23 @@ test('build: a source that fails falls back to its last list, and checks carry o
   assert.equal(tflSrc.published, 1);
   const second = JSON.parse(fs.readFileSync(path.join(carry, 'status.json'), 'utf8'));
   assert.ok(Object.keys(second).length > Object.keys(first).length, 'the second build checked other cameras and kept the first ones');
+});
+
+test('link-only cameras: a pin and the owner’s page, never a picture or a check, and honest about the position', async () => {
+  const out = tmp(), carry = tmp();
+  const fake = fakeFetch();
+  const { kept, status } = await withFetch(fake, () => build({ OUT_DIR: out, CARRY_DIR: carry, FULL_CHECK: '1' }));
+  const pins = kept.filter((r) => r.src === 'aqiin');
+  assert.equal(pins.length, PAGES.length);
+  assert.equal(new Set(PAGES.map((e) => e.page)).size, PAGES.length);
+  for (const r of pins) {
+    assert.equal(r.kind, 'page');
+    assert.deepEqual(r.views, []);
+    assert.match(r.page, /^https:\/\/www\.aqi\.in\/in\/live-camera\/india\//);
+    assert.ok(!status[r.id], 'never claimed as checked');
+    assert.ok(r.lat > 6 && r.lat < 37.5 && r.lon > 68 && r.lon < 97.5, `${r.id} is in India`);
+  }
+  for (const e of PAGES) assert.match(e.about, e.placed === 'city' ? /middle of the city$/ : /pin is approximate$/);
+  assert.ok(pins.every((r) => /(middle of the city|approximate)$/.test(r.about)), 'the note on the position is not cut off');
+  assert.ok(!fake.seen.some((r) => r.url.includes('aqi.in')), 'the build never asks AQI.in for anything');
 });

@@ -22,6 +22,7 @@ list, or an official stream:
 | DriveBC (British Columbia) | photos | Open Government Licence – BC |
 | Ontario 511 | photos (needs a free key) | Open Government Licence – Ontario |
 | YouTube, picked by hand | official live streams (temples, roads) | YouTube's player and terms |
+| AQI.in, picked by hand | a pin and a link to its live page, no picture (`sources/pages.json`) | feeds belong to AQI.in; link only |
 
 Never: cameras found by scanning, unsecured or "exposed" cameras, private CCTV, anything behind a
 login, plate readers, or anything that tracks people. Video is never copied, relayed or recorded:
