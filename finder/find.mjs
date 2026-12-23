@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getJSON } from '../builder/lib/net.mjs';
+import { request } from '../builder/lib/net.mjs';
 import { readList } from '../builder/adapters/youtube.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,10 +56,22 @@ export function score(v) {
   return s;
 }
 
+/** Asks Google, and on a refusal says why in Google's own words, with the key taken out. */
+export async function askGoogle(url, { headers }) {
+  const r = await request(url, { timeout: 30000, headers: { accept: 'application/json', ...headers } });
+  try {
+    const j = await r.res.json().catch(() => ({}));
+    if (r.res.ok) return j;
+    const e = j.error || {};
+    const why = [e.details?.find((d) => d.reason)?.reason || e.errors?.[0]?.reason, e.message].filter(Boolean).join(': ');
+    throw Object.assign(new Error(`HTTP ${r.res.status} ${why.split(headers['x-goog-api-key']).join('[key]')}`.trim()), { status: r.res.status });
+  } finally { r.done(); }
+}
+
 const readJSON = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return fallback; throw e; } };
 const clean = (s, max) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, max);
 
-export async function find({ key, now = Date.now(), get = getJSON, seen = [], listed = [], rejected = [], queries = queriesFor(now), log = console.log }) {
+export async function find({ key, now = Date.now(), get = askGoogle, seen = [], listed = [], rejected = [], queries = queriesFor(now), log = console.log }) {
   // the key goes in a header, so it is never part of an address that could end up in a log
   const ask = (method, params) => get(`${API}${method}?${new URLSearchParams(params)}`, { headers: { 'x-goog-api-key': key } });
   const skip = new Set([...listed, ...rejected]);
@@ -116,7 +128,8 @@ ${rows.join('\n')}
 }
 
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
-  const key = process.env.YOUTUBE_API_KEY;
+  const key = (process.env.YOUTUBE_API_KEY || '').trim();
+  if (key) console.log(`the key ${/^AIza[\w-]{35}$/.test(key) ? 'looks like' : 'does not look like'} a usual Google API key`);
   if (!key) { console.log('No YOUTUBE_API_KEY secret yet: nothing searched. See the README, "The finder".'); process.exit(0); }
   const F = path.join(ROOT, 'report', 'found.json');
   const now = Date.now();
