@@ -70,7 +70,7 @@ def pin_of(la, lo):
     return out
 
 # ---------- read the three sources
-g = f'{DATA}/gov/rural-facilities-pmgsy/pmgsy_facilities_{ST}.csv'; gov = list(csv.DictReader(open(g))) if os.path.exists(g) else []
+g = f'{DATA}/gov/rural-facilities-pmgsy/pmgsy_facilities_{ST.replace("tamil_nadu", "tamilnadu")}.csv'; gov = list(csv.DictReader(open(g))) if os.path.exists(g) else []
 raw = list(csv.DictReader(gzip.open(f'{HERE}/{ST}.overture.csv.gz', 'rt')))
 for r in raw: r['lat'], r['lon'], r['conf'] = float(r['lat']), float(r['lon']), float(r['conf']); r['pin'] = r['pin'].replace(' ', '')
 mine = {p: e for p, e in PIN.items() if LABEL.split()[0].lower() in e['state'].lower()}
@@ -111,7 +111,7 @@ for r in raw:
     P.append(dict(src='overture', id=r['id'], name=n, alt='', kind=k, lat=r['lat'], lon=r['lon'], phone=r['phone'] == 'true', web=r['web'] == 'true', hours=False, conf=r['conf'], same=r['same'], pile=len(piles[r['lat'], r['lon']]) >= 4, pin=r['pin'], town=area(r['town'])))
 G = {'High School - General': 'school', 'High School - Girls': 'school', 'Higher Secondary School': 'school', 'Degree College': 'college', 'ITI': 'college', 'Bank': 'bank', 'Primary Health Centre': 'hospital', 'Community Health Centre': 'hospital', 'Bedded Hospital': 'hospital', 'Veterinary Hospital': 'animal hospital', 'Fuel Station': 'fuel', 'Panchayat Headquarter': 'panchayat', 'Block Headquarter': 'government office', 'Bus Stand': 'bus stop', 'Mandi (Notified)': 'market', 'Cold Storage': 'cold store'}
 GEN = {'post office': 'Post Office', 'school': 'School', 'college': 'College', 'bank': 'Bank', 'hospital': 'Health Centre', 'animal hospital': 'Animal Hospital', 'fuel': 'Petrol Pump', 'panchayat': 'Panchayat Bhawan', 'government office': 'Block Office', 'bus stop': 'Bus Stand', 'market': 'Mandi', 'cold store': 'Cold Storage'}
-if ST in ('west_bengal', 'maharashtra'): GEN['panchayat'] = 'Gram Panchayat Office'
+if ST in ('west_bengal', 'maharashtra', 'karnataka', 'tamil_nadu', 'telangana', 'andhra_pradesh', 'kerala', 'gujarat'): GEN['panchayat'] = 'Gram Panchayat Office'
 if gov:
     B = collections.defaultdict(list)
     for r in gov: B[r['District'], r['Block']].append((float(r['Lattitude']), float(r['Longitude'])))
@@ -159,10 +159,17 @@ Q = xy([(P[i]['lat'], P[i]['lon']) for i in I]); bad = [k for k, i in enumerate(
 A = [i for i, p in enumerate(P) if p['src'] == 'overture']; X = xy([(P[i]['lat'], P[i]['lon']) for i in A])
 wrong = cKDTree(Q[bad]).query_ball_point(X, 150, return_length=True) if bad else np.zeros(len(A), int); every = cKDTree(Q).query_ball_point(X, 150, return_length=True)
 for i, w, n in zip(A, wrong, every): P[i]['dump'] = bool(w >= 5 and w >= .4 * n)
+# In a busy centre others hide it. There the middle itself is telling: within 25 m, 3 or more that belong at least 3 km away, or 2 that belong to two other PIN areas 10 km away
+near = cKDTree(Q[bad]).query_ball_point(X, 25) if bad else []; close = cKDTree(Q).query_ball_point(X, 25, return_length=True); small = 0
+for i, L, n in zip(A, near, close):
+    if P[i]['dump'] or len(L) < 2: continue
+    other = [P[I[bad[k]]] for k in L]; pinset = {p['pin'] for p in other if p['off'] > 10000}
+    if len({p['pin'] for p in other}) >= 3 and len(L) >= .25 * n or len(pinset) >= 2 and len(L) >= .25 * n: P[i]['dump'] = True; small += 1
+log('found by the closer look', small)
 log('listings on a default spot', sum(P[i]['dump'] for i in A), 'of them with another address', sum(P[i]['dump'] and P[i]['lies'] < 2 for i in A))
 
-BR = [(k, re.compile(p)) for k, p in [('gramin', r'gram[i]?n|garmin|grameen|gramya|ग्रामीण|গ্রামীণ|aryavart|prathama|baroda u\.? ?p|\bubgb\b|\bdbgb\b'), ('sbi', r'state bank of|\bsbi\b'), ('pnb', r'punjab national|\bpnb\b|oriental bank|united bank of india'), ('central', r'central bank|\bcbi\b'), ('baroda', r'baroda|\bbob\b|vijaya bank|dena bank'), ('union', r'union bank|andhra bank|corporation bank'), ('psb', r'punjab (and|&|n) sind'), ('boi', r'bank of india|\bboi\b'), ('canara', r'canara|syndicate bank'), ('uco', r'\buco\b'), ('indian', r'indian bank|allahabad bank'), ('iob', r'indian overseas|\biob\b'),
-  ('hdfc', r'hdfc'), ('icici', r'icici'), ('axis', r'\baxis'), ('bandhan', r'bandhan'), ('kotak', r'kotak'), ('idbi', r'idbi'), ('indus', r'indus'), ('mah', r'bank of maharashtra|\bbom\b'), ('saraswat', r'saraswat'), ('cosmos', r'cosmos'), ('svc', r'\bsvc\b|shamrao'), ('tjsb', r'\btjsb\b'), ('abhyudaya', r'abhyudaya'), ('federal', r'federal'), ('yes', r'\byes ?bank'), ('idfc', r'idfc'), ('rbl', r'\brbl\b|ratnakar'), ('dcb', r'\bdcb\b'), ('karnataka', r'karnataka bank'), ('sib', r'south indian'), ('kvb', r'karur|vysya'), ('cub', r'city union'), ('jk', r'jammu|j ?& ?k'), ('csb', r'\bcsb\b|catholic syrian'), ('tmb', r'tamilnad'), ('dhan', r'dhan ?la(x|ksh)mi'), ('hsbc', r'hsbc|hongkong'), ('sc', r'standard chartered'), ('citi', r'citi ?bank'), ('dbs', r'\bdbs\b|lakshmi vilas'), ('deutsche', r'deutsche'), ('au', r'\bau small|\bau bank'), ('ujjivan', r'ujjivan'), ('utkarsh', r'utkarsh'), ('jana', r'\bjana\b'), ('equitas', r'equitas'), ('esaf', r'esaf'), ('suryoday', r'suryoday'), ('unity', r'unity small'), ('shivalik', r'shivalik'), ('capital', r'capital small'), ('nainital', r'nainital')]]
+BR = [(k, re.compile(p)) for k, p in [('gramin', r'gram[i]?n|garmin|grameen|gramya|grama bank|ग्रामीण|গ্রামীণ|aryavart|prathama|baroda u\.? ?p|\bubgb\b|\bdbgb\b'), ('sbi', r'state bank of|\bsbi\b'), ('pnb', r'punjab national|\bpnb\b|oriental bank|united bank of india'), ('central', r'central bank|\bcbi\b'), ('baroda', r'baroda|\bbob\b|vijaya bank|dena bank'), ('union', r'union bank|andhra bank|corporation bank'), ('psb', r'punjab (and|&|n) sind'), ('boi', r'bank of india|\bboi\b'), ('canara', r'canara|syndicate bank'), ('uco', r'\buco\b'), ('indian', r'indian bank|allahabad bank'), ('iob', r'indian overseas|\biob\b'),
+  ('hdfc', r'hdfc'), ('icici', r'icici'), ('axis', r'\baxis'), ('bandhan', r'bandhan'), ('kotak', r'kotak'), ('idbi', r'idbi'), ('indus', r'indus'), ('mah', r'bank of maharashtra|\bbom\b'), ('saraswat', r'saraswat'), ('cosmos', r'cosmos'), ('svc', r'\bsvc\b|shamrao'), ('tjsb', r'\btjsb\b'), ('abhyudaya', r'abhyudaya'), ('federal', r'federal'), ('yes', r'\byes ?bank'), ('idfc', r'idfc'), ('rbl', r'\brbl\b|ratnakar'), ('dcb', r'\bdcb\b'), ('karnataka', r'karnataka bank'), ('sib', r'south indian'), ('kvb', r'karur|vysya'), ('cub', r'city union'), ('jk', r'jammu|j ?& ?k'), ('csb', r'\bcsb\b|catholic syrian'), ('tmb', r'tamilnad\b|\btmb\b'), ('kerala', r'kerala (state co-? ?operative )?bank'), ('dhan', r'dhan ?la(x|ksh)mi'), ('hsbc', r'hsbc|hongkong'), ('sc', r'standard chartered'), ('citi', r'citi ?bank'), ('dbs', r'\bdbs\b|lakshmi vilas'), ('deutsche', r'deutsche'), ('au', r'\bau small|\bau bank'), ('ujjivan', r'ujjivan'), ('utkarsh', r'utkarsh'), ('jana', r'\bjana\b'), ('equitas', r'equitas'), ('esaf', r'esaf'), ('suryoday', r'suryoday'), ('unity', r'unity small'), ('shivalik', r'shivalik'), ('capital', r'capital small'), ('nainital', r'nainital')]]
 def bank(n): n = n.lower(); return next((k for k, p in BR if p.search(n)), None)
 
 # ---------- join: the same place listed twice, in one source or in two
@@ -286,6 +293,9 @@ def judge(r):
     osm, b = 'osm' in r['_s'], r.get('_bank')
     if osm: return 'exact', 'mapped by a person'
     if r['_dump']: return ('approximate', 'in its own PIN area') if r['_lies'] == 2 and b != 'none' else ('hold', 'on the default spot of its city')
+    # measured on 25 Dec 2026 in Gujarat and Karnataka: of banks whose own address is over 10 km away in another town, 4 in 10 are within
+    # 1 km of a branch of that bank; of those in their own PIN area, 8 in 10
+    if r['_lies'] < 0 and (r['_off'] or 0) > 10000 and r['_s'] == {'overture'}: return 'hold', 'address says somewhere else'
     if b == 'proven' or r.get('_post', 9e9) <= 300 or r.get('_school', 9e9) <= 300: return 'exact', 'official list has it here'
     if b == 'none': return 'hold', 'no free official branch of this bank within 3 km' + (': may be a small service point' if 'gov' in r['_s'] else '')
     if r['_two']: return 'exact', 'two sources agree'

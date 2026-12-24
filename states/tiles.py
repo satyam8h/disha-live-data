@@ -5,7 +5,8 @@ source o = Overture, g = the survey, og = both. "all" holds every place, for the
 import base64, collections, csv, glob, gzip, json, math, os, re, statistics, sys, unicodedata, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; sys.path.insert(0, HERE)
 from rules import words, alike, fits, FAR, KW, latin
-CODE = dict(bihar='b', uttar_pradesh='u', jharkhand='j', delhi='d', west_bengal='w', madhya_pradesh='m', rajasthan='r', maharashtra='h')   # ids are kept on phones: never change one
+CODE = dict(bihar='b', uttar_pradesh='u', jharkhand='j', delhi='d', west_bengal='w', madhya_pradesh='m', rajasthan='r', maharashtra='h',
+  karnataka='k', tamil_nadu='t', telangana='l', andhra_pradesh='a', kerala='e', gujarat='g')   # ids are kept on phones: never change one
 BASE, LEVELS, LEAF = 2, 6, 800; ALL_LEVELS, ALL_LEAF = 9, 500
 COVER = dict(west=60, south=5, east=100, north=40, step=.1)
 A = lambda v: {'amenity': v}; S = lambda v: {'shop': v}; O = lambda v: {'office': v}
@@ -33,7 +34,7 @@ def address(c):
         part = re.sub(r'\s+', ' ', part).strip(' .-')
         if part and part.lower() not in (x.lower() for x in out): out.append(part)
     t = ', '.join(out)[:140]; return t + (', ' if t else '') + c['pin'] if re.fullmatch(r'\d{6}', c['pin'] or '') and c['pin'] not in t else t
-contacts = {c['id']: c for c in csv.DictReader(gzip.open(HERE + '/contacts.csv.gz', 'rt'))}
+contacts = {c['id']: c for f in sorted(glob.glob(HERE + '/*.contacts.csv.gz')) for c in csv.DictReader(gzip.open(f, 'rt'))}
 far, P, M, count = [], [], {}, collections.Counter()
 for f in sorted(glob.glob(HERE + '/*.members.csv.gz')):
     st = f.split('/')[-1].split('.')[0]; mem = collections.defaultdict(list)
@@ -117,7 +118,7 @@ if len(sys.argv) > 2:
             if extra: M[i] = ({**extra, **M.get(i, ({}, c))[0]}, c); where_osm[i] = (la, lo)
     print('OpenStreetMap now has', len(twin), 'of them, by kind', collections.Counter(p[7] for p in P if p[0] in twin).most_common(12))
     P = [p for p in P if p[0] not in twin]
-assert len(P) > 700000, f'only {len(P)} places left'
+assert len(P) > 1200000, f'only {len(P)} places left'
 
 def key(level, lat, lon): s = BASE / 2 ** level; return f'{level}_{math.floor((lon + 180) / s)}_{math.floor((lat + 90) / s)}'
 def cut(L, leaf, deepest, level=0, out=None):
@@ -144,12 +145,12 @@ for c, L in [*sorted(cats.items()), ('all', P)]:
     for k, v in T.items():
         d = {'p': [q[:6] for q in v]}
         if give[k]: d['m'] = give[k]
-        b = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(); open(f'{OUT}/{c}/{k}.json', 'wb').write(b); sizes.append((len(b), len(gzip.compress(b)), c, k, len(v)))
+        b = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(); z = gzip.compress(b, 9, mtime=0); open(f'{OUT}/{c}/{k}.json.gz', 'wb').write(z); sizes.append((len(b), len(z), c, k, len(v)))
     leaves[c] = ' '.join(T)
 cols, rows = 400, 350; bits = bytearray(cols * rows // 8)
 def cover(la, lo): x, y = math.floor((lo - 60) / .1 + 1e-9), math.floor((la - 5) / .1 + 1e-9); i = y * cols + x; bits[i >> 3] |= 1 << (i & 7)
 for p in P: cover(p[1], p[2])
-json.dump({'v': 1, 'built': os.environ.get('BUILT', ''), 'places': len(P), 'counts': {c: len(v) for c, v in cats.items()}, 'grid': {'base': BASE, 'levels': LEVELS}, 'all': {'base': BASE, 'levels': ALL_LEVELS}, 'cover': {**COVER, 'cols': cols, 'rows': rows, 'bits': base64.b64encode(bits).decode()},
+json.dump({'v': 2, 'built': os.environ.get('BUILT', ''), 'places': len(P), 'counts': {c: len(v) for c, v in cats.items()}, 'grid': {'base': BASE, 'levels': LEVELS}, 'all': {'base': BASE, 'levels': ALL_LEVELS}, 'cover': {**COVER, 'cols': cols, 'rows': rows, 'bits': base64.b64encode(bits).decode()},
   'credit': 'Overture Maps Foundation; PMGSY rural facilities, Government of India', 'leaves': leaves}, open(OUT + '/index.json', 'w'), separators=(',', ':'))
 s = [x for x in sizes if x[2] == 'all']; print('places', len(P), 'files', len(sizes), 'MB', round(sum(x[0] for x in sizes) / 1e6), 'packed MB', round(sum(x[1] for x in sizes) / 1e6), 'index kB', os.path.getsize(OUT + '/index.json') // 1000, '| all: files', len(s), 'biggest', max(s), 'median packed kB', sorted(x[1] for x in s)[len(s) // 2] / 1000, '| OSM places given contacts', len(M), '| biggest category files', sorted(sizes)[-3:])
 print(count.most_common(12), {c: len(v) for c, v in cats.items()}); print(sum(p[4] == 0 for p in P), sum(p[4] == 1 for p in P), sum(p[4] == 2 for p in P), 'phone', sum('phone' in p[3] for p in P), 'web', sum('website' in p[3] for p in P), 'address', sum('addr:full' in p[3] for p in P))

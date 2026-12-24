@@ -42,16 +42,25 @@ jobs:
         env:
           APP: app
         run: node places/check.mjs out/v1 out/v1/check.json
-      # Places of other open lists for four states (states/README.md), less those that OpenStreetMap has by now.
+      # Places of other open lists for fourteen states (states/README.md), less those that OpenStreetMap has by now.
       # If that fails, last week's stay.
       - name: More places
         run: |
           export BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          if ! python3 states/tiles.py out/more/v1 out/v1; then
+          if ! python3 states/tiles.py out/more/v2 out/v1; then
             echo "::warning::more places: keeping the last ones"
             rm -rf out/more last
             git clone --quiet --depth 1 --branch places "https://github.com/${GITHUB_REPOSITORY}.git" last
             if [ -d last/more ]; then cp -r last/more out/more; fi
+          fi
+      # Phones that still have the app of before 25 Dec 2026 read the unpacked files. They stay, as they were, for some days.
+      - name: The files for older app versions
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%Y%m%d)" -lt 20270105 ] && [ ! -d out/more/v1 ]; then
+            rm -rf last
+            git clone --quiet --depth 1 --branch places "https://github.com/${GITHUB_REPOSITORY}.git" last
+            if [ -d last/more/v1 ]; then cp -r last/more/v1 out/more/v1; fi
           fi
       - name: Put them on the places branch
         env:
