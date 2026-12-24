@@ -1,0 +1,25 @@
+name: New states, raw data (one time)
+# Runs only when this branch is pushed with a new extract.py or contacts.py. Publishes nothing.
+on:
+  push:
+    branches: [states-3]
+    paths: ['states/extract.py', 'states/contacts.py']
+permissions:
+  contents: write
+env:
+  STATES: karnataka tamil_nadu telangana andhra_pradesh kerala gujarat
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install duckdb
+      - run: python states/extract.py $STATES
+        if: hashFiles('states/gujarat.overture.csv.gz') == ''
+      - run: python states/contacts.py $STATES
+        if: hashFiles('states/gujarat.members.csv.gz') != ''
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add states && git commit -m "New states: data from Overture" && git push
