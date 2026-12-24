@@ -20,9 +20,14 @@ Used only to check places, with no position or text copied: Reserve Bank of Indi
 
 ## Files for the app
 
-`python3 states/tiles.py <out folder>` writes the ready places that OpenStreetMap does not have yet (3,44,016) as small
+`python3 states/tiles.py <out folder>` writes the ready places that OpenStreetMap does not have yet (3,41,807) as small
 files for Disha's `js/moreplaces.js`, and the phone numbers and websites for 9,239 of OpenStreetMap's own places. They are on the
 branch `more-test`, for the test version of the app (branch `more-places` of disha-maps). They are not on GitHub Pages and
 not part of the weekly build yet.
+
+Before that, each approximate place is tested against its own address: where 2,809 roads and areas are is learned from the
+addresses themselves. Of 44,145 places that could be tested this way, 88% were within 1 km of the road or area they name, 7% were
+1 to 2 km away and 5% further. The 2,209 approximate ones that were further than 2 km are left out. The other places name no
+road or area that could be learned, so this says nothing about them.
 
 `contacts.py` fetches phone, website and address of the listings from Overture.

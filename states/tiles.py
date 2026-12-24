@@ -1,7 +1,7 @@
 """The ready places as small files for the app, in the same squares as places/v1.
 Usage: tiles.py <out folder>. A place is [id, lat, lon, tags, spot, source]: spot 0 = exact, 1 = the government's survey, 2 = approximate;
 source o = Overture, g = the survey, og = both. "all" holds every place, for the map and for names. m = contacts that OpenStreetMap's own places lack."""
-import base64, collections, csv, glob, gzip, json, math, os, re, sys, unicodedata, urllib.parse
+import base64, collections, csv, glob, gzip, json, math, os, re, statistics, sys, unicodedata, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]
 BASE, LEVELS, LEAF = 2, 6, 800; ALL_LEVELS, ALL_LEAF = 9, 500
 COVER = dict(west=60, south=5, east=100, north=40, step=.1)
@@ -30,7 +30,7 @@ def address(c):
         if part and part.lower() not in (x.lower() for x in out): out.append(part)
     t = ', '.join(out)[:140]; return t + (', ' if t else '') + c['pin'] if re.fullmatch(r'\d{6}', c['pin'] or '') and c['pin'] not in t else t
 contacts = {c['id']: c for c in csv.DictReader(gzip.open(HERE + '/contacts.csv.gz', 'rt'))}
-P, M, count = [], {}, collections.Counter()
+far, P, M, count = [], [], {}, collections.Counter()
 for f in sorted(glob.glob(HERE + '/*.members.csv.gz')):
     st = f.split('/')[-1].split('.')[0]; mem = collections.defaultdict(list)
     for r in csv.DictReader(gzip.open(f, 'rt')): mem[r['id']].append((r['overture'], r['osm']))
@@ -52,6 +52,33 @@ for f in sorted(glob.glob(HERE + '/*.members.csv.gz')):
         if i[0] == 'g': i = f"g{st[0]}{i[1:]}"
         P.append([i, round(float(r['lat']), 5), round(float(r['lon']), 5), {**tags, **extra}, {'exact': 0, 'survey': 1, 'approximate': 2}[r['spot']], ('o' if 'overture' in r['sources'] else '') + ('g' if 'gov' in r['sources'] else ''), cat]); count[r['kind']] += 1
 assert len({p[0] for p in P}) == len(P)
+
+# Does an approximate place lie where its own address says? Where roads and areas are is learned from the addresses themselves: a name
+# that 8 or more places within about 40 km share, and most of them within 1 km of its middle. Towns are too large to tell anything.
+GENERAL = re.compile(r'(near|opp|opposite|behind|beside|above|below|shop|flat|plot|house|floor|block|sector|ward|main (road|bazar|market)|station road|bus stand|road no|ring road|india|bihar|delhi|new delhi|jharkhand|uttar pradesh|up|\d)\b', re.I)
+towns = {(c['town'] or '').strip().lower() for c in contacts.values()}
+def areas(text):
+    for x in re.split(r'[,;/()]| near | opp\.? | opposite | behind | above | beside ', text, flags=re.I):
+        x = re.sub(r'\s+', ' ', re.sub(r'\brd\b', 'road', re.sub(r'[^a-z0-9 ]', ' ', x.lower()))).strip()
+        x = re.sub(r'\b(bihar|india|\d{6})\b', '', x).strip()
+        if len(x) >= 5 and len(x.split()) <= 4 and x not in towns and not GENERAL.match(x): yield x
+km = lambda a, b: math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 111.2 * math.cos(math.radians(a[0])))
+def named(p): return {(x, round(p[1] * 2.5), round(p[2] * 2.5)) for x in areas(p[3].get('addr:full', ''))}
+groups = collections.defaultdict(list)
+for p in P:
+    for k in named(p): groups[k].append(p[1:3])
+middle = {}
+for k, L in groups.items():
+    c = (statistics.median(a for a, _ in L), statistics.median(b for _, b in L)) if len(L) >= 8 else None
+    if c and sum(km(c, q) < 1 for q in L) / len(L) >= .6: middle[k] = c
+off, tested = set(), collections.Counter()
+for p in P:
+    d = min((km(middle[k], p[1:3]) for k in named(p) if k in middle), default=None)
+    if d is None: continue
+    tested['under 1 km' if d < 1 else '1 to 2 km' if d < 2 else 'over 2 km'] += 1
+    if d >= 2 and p[4] == 2: off.add(p[0]); far.append((round(d, 1), p[3]['name'], p[3]['addr:full'])) if len(off) % 200 == 0 else None
+print('address against spot:', dict(tested), '| names learned', len(middle), '| left out', len(off)); print(*far, sep='\n')
+P = [p for p in P if p[0] not in off]
 def key(level, lat, lon): s = BASE / 2 ** level; return f'{level}_{math.floor((lon + 180) / s)}_{math.floor((lat + 90) / s)}'
 def cut(L, leaf, deepest, level=0, out=None):
     out = {} if out is None else out; g = collections.defaultdict(list)
