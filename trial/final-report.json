@@ -1,21 +1,21 @@
 {
  "PIN guessed from neighbours: exact %": 80.0,
  "first three digits %": 96.0,
- "official branches with no known district": 794,
+ "official branches with no known district": 79,
  "banks: official, before, after": {
-  "SBI": "1175, 603, 575",
-  "PNB": "828, 906, 484",
+  "SBI": "1175, 603, 576",
+  "PNB": "828, 906, 789",
   "Central": "446, 205, 205",
-  "Baroda": "390, 358, 325",
+  "Baroda": "390, 358, 345",
   "Union": "266, 74, 74",
-  "BOI": "375, 211, 153",
+  "BOI": "375, 211, 202",
   "Canara": "394, 98, 98",
   "UCO": "248, 118, 118",
   "Indian": "307, 110, 110",
   "IOB": "90, 74, 73",
-  "HDFC": "213, 317, 242",
-  "ICICI": "187, 185, 175",
-  "Axis": "168, 326, 197",
+  "HDFC": "213, 317, 243",
+  "ICICI": "187, 185, 167",
+  "Axis": "168, 326, 199",
   "Bandhan": "138, 37, 36",
   "Kotak": "32, 37, 30",
   "IDBI": "83, 24, 24",
@@ -23,7 +23,7 @@
   "Maharashtra": "68, 57, 51",
   "Ujjivan": "76, 77, 73",
   "Utkarsh": "283, 34, 34",
-  "AU": "66, 58, 56"
+  "AU": "66, 58, 58"
  },
  "post offices": {
   "ready before": 135,
@@ -43,6 +43,6 @@
   "shop > coaching": 3,
   "area shown as a sight": 1
  },
- "ready": 65875,
- "ready with phone": 31900
+ "ready": 66247,
+ "ready with phone": 32010
 }

@@ -35,20 +35,33 @@ def dname(s):
     f = flat(s); f = ALSO.get(f, f)
     if f in FD: return FD[f]
     m = difflib.get_close_matches(f, list(FD), 1, .8); return FD[m[0]] if m else None
+_b = collections.defaultdict(set)
+for r in gov: _b[flat(r['Block'])].add(r['District'])
+BLOCK = {b: next(iter(d)) for b, d in _b.items() if len(d) == 1 and len(b) >= 5}; NAMES = sorted(set(FD) | set(ALSO), key=len, reverse=True)
+def anywhere(r):   # 'DAUDNAGAR ,DISTT-AURANGABAD': the district is somewhere in the text, or a block that only one district has
+    for t in (r['district'], r['centre'], r['city'], r['address']):
+        ws = [flat(w) for w in re.split(r'[^A-Za-z]+', t)]; two = ws + [a + b for a, b in zip(ws, ws[1:])]
+        for n in NAMES:
+            if n in two: return FD.get(ALSO.get(n, n))
+        for w in two:
+            if w in BLOCK: return BLOCK[w]
+    return None
 off = collections.Counter(); allb = collections.Counter(); lost = collections.Counter()
 for r in csv.DictReader(open(HERE + '/proof/ifsc-bihar.csv')):
     k = bank(r['bank'])
     if not k: continue
-    allb[k] += 1; d = dname(r['district']) or dname(r['centre']) or dname(r['city'])
+    allb[k] += 1; d = dname(r['district']) or dname(r['centre']) or dname(r['city']) or anywhere(r)
     if d: off[k, d] += 1
     else: lost[k] += 1; lost[r['district']] += 1
 rep['official branches with no known district'] = sum(lost[k] for k, _ in B)
+if '-v' in sys.argv: print([x for x in lost.most_common(70)], DN)
 def far(a, b): return math.hypot((float(a['lat']) - float(b['lat'])) * 111000, (float(a['lon']) - float(b['lon'])) * 100200)
 ours = collections.defaultdict(list)
 for r in O:
     if r['kind'] == 'bank' and fine(r) and bank(r['name']): ours[bank(r['name']), district(r)].append(r)
 before = collections.Counter(k for (k, _), v in ours.items() for _ in v)
 for (k, d), L in ours.items():
+    if not d or lost[k] > .05 * allb[k]: continue           # too many unread: this bank can't be judged fairly
     extra = len(L) - off[k, d] - (1 if lost[k] else 0)
     L.sort(key=lambda r: (r['trust'] != 'high', -int(r['listed']), -float(raw.get(r['id'], {}).get('conf') or 0)))
     while extra > 0:                                        # drop the one closest to a better one first
