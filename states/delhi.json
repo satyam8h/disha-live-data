@@ -1,0 +1,117 @@
+{
+ "state": "Delhi",
+ "openstreetmap (Disha now)": 17190,
+ "overture, score 0.5 or more": 157132,
+ "government survey": 0,
+ "official lists used for checking": {
+  "bank branches": 5751,
+  "post offices": 729,
+  "schools": 8486
+ },
+ "raised by an official list": 4152,
+ "left out": {
+  "type unknown": 7897,
+  "agent, not an office": 2689,
+  "village or area, not a place": 1059,
+  "group, person or party page": 578,
+  "no usable name": 38
+ },
+ "joined": {
+  "same phone and name": 6086,
+  "near, with the same name": 5745,
+  "unnamed point beside a named one": 209
+ },
+ "places": 150021,
+ "trust": {
+  "low": 67663,
+  "good": 65472,
+  "high": 16886
+ },
+ "held back (trusted, but spot in doubt)": {
+  "address says somewhere else": 2200,
+  "its listings disagree": 833,
+  "no free official branch of this bank within 3 km": 496,
+  "not on the railway map": 179
+ },
+ "rough (trusted, for search only)": {
+  "only the town fits": 2930,
+  "no address to check it with": 2262
+ },
+ "READY TO SHOW": 66892,
+ "ready: spot": {
+  "approximate": 54139,
+  "exact": 12753
+ },
+ "ready: why": {
+  "in its own PIN area": 53254,
+  "mapped by a person": 10320,
+  "official list has it here": 2433,
+  "official branch within 3 km": 485,
+  "from the company's own list, address unclear": 400
+ },
+ "ready with phone": 54529,
+ "ready: sources": {
+  "overture": 56572,
+  "osm": 7146,
+  "osm+overture": 3174
+ },
+ "ready: kinds": {
+  "food": 7274,
+  "school": 4889,
+  "clinic": 4653,
+  "hotel": 4219,
+  "clothes and shoes": 3693,
+  "bank": 2955,
+  "atm": 2898,
+  "hospital": 2617,
+  "mobile and electronics": 2516,
+  "office": 2380,
+  "coaching": 2329,
+  "finance office": 2196,
+  "vehicles": 2103,
+  "grocery": 2003,
+  "park": 1820,
+  "shop": 1784,
+  "hardware and building": 1525,
+  "gym": 1302,
+  "salon": 1267,
+  "lab": 1246,
+  "temple": 1043,
+  "medicine shop": 971,
+  "home services": 936,
+  "travel agency": 849,
+  "factory": 660,
+  "hall": 644,
+  "business": 517,
+  "college": 501,
+  "studio": 491,
+  "fuel": 459,
+  "wholesaler": 364,
+  "sight": 358,
+  "government office": 344,
+  "property dealer": 314,
+  "insurance": 261,
+  "lawyer": 247,
+  "metro station": 225,
+  "courier": 196,
+  "gas agency": 191,
+  "church": 172,
+  "mosque": 172,
+  "gurudwara": 161,
+  "printing shop": 146,
+  "post office": 119,
+  "library": 117,
+  "cinema": 114,
+  "computer and online centre": 113,
+  "laundry": 113,
+  "pet shop": 76,
+  "police": 76,
+  "toilets": 59,
+  "parking": 57,
+  "railway station": 50,
+  "bus stop": 42,
+  "stadium": 42,
+  "court": 15,
+  "charging": 8
+ }
+}
