@@ -223,7 +223,7 @@ for L in groups.values():
     k = best['kind'] if best['kind'] != 'business' else next((p['kind'] for p in L if p['kind'] != 'business'), 'business'); c = 0 if k == 'airport' else max(p['conf'] for p in L)
     out.append(dict(id=best['id'], name=NUMBER.sub('', best['name']).strip(' -|,:/') or best['name'], hindi=next((p['alt'] for p in L if p['alt']), ''), kind=k, lat=spot['lat'], lon=spot['lon'], trust='high' if len(srcs) > 1 or srcs == {'osm'} else 'good' if srcs == {'gov'} or c >= .77 else 'low', spot='', why='',
         phone=int(any(p['phone'] for p in L)), web=int(any(p['web'] for p in L)), hours=int(any(p['hours'] for p in L)), sources='+'.join(sorted(srcs)), listed=len(L), _s=srcs, _spread=spread, _lies=spot['lies'], _off=spot['off'], _pile=spot.get('pile', False), _at=spot['at'], _c=c,
-        _two=any(far(spot, p) <= 300 for p in L if p['src'] != spot['src'])))
+        _all=[p['id'] for p in L if p['src'] == 'overture'], _osm=next((p['id'] for p in L if p['src'] == 'osm'), ''), _two=any(far(spot, p) <= 300 for p in L if p['src'] != spot['src'])))
 
 # ---------- check 2: official lists. A place near its official position has a proven spot
 def gp(b): o = 8 + {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[(b[3] >> 1) & 7]; return struct.unpack(('<' if b[o] == 1 else '>') + 'dd', b[o + 5:o + 21])[::-1]
@@ -295,6 +295,8 @@ rep.update({'left out': dict(drop), 'joined': dict(why), 'places': len(out), 'tr
   'rough (trusted, for search only)': T('why', [r for r in out if r['spot'] == 'rough' and r['trust'] != 'low']), 'READY TO SHOW': len(show), 'ready: spot': T('spot', show), 'ready: why': T('why', show), 'ready with phone': sum(r['phone'] for r in show), 'ready: sources': T('sources', show), 'ready: kinds': T('kind', show)})
 cols = [c for c in out[0] if c[0] != '_']
 with gzip.open(f'{HERE}/{ST}.csv.gz', 'wt', newline='') as f: w = csv.DictWriter(f, cols, extrasaction='ignore'); w.writeheader(); w.writerows(out)
+with gzip.open(f'{HERE}/{ST}.members.csv.gz', 'wt', newline='') as f:   # which listings each shown place was made from
+    w = csv.writer(f); w.writerow(['id', 'overture', 'osm']); w.writerows((r['id'], i, r['_osm']) for r in out if r['trust'] != 'low' and r['spot'] in ('exact', 'survey', 'approximate') for i in r['_all'])
 json.dump(rep, open(f'{HERE}/{ST}.json', 'w'), indent=1, ensure_ascii=False); log('ready', len(show), 'of', len(out))
 if os.environ.get('KEEP'):
     import pickle; pickle.dump(dict(P=P, out=out, pairs=pairs, rep=rep, BK=BK, SC=len(SC)), open(f'{os.environ["KEEP"]}/{ST}.pkl', 'wb'))
