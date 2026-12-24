@@ -1,0 +1,113 @@
+{
+ "openstreetmap (Disha now)": 5714,
+ "overture, score 0.5 or more": 109327,
+ "government survey": 30446,
+ "left out": {
+  "village or area, not a place": 2035,
+  "type unknown": 6314,
+  "agent, not an office": 695,
+  "group, person or party page": 510,
+  "no usable name": 22,
+  "government: position far from its own block": 49,
+  "government: kind not needed": 5963
+ },
+ "joined": {
+  "same phone and name": 5295,
+  "near, with the same name": 3966,
+  "unnamed point beside a named one": 36
+ },
+ "places": 120602,
+ "sources": {
+  "overture": 91218,
+  "gov": 22717,
+  "osm": 4437,
+  "osm+overture": 1109,
+  "gov+overture": 1020,
+  "gov+osm": 76,
+  "gov+osm+overture": 25
+ },
+ "trust": {
+  "low": 49793,
+  "good": 64142,
+  "high": 6667
+ },
+ "spot": {
+  "ok": 108354,
+  "unsure": 12248
+ },
+ "phone %": 55.1,
+ "kinds": {
+  "school": 18622,
+  "business": 7477,
+  "panchayat": 7210,
+  "hospital": 6467,
+  "bank": 6457,
+  "temple": 5645,
+  "mobile and electronics": 5012,
+  "food": 4941,
+  "coaching": 4805,
+  "vehicles": 4741,
+  "clothes and shoes": 4599,
+  "hotel": 4218,
+  "fuel": 3793,
+  "hardware and building": 3630,
+  "clinic": 3466,
+  "college": 3221,
+  "grocery": 2854,
+  "shop": 2246,
+  "post office": 2061,
+  "lab": 1912,
+  "finance office": 1685,
+  "atm": 1660,
+  "medicine shop": 1513,
+  "hall": 1388,
+  "government office": 1314,
+  "salon": 1069,
+  "gas agency": 1027,
+  "railway station": 1003,
+  "park": 818,
+  "mosque": 729,
+  "gym": 675,
+  "bus stop": 649,
+  "studio": 512,
+  "animal hospital": 477,
+  "police": 450,
+  "library": 382,
+  "computer and online centre": 282,
+  "insurance": 273,
+  "sight": 263,
+  "market": 228,
+  "church": 205,
+  "cinema": 205,
+  "cold store": 136,
+  "stadium": 112,
+  "parking": 67,
+  "airport": 52,
+  "toilets": 50,
+  "charging": 1
+ },
+ "ready to show (high or good trust, position ok)": 66345,
+ "ready with phone": 32194,
+ "areas": {
+  "Patna": {
+   "Disha now": 1367,
+   "ready": 9674,
+   "with phone": 7658
+  },
+  "Danapur": {
+   "Disha now": 154,
+   "ready": 1144,
+   "with phone": 917
+  },
+  "Sonepur": {
+   "Disha now": 100,
+   "ready": 571,
+   "with phone": 375
+  },
+  "Sakra": {
+   "Disha now": 24,
+   "ready": 277,
+   "with phone": 91
+  }
+ }
+}
