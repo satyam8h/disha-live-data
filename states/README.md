@@ -17,3 +17,12 @@ One checked list of places each for Bihar, Uttar Pradesh, Jharkhand and Delhi.
 © OpenStreetMap contributors (ODbL); Overture Maps Foundation places, with data from Meta, Microsoft, Foursquare and others; PMGSY Rural Facilities Dataset, Ministry of Rural Development, 2020 (GODL-India). Because it includes OpenStreetMap data, the joined list is under the ODbL.
 
 Used only to check places, with no position or text copied: Reserve Bank of India banking outlets, India Post offices (Bhuvan and the PIN directory), UDISE schools, DataMeet PIN code areas.
+
+## Files for the app
+
+`python3 states/tiles.py <out folder>` writes the ready places that OpenStreetMap does not have yet (3,44,016) as small
+files for Disha's `js/moreplaces.js`, and the phone numbers and websites for 9,239 of OpenStreetMap's own places. They are on the
+branch `more-test`, for the test version of the app (branch `more-places` of disha-maps). They are not on GitHub Pages and
+not part of the weekly build yet.
+
+`contacts.py` fetches phone, website and address of the listings from Overture.
