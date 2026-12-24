@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T01:12:39.207Z",
-  "build": "202612240112",
+  "generated": "2026-12-24T01:44:27.045Z",
+  "build": "202612240144",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -29,13 +29,13 @@
     "verified": {
       "live": 1324,
       "liveAlsoPlayableWithHlsJs": 1320,
-      "liveWithWorkingPhoto": 1319,
+      "liveWithWorkingPhoto": 1318,
       "clip": 800,
-      "photo": 5005
+      "photo": 5006
     },
     "externalOnly": 21,
     "stale": 4,
-    "failing": 3,
+    "failing": 2,
     "untested": 275,
     "providerOff": 292,
     "invalid": 0,
@@ -64,7 +64,7 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 630,
+      "ms": 636,
       "entries": 810,
       "views": 2267,
       "kinds": {
@@ -85,7 +85,7 @@
       "published": 800,
       "skipped": 89,
       "invalid": 0,
-      "ms": 221,
+      "ms": 426,
       "entries": 800,
       "views": 800,
       "kinds": {
@@ -105,7 +105,7 @@
       "published": 3452,
       "skipped": 187,
       "invalid": 0,
-      "ms": 9818,
+      "ms": 3279,
       "entries": 3452,
       "views": 3452,
       "kinds": {
@@ -113,9 +113,9 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2128,
+        "photo": 2129,
         "live": 1320,
-        "failing": 3,
+        "failing": 2,
         "stale": 1
       },
       "licence": "Public data published by Caltrans for third-party use",
@@ -129,7 +129,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 168,
+      "ms": 133,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -149,7 +149,7 @@
       "published": 1057,
       "skipped": 15,
       "invalid": 0,
-      "ms": 943,
+      "ms": 650,
       "entries": 1057,
       "views": 1057,
       "kinds": {
@@ -170,7 +170,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 99,
+      "ms": 78,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -191,7 +191,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 1,
+      "ms": 0,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -207,7 +207,7 @@
       "published": 25,
       "skipped": 0,
       "invalid": 0,
-      "ms": 74,
+      "ms": 96,
       "entries": 25,
       "views": 25,
       "kinds": {
@@ -228,7 +228,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 0,
+      "ms": 1,
       "entries": 21,
       "views": 0,
       "kinds": {
