@@ -45,9 +45,8 @@ jobs:
       # Places of other open lists for four states (states/README.md), less those that OpenStreetMap has by now.
       # If that fails, last week's stay.
       - name: More places
-        env:
-          BUILT: ${{ github.run_started_at }}
         run: |
+          export BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           if ! python3 states/tiles.py out/more/v1 out/v1; then
             echo "::warning::more places: keeping the last ones"
             rm -rf out/more last
