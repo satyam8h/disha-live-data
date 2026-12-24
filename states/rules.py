@@ -122,7 +122,7 @@ def alike(a, b):
 
 # ---------- type: from the name first, because Overture's own type is often wrong
 RULES = [(k, re.compile(p, re.I)) for k, p in [
-  ('computer and online centre', r'(cyber|net|internet) ?caf[eé]'),
+  ('computer and online centre', r'(cyber|net|internet) ?caf[eé]'), ('mobile and electronics', r'samsung.*caf[eé]|smart ?caf[eé]'),
   ('gas agency', r'bharath ?gas|hp ?gas\b|bharatgas|gas agencies|gas seva|\bindane\b|gramin vitrak|\bhp gas\b|bharat ?gas|gas (agency|service)|गैस'),
   ('insurance', r'insurance|\bergo\b|\blic\b|बीमा'),
   ('atm', r'\batms?\b|एटीएम'),
@@ -171,8 +171,8 @@ OV.update({'corporate_or_business_office': 'office', 'technical_service': 'home 
   'b2b_transportation_and_storage_service': 'courier', 'flowers_and_gifts_store': 'shop', 'physical_medicine_and_rehabilitation': 'clinic', 'campus_building': 'college', 'reproductive_perinatal_and_womens_care': 'clinic', 'arts_crafts_and_hobby_store': 'shop', 'laundry_service': 'laundry', 'research_institute': 'college', 'music_venue': 'hall', 'surgery': 'clinic', 'fueling_station': 'fuel', 'medical_service': 'clinic', 'personal_care_and_beauty_store': 'shop',
   'animal_or_pet_service': 'pet shop', 'wholesaler': 'wholesaler', 'lounge': 'food', 'fitness_studio': 'gym', 'animal_and_pet_store': 'pet shop', 'behavioral_or_mental_health_clinic': 'clinic', 'non_alcoholic_beverage_venue': 'food', 'department_store': 'shop', 'pediatric_clinic': 'clinic', 'specialized_medical_facility': 'clinic', 'private_lodging': 'hotel', 'event_venue': 'hall', 'food_and_drink': 'food', 'vehicle_service': 'vehicles', 'primary_care_or_general_clinic': 'clinic', 'dance_club': 'food', 'bed_and_breakfast': 'hotel',
   'toys_and_games_store': 'shop', 'office_supply_store': 'shop', 'courthouse': 'court', 'musical_instrument_and_pro_audio_store': 'shop', 'food_truck_stand': 'food', 'amusement_park': 'park', 'smoothie_juice_bar': 'food', 'art_gallery': 'sight', 'performing_arts_venue': 'hall', 'embassy': 'government office', 'parking': 'parking'})
-OV.update({'fire_station': 'fire station', 'nature_reserve': 'sight', 'land_feature': 'sight', 'aquarium': 'sight', 'agricultural_service': 'shop', 'government_department': 'government office', 'farmers_market': 'market', 'theatre_venue': 'hall', 'cultural_center': 'hall', 'sport_field': 'stadium', 'second_hand_store': 'shop', 'swimming_pool': 'gym', 'fort': 'sight', 'castle': 'sight', 'beach': 'sight', 'national_park': 'sight', 'animal_attraction': 'sight', 'zoo': 'sight', 'waterfall': 'sight', 'campground': 'hotel'})
-WEAK -= {'community_center'}; WEAK |= {'bridge', 'geographic_entities', 'apartment', 'canal', 'mountain', 'lake', 'river', 'place_of_worship', 'family_service', 'sport_or_recreation_club', 'public_utility', 'environmental_or_ecological_service'}
+OV.update({'playground': 'park', 'fire_station': 'fire station', 'nature_reserve': 'sight', 'land_feature': 'sight', 'aquarium': 'sight', 'agricultural_service': 'shop', 'government_department': 'government office', 'farmers_market': 'market', 'theatre_venue': 'hall', 'cultural_center': 'hall', 'sport_field': 'stadium', 'second_hand_store': 'shop', 'swimming_pool': 'gym', 'fort': 'sight', 'castle': 'sight', 'beach': 'sight', 'national_park': 'sight', 'animal_attraction': 'sight', 'zoo': 'sight', 'waterfall': 'sight', 'campground': 'hotel'})
+WEAK -= {'community_center'}; WEAK |= {'public_plaza', 'condominium', 'bridge', 'geographic_entities', 'apartment', 'canal', 'mountain', 'lake', 'river', 'place_of_worship', 'family_service', 'sport_or_recreation_club', 'public_utility', 'environmental_or_ecological_service'}
 ACADEMY = re.compile(r'\bacademy\b(?!.*(sport|cricket|dance|music|gun|martial))|\binstitute\b(?!.*medical)', re.I)
 NEARBY = re.compile(r'(?<=...)[\s,(-]+\b(near|opp|opposite|behind|next to|beside|in between|in ?front of)\b.*', re.I)
 def kind(name, given):
@@ -190,13 +190,14 @@ GROUPS = [{'school', 'college', 'coaching'}, {'hospital', 'clinic', 'lab', 'medi
 @functools.lru_cache(None)
 def fits(a, b): return a == b or any(a in g and b in g for g in GROUPS) or 'business' in (a, b)
 # ---------- names that are no place: pages of students, fans and parties, and a person's name alone
-NOT_A_PLACE = re.compile(r'confessions?\b|\bmemes?\b|\bvlogs?\b|\bshayari\b|\balumni\b|\bfan ?(club|page)\b|\bfans$|\blovers?$|\b(students?|batch|friends) (of|group|union)\b|\bex-?students?\b|\bbatch \d|\b(19|20)\d\d batch\b|\bpage\b$|\bwhatsapp\b|\btelegram\b|\bwe (love|support)\b|^i love\b(?!.*(restaurant|cafe|pizza|food))|\bunofficial\b|\byoutuber?\b', re.I)
+NOT_A_PLACE = re.compile(r'confessions?\b|\bmemes?\b|\bvlogs?\b|\bshayari\b|\balumni\b|\bfan ?(club|page)\b|\bfans$|(?<!food )\blovers?$|\b(students?|batch|friends) (of|group|union)\b|\bex-?students?\b|\bbatch \d|\b(19|20)\d\d batch\b|\bpage\b$|\bwhatsapp\b|\btelegram\b|\bwe (love|support)\b|^i love\b(?!.*(restaurant|cafe|pizza|food))|\bunofficial\b|\byoutuber?\b', re.I)
 SURNAMES = set("""kumar kumari singh sharma verma gupta yadav jha mishra prasad devi khan ansari alam das roy ghosh mondal mandal sarkar biswas dey paul mukherjee banerjee chatterjee dutta bose sen saha haldar halder patil jadhav pawar shinde gaikwad kadam chavan bhosale deshmukh kulkarni joshi
   meena jat choudhary chaudhary chowdhury saini gurjar rathore rajput patel thakur tiwari pandey dubey shukla mahto sahu rahman hussain sheikh shaikh islam ali rao reddy nair soni prajapati kushwaha maurya chauhan solanki rawat bhagat paswan nath mahato sinha srivastava tripathi dwivedi chaturvedi upadhyay naidu gowda shetty hegde bhat pillai menon iyer iyengar shah mehta desai parmar vaghela makwana chaudhari jadeja gohil dave trivedi varghese thomas george joseph""".split())
-WITH_A_NAME = {'lawyer', 'clinic', 'insurance', 'property dealer', 'hospital', 'college'}   # there a person's name is the name of the place
+WITH_A_NAME = {'lawyer', 'clinic', 'insurance', 'property dealer', 'hospital', 'college', 'church', 'mosque', 'sight'}   # there a person's name is the name of the place
 def no_place(name, k, given, sure=False):
     """sure: it has a website or a very high score, so a name like K.C. Das is a shop"""
     if NOT_A_PLACE.search(name): return 'page, not a place'
     w = re.findall(r'[a-z]+', name.lower())
     if sure or k in WITH_A_NAME or not name.isascii() or not 2 <= len(w) <= 3 or re.search(r"[^A-Za-z .]", name): return ''
+    if {'st', 'fort', 'and'} & set(w): return ''
     return 'only a person\'s name' if w[-1] in SURNAMES and not any(r.search(name) for _, r in RULES) and not (set(words(name)) & KW) else ''
