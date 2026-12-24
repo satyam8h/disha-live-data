@@ -1,0 +1,3 @@
+v2.0.62 https://github.com/razorpay/ifsc/releases/download/v2.0.62/IFSC.csv
+branches 6066
+places 600
