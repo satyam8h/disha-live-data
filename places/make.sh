@@ -5,7 +5,9 @@ set -euo pipefail
 out=$1
 here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
-curl -fsSL --retry 4 --retry-delay 20 -o "$work/india.osm.pbf" https://download.geofabrik.de/asia/india-latest.osm.pbf
+# A download that crawls (under 3 MB/s for 45 seconds) is dropped and tried again.
+get() { for n in 1 2 3 4 5; do curl -fsSL --connect-timeout 20 --speed-limit 3000000 --speed-time 45 -o "$2" "$1" && return 0; echo "try $n failed"; sleep 15; done; return 1; }
+get https://download.geofabrik.de/asia/india-latest.osm.pbf "$work/india.osm.pbf"
 ls -lh "$work/india.osm.pbf"
 # The outline of the area in that file: inside it, an empty search really means that nothing is mapped.
 curl -fsSL --retry 4 --retry-delay 20 -o "$work/india.poly" https://download.geofabrik.de/asia/india.poly
