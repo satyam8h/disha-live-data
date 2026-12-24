@@ -4,7 +4,7 @@ Official lists (bank branches, post offices, schools, PIN code areas) only check
 import collections, csv, glob, gzip, io, json, math, os, re, sqlite3, statistics, struct, sys, unicodedata, zipfile, zlib, random
 import numpy as np
 from scipy.spatial import cKDTree
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.environ['STATE'] = sys.argv[1]
 import rules as R
 from rules import words, alike, kind, fits, FAR, KW, PLACE, COMMON
 csv.field_size_limit(10**9)
@@ -80,7 +80,7 @@ towns = collections.Counter(area(r['town']) for r in raw); villages |= {t for t,
 nm = collections.Counter(w for v in villages for w in v.split()); GODS = set(words('shiv ram krishna hanuman durga kali laxmi lakshmi gandhi ganesh sai guru'))
 PLACE.update(w for w in nm if len(w) >= 4 and w not in KW and w not in GODS)
 P = []
-OSM = {'atm': 'atm', 'banks': 'bank', 'cafes': 'food', 'cinema': 'cinema', 'ev': 'charging', 'fuel': 'fuel', 'grocery': 'grocery', 'gyms': 'gym', 'hospital': 'hospital', 'hotels': 'hotel', 'parking': 'parking', 'parks': 'park', 'pharmacy': 'medicine shop', 'restaurants': 'food', 'shopping': 'shop', 'sights': 'sight', 'toilets': 'toilets', 'transit': 'bus stop', 'worship': 'temple'}
+OSM = {'atm': 'atm', 'banks': 'bank', 'cafes': 'food', 'cinema': 'cinema', 'ev': 'charging', 'fuel': 'fuel', 'grocery': 'grocery', 'gyms': 'gym', 'hospital': 'hospital', 'hotels': 'hotel', 'parking': 'parking', 'parks': 'park', 'pharmacy': 'medicine shop', 'restaurants': 'food', 'shopping': 'shop', 'sights': 'sight', 'toilets': 'toilets', 'transit': 'bus stop', 'worship': 'temple', 'schools': 'school', 'offices': 'government office', 'post': 'post office', 'labs': 'lab', 'gas': 'gas agency', 'electronics': 'mobile and electronics', 'clothes': 'clothes and shoes', 'hardware': 'hardware and building', 'garages': 'vehicles', 'salons': 'salon', 'halls': 'hall'}
 seen = {}
 for f in glob.glob(f'{DATA}/placesdata/v1/*/*.json'):
     k = f.split('/')[-2]
@@ -94,7 +94,9 @@ for i, y in zip(I, ok):
     if k == 'worship': g = {'muslim': 'mosque', 'christian': 'church', 'sikh': 'gurudwara'}.get(t.get('religion'), 'temple')
     if k == 'transit' and t.get('railway') in ('station', 'halt'): g = 'metro station' if t.get('station') == 'subway' or t.get('subway') == 'yes' or 'metro' in (t.get('network', '') + t.get('operator', '')).lower() else 'railway station'
     if k == 'hospital' and t.get('amenity') in ('clinic', 'doctors'): g = 'clinic'
-    P.append(dict(src='osm', id=i, name=squash(t.get('name:en') or t.get('name')), alt=t.get('name:hi') or '', kind=g, lat=la, lon=lo, phone=bool(t.get('phone') or t.get('contact:phone')), web=bool(t.get('website') or t.get('contact:website')), hours=bool(t.get('opening_hours')), conf=1, same='', pin='', town=''))
+    if k == 'schools' and t.get('amenity') in ('college', 'university'): g = 'college'
+    if k == 'offices' and t.get('amenity') == 'police': g = 'police'
+    P.append(dict(src='osm', id=i, name=squash(t.get('name:en') or t.get('name')), alt=t.get('name:hi') or (t.get('name') if t.get('name:en') and t.get('name') != t.get('name:en') else '') or '', kind=g, lat=la, lon=lo, phone=bool(t.get('phone') or t.get('contact:phone')), web=bool(t.get('website') or t.get('contact:website')), hours=bool(t.get('opening_hours')), conf=1, same='', pin='', town=''))
 rep['openstreetmap (Disha now)'] = len(P); rep['overture, score 0.5 or more'] = len(raw); rep['government survey'] = len(gov)
 AREA = re.compile(r'.*\b(chowk|chauk|tola|nagar|colony|mohalla|village|road|gola|panchayat|enclave|vihar|sector[ -]?\d*|block [a-z0-9]+|चौक|गांव|गाँव|ग्राम|पंचायत|नगर|कॉलोनी)', re.I)
 PAGE = re.compile(r'\b(party|morcha|yuva|sena|sangh|samiti|sangathan|foundation|trust|ngo|fans?|friends|group of|news|official|sarpanch|mukhiya|pradhan|neta|mla|vlogs?|memes?|status|lovers?)\b|मोर्चा|पार्टी|युवा|सेना|संघ|समिति|मुखिया|सरपंच|प्रधान|प्रत्याशी|उम्मीदवार|न्यूज', re.I)
@@ -104,11 +106,12 @@ for r in raw:
     n = squash(r['name']); k = kind(n, r['kind'])
     why = ('no usable name' if len(re.sub(r'[^\w]', '', n)) < 3 else
            'village or area, not a place' if r['w'] in villages and k in ('', 'business', 'shop', 'food', 'grocery', 'hotel', 'park', 'hall', 'office', 'property dealer') or k in ('', 'business', 'park', 'shop') and AREA.fullmatch(n) else
-           'group, person or party page' if k in ('', 'business', 'office') and PAGE.search(n) else 'type unknown' if not k else 'agent, not an office' if k == 'insurance' and 'agent' in n.lower() else '')
+           'group, person or party page' if k in ('', 'business', 'office') and PAGE.search(n) else 'type unknown' if not k else R.no_place(n, k, r['kind'], r['web'] == 'true' or r['conf'] >= .9) or ('agent, not an office' if k == 'insurance' and 'agent' in n.lower() else ''))
     if why: drop[why] += 1; continue
     P.append(dict(src='overture', id=r['id'], name=n, alt='', kind=k, lat=r['lat'], lon=r['lon'], phone=r['phone'] == 'true', web=r['web'] == 'true', hours=False, conf=r['conf'], same=r['same'], pile=len(piles[r['lat'], r['lon']]) >= 4, pin=r['pin'], town=area(r['town'])))
 G = {'High School - General': 'school', 'High School - Girls': 'school', 'Higher Secondary School': 'school', 'Degree College': 'college', 'ITI': 'college', 'Bank': 'bank', 'Primary Health Centre': 'hospital', 'Community Health Centre': 'hospital', 'Bedded Hospital': 'hospital', 'Veterinary Hospital': 'animal hospital', 'Fuel Station': 'fuel', 'Panchayat Headquarter': 'panchayat', 'Block Headquarter': 'government office', 'Bus Stand': 'bus stop', 'Mandi (Notified)': 'market', 'Cold Storage': 'cold store'}
-GEN = {'school': 'School', 'college': 'College', 'bank': 'Bank', 'hospital': 'Health Centre', 'animal hospital': 'Animal Hospital', 'fuel': 'Petrol Pump', 'panchayat': 'Panchayat Bhawan', 'government office': 'Block Office', 'bus stop': 'Bus Stand', 'market': 'Mandi', 'cold store': 'Cold Storage'}
+GEN = {'post office': 'Post Office', 'school': 'School', 'college': 'College', 'bank': 'Bank', 'hospital': 'Health Centre', 'animal hospital': 'Animal Hospital', 'fuel': 'Petrol Pump', 'panchayat': 'Panchayat Bhawan', 'government office': 'Block Office', 'bus stop': 'Bus Stand', 'market': 'Mandi', 'cold store': 'Cold Storage'}
+if ST in ('west_bengal', 'maharashtra'): GEN['panchayat'] = 'Gram Panchayat Office'
 if gov:
     B = collections.defaultdict(list)
     for r in gov: B[r['District'], r['Block']].append((float(r['Lattitude']), float(r['Longitude'])))
@@ -116,11 +119,13 @@ if gov:
     ok = inside([float(r['Lattitude']) for r in gov], [float(r['Longitude']) for r in gov])
     DULL = KW | {str(i) for i in range(100)} | set(words('higher secondary bhawan bhavan ghar panchayat panchyat phc chc pump degree health bus stand block headquarter headquarters hq animal veterinary collage inter itner intermediate mediate hss pashu chikitsalaya cooperative'))
     for n0, (r, y) in enumerate(zip(gov, ok)):
-        k = G.get(r['Facility Subcategory'].strip())
+        k = G.get(r['Facility Subcategory'].strip()); haat = r['Facility Subcategory'].startswith('GRaM') and re.search(r'\bha+ts?\b|bazaa?r|market', r['Facility Name'], re.I)
+        if haat: k = 'market'
+        if k == 'bank' and re.search(r'post ?office', r['Facility Name'], re.I): k = 'post office'
         if not k: drop['government: kind not needed'] += 1; continue
         la, lo = float(r['Lattitude']), float(r['Longitude']); m = mid[r['District'], r['Block']]
         if not y or math.hypot((la - m[0]) * 111, (lo - m[1]) * 100) > 25: drop['government: position far from its own block'] += 1; continue
-        n = squash(r['Facility Name']); h = squash(r['Habitation Name']).title(); gen = GEN[k]; own = [w for w in words(n) if w not in DULL]
+        n = squash(r['Facility Name']); h = squash(r['Habitation Name']).title(); gen = 'Haat' if haat else GEN[k]; own = [w for w in words(n) if w not in DULL]
         if re.match(r'\d+ |^\W*$', n): own = []
         if k == 'panchayat' or not own and k != 'bank': n = f'{gen}, {h}'
         elif k != 'bank' and not (set(words(n)) & KW) and not re.search(gen.split()[0] + r'|v\w*d\w*l\w*y|sc\w*l\b|coll[ea]ge|inter|hosp|h\.?s\.?\b|phc|chc|pump|oil|petrol', n, re.I): n = f'{n} {gen}'
@@ -128,11 +133,11 @@ if gov:
 log('places read', len(P), dict(drop))
 
 # ---------- check 1: does each listing lie in the PIN code area, or at least the town, of its own address?
-at = pin_of([p['lat'] for p in P], [p['lon'] for p in P]); local = collections.defaultdict(collections.Counter)
+ZONES = {x[0] for x in PIN}; at = pin_of([p['lat'] for p in P], [p['lon'] for p in P]); local = collections.defaultdict(collections.Counter)
 for p, a in zip(P, at):
     p['at'] = a; p['off'] = None
     if p['pin'] in PIN: p['off'] = 0. if a == p['pin'] else outside(p['pin'], p['lat'], p['lon'])
-    elif p['pin'][:1].isdigit() and len(p['pin']) == 6 and p['pin'][0] not in '8712': p['off'] = 1e6   # another part of India
+    elif p['pin'][:1].isdigit() and len(p['pin']) == 6 and p['pin'][0] not in ZONES: p['off'] = 1e6   # another part of India
     if p['src'] == 'overture' and p['town'] and p['off'] is not None and p['off'] <= 1000: local[a][p['town']] += 1
 for a, e in PIN.items(): local[a][area(e['district'])] += 3
 def town_ok(p):
@@ -148,8 +153,8 @@ def lies(p):
     return 1 if p['off'] <= 3000 else -1
 for p in P: p['lies'] = lies(p) if p['src'] == 'overture' else 2
 
-BR = [(k, re.compile(p)) for k, p in [('gramin', r'gram[i]?n|garmin|grameen|aryavart|prathama|baroda u\.? ?p|\bubgb\b|\bdbgb\b'), ('sbi', r'state bank of|\bsbi\b'), ('pnb', r'punjab national|\bpnb\b|oriental bank|united bank of india'), ('central', r'central bank|\bcbi\b'), ('baroda', r'baroda|\bbob\b|vijaya bank|dena bank'), ('union', r'union bank|andhra bank|corporation bank'), ('psb', r'punjab (and|&|n) sind'), ('boi', r'bank of india|\bboi\b'), ('canara', r'canara|syndicate bank'), ('uco', r'\buco\b'), ('indian', r'indian bank|allahabad bank'), ('iob', r'indian overseas|\biob\b'),
-  ('hdfc', r'hdfc'), ('icici', r'icici'), ('axis', r'\baxis'), ('bandhan', r'bandhan'), ('kotak', r'kotak'), ('idbi', r'idbi'), ('indus', r'indus'), ('mah', r'maharashtra'), ('federal', r'federal'), ('yes', r'\byes ?bank'), ('idfc', r'idfc'), ('rbl', r'\brbl\b|ratnakar'), ('dcb', r'\bdcb\b'), ('karnataka', r'karnataka bank'), ('sib', r'south indian'), ('kvb', r'karur|vysya'), ('cub', r'city union'), ('jk', r'jammu|j ?& ?k'), ('csb', r'\bcsb\b|catholic syrian'), ('tmb', r'tamilnad'), ('dhan', r'dhan ?la(x|ksh)mi'), ('hsbc', r'hsbc|hongkong'), ('sc', r'standard chartered'), ('citi', r'citi ?bank'), ('dbs', r'\bdbs\b|lakshmi vilas'), ('deutsche', r'deutsche'), ('au', r'\bau small|\bau bank'), ('ujjivan', r'ujjivan'), ('utkarsh', r'utkarsh'), ('jana', r'\bjana\b'), ('equitas', r'equitas'), ('esaf', r'esaf'), ('suryoday', r'suryoday'), ('unity', r'unity small'), ('shivalik', r'shivalik'), ('capital', r'capital small'), ('nainital', r'nainital')]]
+BR = [(k, re.compile(p)) for k, p in [('gramin', r'gram[i]?n|garmin|grameen|gramya|ग्रामीण|গ্রামীণ|aryavart|prathama|baroda u\.? ?p|\bubgb\b|\bdbgb\b'), ('sbi', r'state bank of|\bsbi\b'), ('pnb', r'punjab national|\bpnb\b|oriental bank|united bank of india'), ('central', r'central bank|\bcbi\b'), ('baroda', r'baroda|\bbob\b|vijaya bank|dena bank'), ('union', r'union bank|andhra bank|corporation bank'), ('psb', r'punjab (and|&|n) sind'), ('boi', r'bank of india|\bboi\b'), ('canara', r'canara|syndicate bank'), ('uco', r'\buco\b'), ('indian', r'indian bank|allahabad bank'), ('iob', r'indian overseas|\biob\b'),
+  ('hdfc', r'hdfc'), ('icici', r'icici'), ('axis', r'\baxis'), ('bandhan', r'bandhan'), ('kotak', r'kotak'), ('idbi', r'idbi'), ('indus', r'indus'), ('mah', r'bank of maharashtra|\bbom\b'), ('saraswat', r'saraswat'), ('cosmos', r'cosmos'), ('svc', r'\bsvc\b|shamrao'), ('tjsb', r'\btjsb\b'), ('abhyudaya', r'abhyudaya'), ('federal', r'federal'), ('yes', r'\byes ?bank'), ('idfc', r'idfc'), ('rbl', r'\brbl\b|ratnakar'), ('dcb', r'\bdcb\b'), ('karnataka', r'karnataka bank'), ('sib', r'south indian'), ('kvb', r'karur|vysya'), ('cub', r'city union'), ('jk', r'jammu|j ?& ?k'), ('csb', r'\bcsb\b|catholic syrian'), ('tmb', r'tamilnad'), ('dhan', r'dhan ?la(x|ksh)mi'), ('hsbc', r'hsbc|hongkong'), ('sc', r'standard chartered'), ('citi', r'citi ?bank'), ('dbs', r'\bdbs\b|lakshmi vilas'), ('deutsche', r'deutsche'), ('au', r'\bau small|\bau bank'), ('ujjivan', r'ujjivan'), ('utkarsh', r'utkarsh'), ('jana', r'\bjana\b'), ('equitas', r'equitas'), ('esaf', r'esaf'), ('suryoday', r'suryoday'), ('unity', r'unity small'), ('shivalik', r'shivalik'), ('capital', r'capital small'), ('nainital', r'nainital')]]
 def bank(n): n = n.lower(); return next((k for k, p in BR if p.search(n)), None)
 
 # ---------- join: the same place listed twice, in one source or in two

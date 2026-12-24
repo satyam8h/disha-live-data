@@ -1,14 +1,35 @@
 """Words and types: when two names mean one place, and what kind of place a name is. English and Hindi names."""
-import difflib, functools, re, unicodedata
+import difflib, functools, os, re, unicodedata
+BENGAL = os.environ.get('STATE') == 'west_bengal'   # Bengali writes b for both b and v
 
 # ---------- words: Hindi and English names of one place should look the same
 V = dict(zip('अआइईउऊऋएऐओऔऑ', 'a a i i u u ri e ai o au o'.split())); M = dict(zip('ािीुूृेैोौॉ', 'a i i u u ri e ai o au o'.split()))
 C = dict(zip('कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह', 'k kh g gh n ch chh j jh n t th d dh n t th d dh n p f b bh m y r l v s s s h'.split()))
 HINDI = {'विद्यालय': 'vidyalaya', 'स्कूल': 'school', 'मंदिर': 'mandir', 'मन्दिर': 'mandir', 'हॉस्पिटल': 'hospital', 'अस्पताल': 'hospital', 'होटल': 'hotel', 'बैंक': 'bank',
-         'डाकघर': 'post office', 'कोचिंग': 'coaching', 'थाना': 'thana', 'मस्जिद': 'masjid', 'कॉलेज': 'college', 'महाविद्यालय': 'college', 'मेडिकल': 'medical', 'मध्य': 'middle', 'प्राथमिक': 'primary', 'उच्च': 'high'}
+         'डाकघर': 'post office', 'कोचिंग': 'coaching', 'थाना': 'thana', 'मस्जिद': 'masjid', 'कॉलेज': 'college', 'महाविद्यालय': 'college', 'मेडिकल': 'medical', 'मध्य': 'middle', 'प्राथमिक': 'primary', 'उच्च': 'high',
+  # Marathi
+  'शाळा': 'school', 'हायस्कूल': 'high school', 'दवाखाना': 'clinic', 'रुग्णालय': 'hospital', 'बँक': 'bank', 'बॅंक': 'bank', 'बॅँक': 'bank', 'वाचनालय': 'library', 'ग्रंथालय': 'library', 'मंगल कार्यालय': 'marriage hall', 'ग्रामपंचायत': 'gram panchayat', 'हॉटेल': 'hotel', 'पोस्ट ऑफिस': 'post office', 'पोलीस': 'police', 'कन्या': 'girls', 'स्वीट्स': 'sweets', 'क्लासेस': 'classes', 'पंचायत': 'panchayat',
+  # Bengali
+  'মহাবিদ্যালয়': 'college', 'বিদ্যালয়': 'vidyalaya', 'বিদ্যাপীঠ': 'vidyapith', 'স্কুল': 'school', 'হাসপাতাল': 'hospital', 'মন্দির': 'mandir', 'মসজিদ': 'masjid', 'ব্যাংক': 'bank', 'ব্যাঙ্ক': 'bank', 'ডাকঘর': 'post office', 'থানা': 'thana', 'কলেজ': 'college', 'হোটেল': 'hotel', 'প্রাথমিক': 'primary', 'উচ্চ': 'high', 'বালিকা': 'girls', 'মেডিকেল': 'medical', 'মেডিক্যাল': 'medical',
+  'ফার্মেসী': 'pharmacy', 'ফার্মেসি': 'pharmacy', 'স্টোর্স': 'store', 'স্টোর': 'store', 'রেস্টুরেন্ট': 'restaurant', 'কোচিং': 'coaching', 'মিষ্টান্ন': 'mistanna', 'ভাণ্ডার': 'bhandar', 'ভান্ডার': 'bhandar', 'জুয়েলার্স': 'jewellers', 'বস্ত্রালয়': 'vastralaya', 'পঞ্চায়েত': 'panchayat', 'পুলিশ': 'police', 'লাইব্রেরি': 'library', 'লাইব্রেরী': 'library', 'আশ্রম': 'ashram', 'ইলেকট্রনিক্স': 'electronics', 'মোবাইল': 'mobile', 'টেলার্স': 'tailors', 'রেল স্টেশন': 'railway station'}
+HINDI = dict(sorted(((unicodedata.normalize('NFC', a).replace('\u093c', ''), b) for a, b in HINDI.items()), key=lambda x: -len(x[0])))   # the longest first
+C.update({'ळ': 'l', 'ऱ': 'r'}); V.update({'ऍ': 'a', 'ॲ': 'a'}); M.update({'ॅ': 'a'})
+def one_script(s):
+    """The scripts of India are built alike in Unicode: Bengali, Gujarati, Tamil and so on, each letter as its Devanagari twin"""
+    out = []
+    for i, c in enumerate(s):
+        o = ord(c)
+        if c == 'ৎ': out.append('त्')
+        elif c in 'ৰৱ': out.append('र' if c == 'ৰ' else 'व')
+        elif c == 'য' and s[i + 1:i + 2] != '়' and s[max(i - 1, 0):i] != '্': out.append('ज')   # Jadavpur, not Yadavpur
+        elif 0x980 <= o < 0xD80: out.append(chr(0x900 + o % 0x80))
+        else: out.append(c)
+    return re.sub('[०-९]', lambda m: str(ord(m[0]) - 0x966), ''.join(out)).replace('\u093c', '')
 def latin(s):
     s = unicodedata.normalize('NFC', s).replace('\u093c', '')
-    for h, e in HINDI.items(): s = s.replace(h, e)
+    if s.isascii(): return s
+    for h, e in HINDI.items(): s = s.replace(h, f' {e} ')
+    s = one_script(s)
     out = []
     for i, c in enumerate(s):
         n = s[i + 1] if i + 1 < len(s) else ' '
@@ -20,16 +41,19 @@ def latin(s):
     return ''.join(out)
 SAME = {'mandir': 'temple', 'masjid': 'mosque', 'mashjid': 'mosque', 'centre': 'center', 'govt': 'government', 'ms': 'middle school', 'ps': 'primary school', 'hs': 'high school', 'ums': 'middle school',
         'vidyalay': 'vidyalaya', 'sbi': 'state bank of india', 'pnb': 'punjab national bank', 'boi': 'bank of india', 'bob': 'bank of baroda', 'cbi': 'central bank of india', 'hp': 'hindustan petroleum', 'iocl': 'indian oil', 'indianoil': 'indian oil',
-        'restro': 'restaurant', 'smt': '', 'pvt': '', 'ltd': '', 'private': '', 'limited': '', 'the': '', 'and': '', 'of': '', 'shri': '', 'shree': '', 'sri': '', 'sree': '', 'jai': '', 'maa': '', 'ma': '', 'dr': ''}
+        'restro': 'restaurant', 'smt': '', 'pvt': '', 'ltd': '', 'private': '', 'limited': '', 'the': '', 'and': '', 'of': '', 'shri': '', 'shree': '', 'sri': '', 'sree': '', 'jai': '', 'maa': '', 'ma': '', 'dr': '',
+        **dict.fromkeys(('bidyalay', 'bidyalaya', 'bidyaloy', 'vidyaloy', 'vidyalya', 'vidhyalay', 'vidhyalaya', 'vidhalaya'), 'vidyalaya'), **dict.fromkeys(('bidyapith', 'vidyapeeth', 'bidyapeeth', 'vidhyapeeth'), 'vidyapith'), 'mahabidyalaya': 'mahavidyalaya', 'mahavidyalay': 'mahavidyalaya', 'mondir': 'temple', 'mosjid': 'mosque',
+        **dict.fromkeys(('uccha', 'ucch', 'uchcha', 'uchch'), 'high'), 'prathamik': 'primary', 'prathmik': 'primary', 'balika': 'girls', 'kanya': 'girls', 'rugnalay': 'hospital', 'rugnalaya': 'hospital', 'dawakhana': 'clinic', 'davakhana': 'clinic', 'highschool': 'high school', 'zp': 'zilla parishad', 'zila': 'zilla', 'jilha': 'zilla', 'grampanchayat': 'gram panchayat', 'grampanchyat': 'gram panchayat', 'shaskiya': 'government', 'shashkiya': 'government', 'sarkari': 'government', 'cooperative': 'cooperative', 'sahakari': 'cooperative'}
 KIND_WORDS = set('temple mosque school college hospital hotel restaurant bank branch atm post office petrol pump station center store shop coaching classes academy institute public high middle primary government clinic medical bihar jharkhand uttar pradesh india state national fuel railway bus stop police thana vidyalaya mahavidyalaya'.split())
 def words(s):
     w = re.findall(r'[^\W_]+', unicodedata.normalize('NFKD', latin(s)).encode('ascii', 'ignore').decode().lower())
     w = ' '.join(SAME.get(x, x) for x in w)
     for a, b in (('sh', 's'), ('ph', 'f'), ('w', 'v'), ('ee', 'i'), ('oo', 'u'), ('aa', 'a'), ('chh', 'ch')): w = w.replace(a, b)
+    if BENGAL: w = w.replace('v', 'b')
     return re.sub(r'\b(\w) (?=\w\b)', r'\1', w).split()   # K N College = KN College
 MORE = set("""guest house general insurance company science international jewellers construction enterprises motors electronics hall memorial family new care health sub additional referral community
  pharma lodge market kids emergency trauma consultant institute management research zone point mile zero shopping complex tola office global government higher secondary senior campus junction services service agency agencies traders trading textiles studio mall hostel girls boys inter private nursing home sweets cafe dhaba park garden training education degree utkramit utkramit utkarmit upgraded rajkiya rajkiyakrit krit plus branch cdm finance limited best
- intercollege marble granite tiles fruit fruits juice laundry dry clean cleaners drycleaners tour tours travel travels physiotherapy pathology blood test tyre tyres steel cement paint paints tractor tractors photo optical opticals gold diamond security packers movers property properties consultancy tuition spa salon beauty parlour family diagnostics homeo homoeopathic ayurvedic mall plaza financial life stand headquarter headquarters ghar bhavan building market bazar bazaar marriage banquet residency palace oyo collection garments furniture hardware computer mobile automobiles auto dental care lab labs diagnostic diagnostics sarkar bhawan panchayat pacs district block head sahib wali wala devi baba bar foods eats library society english""".split())
+ intercollege marble granite tiles fruit fruits juice laundry dry clean cleaners drycleaners tour tours travel travels physiotherapy pathology blood test tyre tyres steel cement paint paints tractor tractors photo optical opticals gold diamond security packers movers property properties consultancy tuition spa salon beauty parlour family diagnostics homeo homoeopathic ayurvedic mall plaza financial life stand headquarter headquarters ghar bhavan building market bazar bazaar marriage banquet residency palace oyo collection garments furniture hardware computer mobile automobiles auto dental care lab labs diagnostic diagnostics sarkar bhawan panchayat pacs district block head sahib wali wala devi baba bar foods eats library society english madhyamik zilla parishad gram karyalay karyalaya kendra lawn lawns tutorial tutorials ashram jewellery clothing footwear variety stores hardwares enterprise mart bakery mistanna mishtan misthan sangh trust cooperative credit patsanstha""".split())
 KW = {y for x in KIND_WORDS | MORE for y in words(x)}
 COMMON = set()  # words in very many names of this state, filled by build.py
 PLACE = set()   # village, block, town and district words, filled by build.py
@@ -75,42 +99,42 @@ def alike(a, b):
 
 # ---------- type: from the name first, because Overture's own type is often wrong
 RULES = [(k, re.compile(p, re.I)) for k, p in [
-  ('gas agency', r'\bindane\b|gramin vitrak|\bhp gas\b|bharat ?gas|gas (agency|service)|गैस'),
+  ('gas agency', r'bharatgas|gas agencies|gas seva|\bindane\b|gramin vitrak|\bhp gas\b|bharat ?gas|gas (agency|service)|गैस'),
   ('insurance', r'insurance|\bergo\b|\blic\b|बीमा'),
   ('atm', r'\batms?\b|एटीएम'),
   ('coaching', r'coaching|tution|tuition|\bclasses\b|कोचिंग|क्लासेस|tutorial'),
-  ('college', r'\bcollege\b|university|polytechnic|\biti\b|महाविद्यालय|विश्वविद्यालय|कॉलेज|mahavidyalaya'),
-  ('school', r'\bschool\b|vidyalaya?\b|\bmadarsa|madrasa|\bvidya (mandir|niketan)|विद्यालय|स्कूल|kindergarten|\bu\.?m\.?s\.?\b|shishu mandir|शिशु मंदिर|पाठशाला|maktab'),
-  ('post office', r'post office|डाकघर|डाक घर'),
-  ('police', r'police (station|thana|chowki|outpost)|\bthana\b(?! (road|chowk))|पुलिस|थाना'),
+  ('college', r'maha[bv]idyalay|\bcolleges\b|\bcollege\b|university|polytechnic|\biti\b|महाविद्यालय|विश्वविद्यालय|कॉलेज|mahavidyalaya'),
+  ('school', r'[bv]idyal[ao]y|vidhyalay|hi-?school|highschool|(prathamik|prathmik|madhyamik|kanya|ashram|jeevan|z\.?p\.?|kendra) ?shala\b|शाळा|[bv]idyap(i|ee)th|[bv]idya ?mandir|sishu (niketan|bharati)|\bschool\b|vidyalaya?\b|\bmadarsa|madrasa|\bvidya (mandir|niketan)|विद्यालय|स्कूल|kindergarten|\bu\.?m\.?s\.?\b|shishu mandir|शिशु मंदिर|पाठशाला|maktab'),
+  ('post office', r'dak ?ghar|tapal karyalay|post office|डाकघर|डाक घर'),
+  ('police', r'police ch(ow|ou|au)k[ie]?[yi]?\b|police (station|thana|chowki|outpost)|\bthana\b(?! (road|chowk))|पुलिस|थाना'),
   ('fuel', r'petrol(eum)?|filling station|\bfuel\b|indian ?oil|\bbpcl\b|\bhpcl\b|nayara|\bjio-?bp\b|पेट्रोल|service station'),
   ('bank', r'\bbank\b(?! (road|colony|mor|more))|बैंक'),
   ('medicine shop', r'pharma\b|pharmacy|chemist|drug|medicos?\b|medical (store|hall|shop|agency)|मेडिकल|jan ?aushadhi|medicine|दवा'),
   ('lab', r'path ?labs?\b|patholog|diagnostic|x-?ray|ultrasound|\bscan\b|जांच|pathkind|redcliffe'),
-  ('hospital', r'hospital|nursing home|health cent|\bphc\b|\bchc\b|अस्पताल|हॉस्पिटल|स्वास्थ्य केंद्र|medical college'),
-  ('clinic', r'clinic|\bivf\b|fertility|opticals?\b|\boptics\b|optician|eye ?wear|lens ?kart|dental|dentist|\bdr\.? |physio|homoeo|homeo|क्लिनिक|\beye (care|cent)|ayurved'),
+  ('hospital', r'rugnalay|arogya kendra|swasthya kendra|matru ?sadan|matri ?sadan|hospital|nursing home|health cent|\bphc\b|\bchc\b|अस्पताल|हॉस्पिटल|स्वास्थ्य केंद्र|medical college'),
+  ('clinic', r'dawakhana|davakhana|दवाखाना|oushadhalay|clinic|\bivf\b|fertility|opticals?\b|\boptics\b|optician|eye ?wear|lens ?kart|dental|dentist|\bdr\.? |physio|homoeo|homeo|क्लिनिक|\beye (care|cent)|ayurved'),
   ('metro station', r'metro station|मेट्रो स्टेशन'),
   ('railway station', r'railway station|junction railway|\bhalt\b|रेलवे स्टेशन'),
   ('bus stop', r'bus (stop|stand)|bus station|बस स्टैंड'),
-  ('mosque', r'masjid|mosque|मस्जिद|dargah|दरगाह|mazar|imambara|eidgah|idgah'),
-  ('temple', r'\bmandir\b|temple|मंदिर|मन्दिर|devi ?sthan|\bkali ?sthan|shivala|thakur ?bari|ठाकुरबाड़ी|brahm ?(baba )?sthan|\bmath\b|\bstupa\b|monastery|\bbalaji dham\b'),
+  ('mosque', r'mosjid|masjid|mosque|मस्जिद|dargah|दरगाह|mazar|imambara|eidgah|idgah'),
+  ('temple', r'mondir|\b(kali|durga|shiv) ?bari\b|devasthan\b|buddha ?vihar|\bmandir\b|temple|मंदिर|मन्दिर|devi ?sthan|\bkali ?sthan|shivala|thakur ?bari|ठाकुरबाड़ी|brahm ?(baba )?sthan|\bmath\b|\bstupa\b|monastery|\bbalaji dham\b'),
   ('gurudwara', r'gurudwara|gurdwara|gurudwar|गुरुद्वारा'),
-  ('church', r'church|chapel|गिरजाघर'),
-  ('hall', r'marriage|banquet|vivah|utsav (hall|bhawan)|community hall|विवाह'),
+  ('church', r'\bchurch\b|chapel|गिरजाघर'),
+  ('hall', r'mangal ?karyalay|मंगल कार्यालय|\blawns\b|anus?than (bhavan|bhaban|bari)|bibaha|biye ?bari|marriage|banquet|vivah|utsav (hall|bhawan)|community hall|विवाह'),
   ('hotel', r'\bhotel\b|\boyo\b|guest house|\blodge\b|\binn\b|resort|dharam?shala|होटल|\bhostel\b'),
-  ('food', r'restaurant|dhaba|ढाबा|\bcafe\b|café|sweets|mithai|mishthan|biryani|pizza|bakery|\bfast food\b|\bkitchen\b(?! equip)|रेस्टोरेंट|भोजनालय|bhojnalaya|litti|momo|\bchai\b|burger|\brestro\b|eatery|tandoor|ice ?cream|juice|chaat|\bdosa\b|bikaner'),
+  ('food', r'misal|vada ?pav|wada ?pav|khanaval|chat bhandar|mis?h?t+h?ann?a?\b|\bmisti\b|namkeen|tea (stall|house|point)|chinese (corner|center|centre)|upahar ?g(ru|ri)ha?|उपहारगृह|खानावळ|भेळ|restaurant|dhaba|ढाबा|\bcafe\b|café|sweets|mithai|mishthan|biryani|pizza|bakery|\bfast food\b|\bkitchen\b(?! equip)|रेस्टोरेंट|भोजनालय|bhojnalaya|litti|momo|\bchai\b|burger|\brestro\b|eatery|tandoor|ice ?cream|juice|chaat|\bdosa\b|bikaner'),
   ('travel agency', r'\b(holidays|travels?|tours?|tourism)\b'), ('gym', r'\bgym\b|fitness'), ('salon', r'salon|parlou?r|beauty|\bspa\b|सैलून'),
   ('cinema', r'cinema|talkies|\binox\b|\bpvr\b|multiplex'),
-  ('library', r'library|पुस्तकालय'),
-  ('panchayat', r'panchayat (bhawan|bhavan|office|sarkar)|पंचायत (भवन|सरकार)|block office|circle office|प्रखंड कार्यालय'),
-  ('government office', r'collectorate|registry office|district administration|zila (prashasan|parishad)|\btehsil\b|\btahsil\b|nagar (nigam|palika|panchayat|parishad)|vikas bhawan|vikas bhavan|\b(sdo|bdo|sdm|dm) office|municipal corporation|तहसील|नगर (निगम|पालिका|पंचायत)'),
-  ('finance office', r'\bfinance\b(?!.*(motors|auto))|finserv|financial services|fincorp|\bloans?\b|muthoot|manappuram|microfin'), ('clothes and shoes', r'garment|cloth|saree|sari\b|fashion|textile|vastralay|shoes?\b|footwear|boutique|tailor|वस्त्र|\bcollection\b|jewell?er|ज्वेलर्स|abhushan|alankar|swarn|आभूषण'),
+  ('library', r'vachanalay|granthalay|pathagar|granthagar|वाचनालय|ग्रंथालय|library|पुस्तकालय'),
+  ('panchayat', r'gram ?panch[ae]?yat (karyalay|office|bhavan|bhawan)|ग्राम ?पंचायत कार्यालय|\bg\.? ?p\.? office|panchayat (bhawan|bhavan|office|sarkar)|पंचायत (भवन|सरकार)|block office|circle office|प्रखंड कार्यालय'),
+  ('government office', r'panchayat samiti|zil+a parishad(?!.*(school|shala))|mahanagar ?palika|\bmunicipality\b|tahasil|तहसील कार्यालय|collectorate|registry office|district administration|zila (prashasan|parishad)|\btehsil\b|\btahsil\b|nagar (nigam|palika|panchayat|parishad)|vikas bhawan|vikas bhavan|\b(sdo|bdo|sdm|dm) office|municipal corporation|तहसील|नगर (निगम|पालिका|पंचायत)'),
+  ('finance office', r'\bfinance\b(?!.*(motors|auto))|finserv|financial services|fincorp|\bloans?\b|muthoot|manappuram|microfin'), ('clothes and shoes', r'[bv]astral[ao]y|[bv]astra\b|swarnalay|swarnakar|कापड|paithani|garment|cloth|saree|\bsari\b|fashion|textile|vastralay|shoes?\b|footwear|boutique|tailor|वस्त्र|\bcollection\b|jewell?er|ज्वेलर्स|abhushan|alankar|swarn|आभूषण'),
   ('mobile and electronics', r'\bmobiles?\b|electronics|computer|telecom|communication|electric|\bcctv\b|laptop|मोबाइल|battery|batteries|इलेक्ट्र'),
   ('vehicles', r'\b(hyundai|kia|maruti|datsun|toyota|volkswagen|skoda|renault|nissan)\b|motors?\b|automobile|\bauto\b|honda|bajaj|\btvs\b|hero\b|suzuki|mahindra|tyres?\b|\bcars?\b|\bbikes?\b|royal enfield|garage|ऑटो|toto|e-?rickshaw|tractor'),
   ('hardware and building', r'hardware|cement|paint|tiles|steel|furniture|sanitary|marble|plywood|फर्नीचर|हार्डवेयर|nuvoco|\biron\b|building material'),
   ('grocery', r'kirana|general stores?|grocery|\bmart\b|super ?market|किराना|जनरल स्टोर|patanjali|dairy|sudha milk|ration|vegetable|bhandar|भंडार'),
-  ('studio', r'studio|photo|स्टूडियो'), ('park', r'\bpark\b(?! (road|plaza|inn|hotel))|garden|पार्क|उद्यान'),
-  ('computer and online centre', r'cyber|\bcsc\b|online|सुविधा|suvidha|vasudha')]]
+  ('shop', r'kr[iu]shi (seva|sewa|kendra)|agro (agenc|service)|fertili[sz]er|pesticide|कृषी|\bseeds\b'), ('studio', r'studio|photo|स्टूडियो'), ('park', r'\bpark\b(?! (road|plaza|inn|hotel))|garden|पार्क|उद्यान'),
+  ('computer and online centre', r'e-?mitra|maha ?e-? ?seva|setu (kendra|suvidha)|aaple sarkar|tathya ?mitra|sahaj ?(tathya|jan)|sahayata kendra|cyber|\bcsc\b|online|सुविधा|suvidha|vasudha')]]
 OV = {'bank_or_credit_union': 'bank', 'atm': 'atm', 'hindu_place_of_worship': 'temple', 'buddhist_place_of_worship': 'temple', 'muslim_place_of_worship': 'mosque', 'christian_place_of_worship': 'church', 'hospital': 'hospital',
   'place_of_learning': 'school', 'high_school': 'school', 'elementary_school': 'school', 'middle_school': 'school', 'preschool': 'school', 'college_university': 'college', 'tutoring_service': 'coaching', 'specialty_school': 'coaching', 'education': 'coaching', 'educational_service': 'coaching',
   'fashion_and_apparel_store': 'clothes and shoes', 'electronics_store': 'mobile and electronics', 'hardware_home_and_garden_store': 'hardware and building', 'restaurant': 'food', 'casual_eatery': 'food', 'cafe': 'food', 'fast_food_restaurant': 'food', 'coffee_shop': 'food', 'food_service': 'food',
@@ -123,17 +147,32 @@ OV.update({'corporate_or_business_office': 'office', 'technical_service': 'home 
   'b2b_transportation_and_storage_service': 'courier', 'flowers_and_gifts_store': 'shop', 'physical_medicine_and_rehabilitation': 'clinic', 'campus_building': 'college', 'reproductive_perinatal_and_womens_care': 'clinic', 'arts_crafts_and_hobby_store': 'shop', 'laundry_service': 'laundry', 'research_institute': 'college', 'music_venue': 'hall', 'surgery': 'clinic', 'fueling_station': 'fuel', 'medical_service': 'clinic', 'personal_care_and_beauty_store': 'shop',
   'animal_or_pet_service': 'pet shop', 'wholesaler': 'wholesaler', 'lounge': 'food', 'fitness_studio': 'gym', 'animal_and_pet_store': 'pet shop', 'behavioral_or_mental_health_clinic': 'clinic', 'non_alcoholic_beverage_venue': 'food', 'department_store': 'shop', 'pediatric_clinic': 'clinic', 'specialized_medical_facility': 'clinic', 'private_lodging': 'hotel', 'event_venue': 'hall', 'food_and_drink': 'food', 'vehicle_service': 'vehicles', 'primary_care_or_general_clinic': 'clinic', 'dance_club': 'food', 'bed_and_breakfast': 'hotel',
   'toys_and_games_store': 'shop', 'office_supply_store': 'shop', 'courthouse': 'court', 'musical_instrument_and_pro_audio_store': 'shop', 'food_truck_stand': 'food', 'amusement_park': 'park', 'smoothie_juice_bar': 'food', 'art_gallery': 'sight', 'performing_arts_venue': 'hall', 'embassy': 'government office', 'parking': 'parking'})
-WEAK -= {'community_center'}; WEAK |= {'canal', 'mountain', 'lake', 'river', 'place_of_worship', 'family_service', 'sport_or_recreation_club', 'public_utility', 'environmental_or_ecological_service'}
+OV.update({'fire_station': 'fire station', 'nature_reserve': 'sight', 'land_feature': 'sight', 'aquarium': 'sight', 'agricultural_service': 'shop', 'government_department': 'government office', 'farmers_market': 'market', 'theatre_venue': 'hall', 'cultural_center': 'hall', 'sport_field': 'stadium', 'second_hand_store': 'shop', 'swimming_pool': 'gym', 'fort': 'sight', 'castle': 'sight', 'beach': 'sight', 'national_park': 'sight', 'animal_attraction': 'sight', 'zoo': 'sight', 'waterfall': 'sight', 'campground': 'hotel'})
+WEAK -= {'community_center'}; WEAK |= {'bridge', 'geographic_entities', 'apartment', 'canal', 'mountain', 'lake', 'river', 'place_of_worship', 'family_service', 'sport_or_recreation_club', 'public_utility', 'environmental_or_ecological_service'}
 ACADEMY = re.compile(r'\bacademy\b(?!.*(sport|cricket|dance|music|gun|martial))|\binstitute\b(?!.*medical)', re.I)
 NEARBY = re.compile(r'(?<=...)[\s,(-]+\b(near|opp|opposite|behind|next to|beside)\b.*', re.I)
 def kind(name, given):
     name = NEARBY.sub('', name)   # 'Hotel Grand near Railway Station' is a hotel
+    other = '' if name.isascii() else latin(name)
     for k, r in RULES:
-        if r.search(name): return k
+        if r.search(name) or other and r.search(other):
+            # in most of India a "Hotel" is often only a place to eat
+            return 'food' if k == 'hotel' and OV.get(given) == 'food' and not re.search(r'\boyo\b|guest house|\blodge|\binn\b|resort|dharam?shala|hostel|residency|palace', name, re.I) else k
     k = OV.get(given) or ('' if given in WEAK else 'business')
     return 'coaching' if k in ('business', 'shop', 'office', 'grocery') and ACADEMY.search(name) else k
 FAR = {'post office': 1300, 'school': 700, 'college': 900, 'hospital': 600, 'railway station': 1300, 'police': 1300, 'temple': 300, 'panchayat': 1300, 'government office': 700, 'cinema': 800, 'bank': 150, 'atm': 60, 'bus stop': 330, 'gas agency': 200, 'insurance': 60, 'metro station': 400}   # metres; 250 for the rest
 SHOPS = {'shop', 'business', 'grocery', 'clothes and shoes', 'mobile and electronics', 'hardware and building', 'vehicles', 'studio', 'salon', 'computer and online centre', 'office', 'factory', 'wholesaler', 'home services', 'printing shop', 'travel agency', 'property dealer', 'courier', 'lawyer', 'pet shop', 'laundry'}
-GROUPS = [{'school', 'college', 'coaching'}, {'hospital', 'clinic', 'lab', 'medicine shop'}, {'hotel', 'food', 'hall'}, {'temple', 'mosque', 'church', 'gurudwara', 'sight'}, {'panchayat', 'government office', 'police'}, SHOPS, {'park', 'sight'}, {'bank', 'finance office'}, {'fuel', 'gas agency'}]
+GROUPS = [{'school', 'college', 'coaching'}, {'hospital', 'clinic', 'lab', 'medicine shop'}, {'hotel', 'food', 'hall'}, {'temple', 'mosque', 'church', 'gurudwara', 'sight'}, {'panchayat', 'government office', 'police', 'fire station'}, SHOPS, {'park', 'sight'}, {'bank', 'finance office'}, {'fuel', 'gas agency'}]
 @functools.lru_cache(None)
 def fits(a, b): return a == b or any(a in g and b in g for g in GROUPS) or 'business' in (a, b)
+# ---------- names that are no place: pages of students, fans and parties, and a person's name alone
+NOT_A_PLACE = re.compile(r'confessions?\b|\bmemes?\b|\bvlogs?\b|\bshayari\b|\balumni\b|\bfan ?(club|page)\b|\bfans$|\blovers?$|\b(students?|batch|friends) (of|group|union)\b|\bex-?students?\b|\bbatch \d|\b(19|20)\d\d batch\b|\bpage\b$|\bwhatsapp\b|\btelegram\b|\bwe (love|support)\b|^i love\b(?!.*(restaurant|cafe|pizza|food))|\bunofficial\b|\byoutuber?\b', re.I)
+SURNAMES = set("""kumar kumari singh sharma verma gupta yadav jha mishra prasad devi khan ansari alam das roy ghosh mondal mandal sarkar biswas dey paul mukherjee banerjee chatterjee dutta bose sen saha haldar halder patil jadhav pawar shinde gaikwad kadam chavan bhosale deshmukh kulkarni joshi
+  meena jat choudhary chaudhary chowdhury saini gurjar rathore rajput patel thakur tiwari pandey dubey shukla mahto sahu rahman hussain sheikh shaikh islam ali rao reddy nair soni prajapati kushwaha maurya chauhan solanki rawat bhagat paswan nath mahato sinha srivastava tripathi dwivedi chaturvedi upadhyay""".split())
+WITH_A_NAME = {'lawyer', 'clinic', 'insurance', 'property dealer', 'hospital', 'college'}   # there a person's name is the name of the place
+def no_place(name, k, given, sure=False):
+    """sure: it has a website or a very high score, so a name like K.C. Das is a shop"""
+    if NOT_A_PLACE.search(name): return 'page, not a place'
+    w = re.findall(r'[a-z]+', name.lower())
+    if sure or k in WITH_A_NAME or not name.isascii() or not 2 <= len(w) <= 3 or re.search(r"[^A-Za-z .]", name): return ''
+    return 'only a person\'s name' if w[-1] in SURNAMES and not any(r.search(name) for _, r in RULES) and not (set(words(name)) & KW) else ''
