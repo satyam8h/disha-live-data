@@ -14,6 +14,7 @@ OSM_DATE=$(osmium fileinfo -g header.option.osmosis_replication_timestamp "$work
 export OSM_DATE
 node "$here/filters.mjs" > "$work/filters.txt"
 osmium tags-filter --no-progress -o "$work/places.osm.pbf" -e "$work/filters.txt" "$work/india.osm.pbf"
+"$here/alerts.sh" "$work/india.osm.pbf" "$out/alerts"
 rm "$work/india.osm.pbf"
 osmium export --no-progress --add-unique-id=type_id -f geojsonseq -x print_record_separator=false -o "$work/places.geojsonseq" "$work/places.osm.pbf"
 ls -lh "$work"

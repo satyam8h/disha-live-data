@@ -1,0 +1,38 @@
+name: Trial of the road alerts
+
+# Only for trying the road alerts before they go into the app: builds them from the road-alerts branch
+# and puts them on the alerts-trial branch. Remove when they are part of the weekly build on main.
+on:
+  push:
+    branches: [road-alerts]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test places/*.test.mjs
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Build
+        run: |
+          curl -fsSL --retry 4 --retry-delay 20 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+          export OSM_DATE=$(osmium fileinfo -g header.option.osmosis_replication_timestamp india.osm.pbf)
+          places/alerts.sh india.osm.pbf out/v1
+      - name: Put them on the alerts-trial branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          git init -q -b alerts-trial
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Road alerts built $(date -u +%Y-%m-%d)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" alerts-trial
