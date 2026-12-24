@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T20:09:08.456Z",
-  "build": "202612232009",
+  "generated": "2026-12-24T01:12:39.207Z",
+  "build": "202612240112",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,29 +15,29 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7724,
-    "entries": 7431,
+    "providerRows": 7727,
+    "entries": 7435,
     "duplicatesRemoved": 3,
-    "uniqueCameras": 7428,
-    "views": 8864,
+    "uniqueCameras": 7432,
+    "views": 8868,
     "byKind": {
-      "photo": 4386,
+      "photo": 4388,
       "clip": 800,
-      "live": 2221,
+      "live": 2223,
       "page": 21
     },
     "verified": {
-      "live": 1307,
-      "liveAlsoPlayableWithHlsJs": 1307,
-      "liveWithWorkingPhoto": 1306,
+      "live": 1324,
+      "liveAlsoPlayableWithHlsJs": 1320,
+      "liveWithWorkingPhoto": 1319,
       "clip": 800,
-      "photo": 5017
+      "photo": 5005
     },
     "externalOnly": 21,
-    "stale": 3,
+    "stale": 4,
     "failing": 3,
-    "untested": 277,
-    "providerOff": 293,
+    "untested": 275,
+    "providerOff": 292,
     "invalid": 0,
     "countries": [
       "AU",
@@ -48,7 +48,7 @@
       "IN",
       "US"
     ],
-    "india": 44
+    "india": 46
   },
   "checks": {
     "thisBuild": 1500,
@@ -64,15 +64,15 @@
       "published": 810,
       "skipped": 0,
       "invalid": 0,
-      "ms": 878,
+      "ms": 630,
       "entries": 810,
       "views": 2267,
       "kinds": {
         "photo": 810
       },
       "classes": {
-        "photo": 808,
-        "stale": 2
+        "photo": 807,
+        "stale": 3
       },
       "licence": "CC BY 4.0",
       "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
@@ -85,7 +85,7 @@
       "published": 800,
       "skipped": 89,
       "invalid": 0,
-      "ms": 244,
+      "ms": 221,
       "entries": 800,
       "views": 800,
       "kinds": {
@@ -101,20 +101,20 @@
       "id": "caltrans",
       "name": "Caltrans traffic cameras",
       "status": "ok",
-      "rows": 3641,
-      "published": 3451,
+      "rows": 3642,
+      "published": 3452,
       "skipped": 187,
       "invalid": 0,
-      "ms": 9752,
-      "entries": 3451,
-      "views": 3451,
+      "ms": 9818,
+      "entries": 3452,
+      "views": 3452,
       "kinds": {
-        "photo": 1253,
+        "photo": 1254,
         "live": 2198
       },
       "classes": {
-        "photo": 2140,
-        "live": 1307,
+        "photo": 2128,
+        "live": 1320,
         "failing": 3,
         "stale": 1
       },
@@ -129,7 +129,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 120,
+      "ms": 168,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -146,17 +146,17 @@
       "name": "DriveBC highway cameras",
       "status": "ok",
       "rows": 1072,
-      "published": 1056,
-      "skipped": 16,
+      "published": 1057,
+      "skipped": 15,
       "invalid": 0,
-      "ms": 969,
-      "entries": 1056,
-      "views": 1056,
+      "ms": 943,
+      "entries": 1057,
+      "views": 1057,
       "kinds": {
-        "photo": 1056
+        "photo": 1057
       },
       "classes": {
-        "photo": 1054,
+        "photo": 1055,
         "untested": 2
       },
       "licence": "Open Government Licence – British Columbia",
@@ -170,7 +170,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 46,
+      "ms": 99,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -191,7 +191,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 0,
+      "ms": 1,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -202,21 +202,20 @@
     {
       "id": "youtube",
       "name": "Official live streams on YouTube",
-      "status": "stale list",
-      "rows": 23,
-      "published": 23,
+      "status": "ok",
+      "rows": 25,
+      "published": 25,
       "skipped": 0,
       "invalid": 0,
-      "error": "HTTP 400",
-      "note": "no YOUTUBE_API_KEY: streams are checked for existing and being embeddable only, not for being live",
-      "ms": 46,
-      "entries": 23,
-      "views": 23,
+      "ms": 74,
+      "entries": 25,
+      "views": 25,
       "kinds": {
-        "live": 23
+        "live": 25
       },
       "classes": {
-        "untested": 23
+        "untested": 21,
+        "live": 4
       },
       "licence": "Shown in YouTube’s own player under YouTube’s terms",
       "credit": "Stream shown with YouTube’s player; it belongs to its channel"
@@ -229,7 +228,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 1,
+      "ms": 0,
       "entries": 21,
       "views": 0,
       "kinds": {
