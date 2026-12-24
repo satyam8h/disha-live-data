@@ -1,0 +1,48 @@
+{
+ "PIN guessed from neighbours: exact %": 80.0,
+ "first three digits %": 96.0,
+ "official branches with no known district": 794,
+ "banks: official, before, after": {
+  "SBI": "1175, 603, 575",
+  "PNB": "828, 906, 484",
+  "Central": "446, 205, 205",
+  "Baroda": "390, 358, 325",
+  "Union": "266, 74, 74",
+  "BOI": "375, 211, 153",
+  "Canara": "394, 98, 98",
+  "UCO": "248, 118, 118",
+  "Indian": "307, 110, 110",
+  "IOB": "90, 74, 73",
+  "HDFC": "213, 317, 242",
+  "ICICI": "187, 185, 175",
+  "Axis": "168, 326, 197",
+  "Bandhan": "138, 37, 36",
+  "Kotak": "32, 37, 30",
+  "IDBI": "83, 24, 24",
+  "IndusInd": "38, 69, 38",
+  "Maharashtra": "68, 57, 51",
+  "Ujjivan": "76, 77, 73",
+  "Utkarsh": "283, 34, 34",
+  "AU": "66, 58, 56"
+ },
+ "post offices": {
+  "ready before": 135,
+  "weak, position ok": 1910,
+  "raised": 1369,
+  "control: matches with a shuffled area": 154
+ },
+ "types changed": {
+  "business > coaching": 276,
+  "business > clinic": 22,
+  "clothes and shoes > coaching": 6,
+  "clothes and shoes > clinic": 96,
+  "computer and online centre > coaching": 8,
+  "grocery > government office": 17,
+  "grocery > coaching": 8,
+  "shop > clinic": 20,
+  "shop > coaching": 3,
+  "area shown as a sight": 1
+ },
+ "ready": 65875,
+ "ready with phone": 31900
+}

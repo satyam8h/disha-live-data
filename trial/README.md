@@ -8,3 +8,4 @@ One list of places for Bihar, joined from three open sources. A test only: nothi
 - `spot`: unsure = the listings disagree by more than 800 m, or four or more places sit on one identical point.
 
 Sources: © OpenStreetMap contributors (ODbL); Overture Maps Foundation places, with data from Meta, Microsoft, Foursquare and others; PMGSY Rural Facilities Dataset, Ministry of Rural Development, 2020 (GODL-India). Because it includes OpenStreetMap data, the joined list is under the ODbL.
+- `proof/`: outside checks (bank branch list from razorpay/ifsc, one visit to 600 places' own sites). `finish.py` uses them and India Post's directory to write `bihar-final.csv.gz`; nothing is deleted, doubtful places only become low trust.
