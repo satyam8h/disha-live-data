@@ -4,17 +4,19 @@ that OpenStreetMap has by now are left out, and their phone number and website g
 source o = Overture, g = the survey, og = both. "all" holds every place, for the map and for names. m = contacts that OpenStreetMap's own places lack."""
 import base64, collections, csv, glob, gzip, json, math, os, re, statistics, sys, unicodedata, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; sys.path.insert(0, HERE)
-from rules import words, alike, fits, FAR, KW
+from rules import words, alike, fits, FAR, KW, latin
+CODE = dict(bihar='b', uttar_pradesh='u', jharkhand='j', delhi='d', west_bengal='w', madhya_pradesh='m', rajasthan='r', maharashtra='h')   # ids are kept on phones: never change one
 BASE, LEVELS, LEAF = 2, 6, 800; ALL_LEVELS, ALL_LEAF = 9, 500
 COVER = dict(west=60, south=5, east=100, north=40, step=.1)
 A = lambda v: {'amenity': v}; S = lambda v: {'shop': v}; O = lambda v: {'office': v}
 KIND = {'school': (A('school'), 'schools'), 'college': (A('college'), 'schools'), 'coaching': (A('prep_school'), 'schools'), 'library': (A('library'), None), 'bank': (A('bank'), 'banks'), 'atm': (A('atm'), 'atm'), 'post office': (A('post_office'), 'post'),
   'hospital': (A('hospital'), 'hospital'), 'clinic': (A('clinic'), 'hospital'), 'lab': ({'healthcare': 'laboratory'}, 'labs'), 'medicine shop': (A('pharmacy'), 'pharmacy'), 'animal hospital': (A('veterinary'), None), 'fuel': (A('fuel'), 'fuel'), 'gas agency': (S('gas'), 'gas'),
   'food': (A('restaurant'), 'restaurants'), 'hotel': ({'tourism': 'hotel'}, 'hotels'), 'hall': (A('events_venue'), 'halls'), 'temple': ({**A('place_of_worship'), 'religion': 'hindu'}, 'worship'), 'mosque': ({**A('place_of_worship'), 'religion': 'muslim'}, 'worship'), 'church': ({**A('place_of_worship'), 'religion': 'christian'}, 'worship'), 'gurudwara': ({**A('place_of_worship'), 'religion': 'sikh'}, 'worship'),
-  'gym': ({'leisure': 'fitness_centre'}, 'gyms'), 'salon': (S('beauty'), 'salons'), 'cinema': (A('cinema'), 'cinema'), 'panchayat': (A('townhall'), 'offices'), 'government office': (A('townhall'), 'offices'), 'police': (A('police'), 'offices'), 'court': (A('courthouse'), 'offices'), 'finance office': (O('financial'), None), 'insurance': (O('insurance'), None),
+  'gym': ({'leisure': 'fitness_centre'}, 'gyms'), 'salon': (S('beauty'), 'salons'), 'cinema': (A('cinema'), 'cinema'), 'panchayat': (A('townhall'), 'offices'), 'government office': (A('townhall'), 'offices'), 'police': (A('police'), 'offices'), 'fire station': (A('fire_station'), 'offices'), 'court': (A('courthouse'), 'offices'), 'finance office': (O('financial'), None), 'insurance': (O('insurance'), None),
   'clothes and shoes': (S('clothes'), 'clothes'), 'mobile and electronics': (S('electronics'), 'electronics'), 'vehicles': (S('car'), 'garages'), 'hardware and building': (S('hardware'), 'hardware'), 'grocery': (S('convenience'), 'grocery'), 'shop': (S('yes'), None), 'studio': (S('photo'), None), 'computer and online centre': (S('copyshop'), None),
   'park': ({'leisure': 'park'}, 'parks'), 'stadium': ({'leisure': 'stadium'}, None), 'sight': ({'tourism': 'attraction'}, 'sights'), 'market': (A('marketplace'), None), 'cold store': (O('cold_storage'), None), 'property dealer': (O('estate_agent'), None), 'travel agency': (O('travel_agent'), None), 'lawyer': (O('lawyer'), None), 'courier': (O('courier'), None),
   'factory': (O('factory'), None), 'wholesaler': (S('wholesale'), None), 'office': (O('company'), None), 'business': (O('yes'), None), 'home services': (O('home_services'), None), 'printing shop': (S('copyshop'), None), 'laundry': (S('laundry'), None), 'pet shop': (S('pet'), None), 'bus stop': ({'highway': 'bus_stop'}, None), 'parking': (A('parking'), None)}
+INDIAN = re.compile('[\u0900-\u0d7f]')
 CAFE = re.compile(r'\bcafe\b|café|coffee|\bchai\b|\btea\b|bakery|ice ?cream|cake', re.I)
 def phone(p): d = re.sub(r'[^\d+]', '', p or ''); return d if 8 <= len(d.strip('+')) <= 14 else ''
 def web(u):
@@ -51,8 +53,9 @@ for f in sorted(glob.glob(HERE + '/*.members.csv.gz')):
         tags, cat = KIND.get(r['kind'], (O('yes'), None)); tags = {'name': r['name'], **tags}
         if r['kind'] == 'food' and CAFE.search(r['name']): tags['amenity'], cat = 'cafe', 'cafes'
         if r['hindi']: tags['name:hi'] = r['hindi']
+        if INDIAN.search(r['name']): tags['name:latn'] = re.sub(r'\s+', ' ', latin(r['name'])).strip()   # only to search by, with English letters
         i = ('o' if len(r['id']) > 30 else '') + r['id'].replace('-', '')
-        if i[0] == 'g': i = f"g{st[0]}{i[1:]}"
+        if i[0] == 'g': i = f"g{CODE[st]}{i[1:]}"
         P.append([i, round(float(r['lat']), 5), round(float(r['lon']), 5), {**tags, **extra}, {'exact': 0, 'survey': 1, 'approximate': 2}[r['spot']], ('o' if 'overture' in r['sources'] else '') + ('g' if 'gov' in r['sources'] else ''), cat, r['kind']]); count[r['kind']] += 1
 assert len({p[0] for p in P}) == len(P)
 
@@ -114,7 +117,7 @@ if len(sys.argv) > 2:
             if extra: M[i] = ({**extra, **M.get(i, ({}, c))[0]}, c); where_osm[i] = (la, lo)
     print('OpenStreetMap now has', len(twin), 'of them, by kind', collections.Counter(p[7] for p in P if p[0] in twin).most_common(12))
     P = [p for p in P if p[0] not in twin]
-assert len(P) > 250000, f'only {len(P)} places left'
+assert len(P) > 700000, f'only {len(P)} places left'
 
 def key(level, lat, lon): s = BASE / 2 ** level; return f'{level}_{math.floor((lon + 180) / s)}_{math.floor((lat + 90) / s)}'
 def cut(L, leaf, deepest, level=0, out=None):
@@ -126,7 +129,7 @@ def cut(L, leaf, deepest, level=0, out=None):
     return out
 os.makedirs(OUT, exist_ok=True); leaves = {}; sizes = []; where = {}
 osm = dict(where_osm)   # where OpenStreetMap's places lie, to put their contacts in the right file
-for st in ('bihar', 'uttar_pradesh', 'jharkhand', 'delhi'):
+for st in CODE:
     for r in csv.DictReader(gzip.open(f'{HERE}/{st}.csv.gz', 'rt')):
         if r['id'] in M: osm[r['id']] = (float(r['lat']), float(r['lon']))
 cats = collections.defaultdict(list)
