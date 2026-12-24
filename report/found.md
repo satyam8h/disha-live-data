@@ -1,6 +1,6 @@
 # Live cameras in India that the finder came across
 
-Nothing here is in Disha yet: each one must be opened and checked first (really live, a public place, streamed by the camera's owner). Last run: 2026-12-23 20:18 UTC.
+Nothing here is in Disha yet: each one must be opened and checked first (really live, a public place, streamed by the camera's owner). Last run: 2026-12-24 02:26 UTC.
 
 | Points | Stream | Channel | On air | Times seen | Last seen (UTC) |
 |---|---|---|---|---|---|
