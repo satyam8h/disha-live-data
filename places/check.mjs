@@ -27,6 +27,7 @@ const real = globalThis.fetch;
 let traffic = { files: 0, bytes: 0 };
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
+  if (CONFIG.places.more && url.startsWith(CONFIG.places.more)) return new Response('', { status: 404 }); // this is about OpenStreetMap's own
   if (!url.startsWith(CONFIG.places.data)) return real(url, { ...init, headers: { ...init.headers, 'User-Agent': 'disha-live-data places check (github.com/satyam8h/disha-live-data)' } });
   const file = path.join(folder, url.slice(CONFIG.places.data.length));
   if (!fs.existsSync(file)) return new Response('', { status: 404 });

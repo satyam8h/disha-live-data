@@ -38,7 +38,7 @@ const KEEP = new RegExp(`^(${[
   'diet:(vegetarian|vegan|halal)', 'payment:(upi|cards|credit_cards|debit_cards)', 'fee', 'capacity', 'stars', 'ele', 'start_date', 'fuel:\\w+', 'socket:\\w+', 'cuisine',
   'description', 'description:en', 'wikipedia', 'wikidata', 'wikimedia_commons', 'image', 'religion', 'atm', 'access', 'station',
   'addr:(full|housename|housenumber|street|suburb|neighbourhood|district|city|town|village|postcode|country)',
-  'amenity', 'shop', 'tourism', 'leisure', 'historic', 'railway', 'aeroway', 'public_transport', 'natural', 'office',
+  'amenity', 'shop', 'tourism', 'leisure', 'historic', 'railway', 'aeroway', 'public_transport', 'natural', 'office', 'healthcare',
 ].join('|')})$`);
 
 export function keepTags(tags) {
