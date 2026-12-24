@@ -11,4 +11,4 @@ db.execute(f"""CREATE TABLE c AS SELECT m.state, p.id, p.phones[1] AS phone, p.w
 for s in sys.argv[1:]:
     db.execute(f"COPY (SELECT * EXCLUDE state FROM c WHERE state='{s}' ORDER BY id) TO 'states/{s}.contacts.csv.gz' (HEADER)")
     print(s, db.execute(f"SELECT count(*), count(phone), count(web), count(address) FROM c WHERE state='{s}'").fetchall())
-# six more states
+# all fourteen, 25 Dec 2026

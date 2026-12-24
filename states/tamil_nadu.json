@@ -32,35 +32,35 @@
   "high": 43390
  },
  "held back (trusted, but spot in doubt)": {
-  "address says somewhere else": 2285,
-  "on the default spot of its city": 2024,
-  "its listings disagree": 1547,
-  "no free official branch of this bank within 3 km": 1531,
+  "on the default spot of its city": 2741,
+  "address says somewhere else": 2420,
+  "its listings disagree": 1538,
+  "no free official branch of this bank within 3 km": 1432,
   "no free official branch of this bank within 3 km: may be a small service point": 213,
-  "not on the railway map": 152
+  "not on the railway map": 148
  },
  "rough (trusted, for search only)": {
-  "only the town fits": 15275,
-  "no address to check it with": 389
+  "only the town fits": 14805,
+  "no address to check it with": 387
  },
- "READY TO SHOW": 163228,
+ "READY TO SHOW": 162960,
  "ready: spot": {
-  "approximate": 97138,
-  "exact": 43569,
+  "approximate": 96929,
+  "exact": 43510,
   "survey": 22521
  },
  "ready: why": {
-  "in its own PIN area": 94451,
+  "in its own PIN area": 94459,
   "mapped by a person": 34994,
   "government field survey": 22521,
-  "official list has it here": 8056,
-  "from the company's own list, address unclear": 1407,
-  "official branch within 3 km": 1280,
+  "official list has it here": 7997,
+  "official branch within 3 km": 1259,
+  "from the company's own list, address unclear": 1211,
   "two sources agree": 519
  },
- "ready with phone": 96865,
+ "ready with phone": 96647,
  "ready: sources": {
-  "overture": 103372,
+  "overture": 103104,
   "osm": 26328,
   "gov": 24151,
   "osm+overture": 8169,
@@ -71,16 +71,16 @@
  "ready: kinds": {
   "school": 14831,
   "panchayat": 12323,
-  "food": 11411,
+  "food": 11410,
   "hospital": 11330,
-  "bank": 7937,
+  "bank": 7870,
   "clinic": 7287,
   "clothes and shoes": 6988,
   "hotel": 6893,
-  "atm": 6361,
   "vehicles": 6300,
+  "atm": 6191,
   "finance office": 6005,
-  "fuel": 5182,
+  "fuel": 5156,
   "mobile and electronics": 4894,
   "temple": 4866,
   "shop": 3943,
@@ -95,7 +95,7 @@
   "hall": 1960,
   "park": 1846,
   "church": 1727,
-  "post office": 1678,
+  "post office": 1674,
   "gym": 1480,
   "lab": 1362,
   "factory": 1243,

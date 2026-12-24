@@ -42,12 +42,12 @@ jobs:
         env:
           APP: app
         run: node places/check.mjs out/v1 out/v1/check.json
-      # Places of other open lists for four states (states/README.md), less those that OpenStreetMap has by now.
+      # Places of other open lists for fourteen states (states/README.md), less those that OpenStreetMap has by now.
       # If that fails, last week's stay.
       - name: More places
         run: |
           export BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          if ! python3 states/tiles.py out/more/v1 out/v1; then
+          if ! python3 states/tiles.py out/more/v2 out/v1; then
             echo "::warning::more places: keeping the last ones"
             rm -rf out/more last
             git clone --quiet --depth 1 --branch places "https://github.com/${GITHUB_REPOSITORY}.git" last

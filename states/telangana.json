@@ -32,35 +32,35 @@
   "high": 26063
  },
  "held back (trusted, but spot in doubt)": {
-  "address says somewhere else": 1507,
-  "on the default spot of its city": 948,
+  "address says somewhere else": 1654,
+  "on the default spot of its city": 1350,
   "its listings disagree": 835,
-  "no free official branch of this bank within 3 km": 800,
+  "no free official branch of this bank within 3 km": 739,
   "no free official branch of this bank within 3 km: may be a small service point": 271,
-  "not on the railway map": 96
+  "not on the railway map": 95
  },
  "rough (trusted, for search only)": {
-  "only the town fits": 7969,
-  "no address to check it with": 181
+  "only the town fits": 7699,
+  "no address to check it with": 175
  },
- "READY TO SHOW": 102534,
+ "READY TO SHOW": 102323,
  "ready: spot": {
-  "approximate": 50274,
-  "exact": 27508,
+  "approximate": 50101,
+  "exact": 27470,
   "survey": 24752
  },
  "ready: why": {
-  "in its own PIN area": 48939,
+  "in its own PIN area": 48947,
   "government field survey": 24752,
   "mapped by a person": 20319,
-  "official list has it here": 6693,
-  "from the company's own list, address unclear": 932,
+  "official list has it here": 6655,
+  "from the company's own list, address unclear": 766,
   "two sources agree": 496,
-  "official branch within 3 km": 403
+  "official branch within 3 km": 388
  },
- "ready with phone": 49987,
+ "ready with phone": 49827,
  "ready: sources": {
-  "overture": 53362,
+  "overture": 53151,
   "gov": 28194,
   "osm": 15784,
   "osm+overture": 4183,
@@ -70,18 +70,18 @@
  },
  "ready: kinds": {
   "panchayat": 12285,
-  "school": 11945,
+  "school": 11944,
   "hospital": 6802,
   "food": 6356,
   "clinic": 4838,
-  "bank": 4576,
-  "fuel": 3925,
+  "bank": 4533,
+  "fuel": 3855,
   "clothes and shoes": 3721,
-  "finance office": 3115,
+  "finance office": 3114,
   "bus stop": 3098,
   "vehicles": 2827,
   "hotel": 2735,
-  "atm": 2718,
+  "atm": 2622,
   "temple": 2575,
   "mobile and electronics": 2288,
   "college": 2018,

@@ -32,35 +32,35 @@
   "high": 58668
  },
  "held back (trusted, but spot in doubt)": {
-  "address says somewhere else": 1881,
-  "its listings disagree": 1839,
-  "no free official branch of this bank within 3 km": 1427,
-  "on the default spot of its city": 1078,
+  "address says somewhere else": 2020,
+  "its listings disagree": 1834,
+  "on the default spot of its city": 1603,
+  "no free official branch of this bank within 3 km": 1322,
   "no free official branch of this bank within 3 km: may be a small service point": 543,
-  "not on the railway map": 144
+  "not on the railway map": 143
  },
  "rough (trusted, for search only)": {
-  "only the town fits": 12877,
-  "no address to check it with": 307
+  "only the town fits": 12529,
+  "no address to check it with": 300
  },
- "READY TO SHOW": 185475,
+ "READY TO SHOW": 185277,
  "ready: spot": {
-  "approximate": 90921,
-  "exact": 56966,
+  "approximate": 90767,
+  "exact": 56922,
   "survey": 37588
  },
  "ready: why": {
-  "in its own PIN area": 89168,
+  "in its own PIN area": 89179,
   "mapped by a person": 47206,
   "government field survey": 37588,
-  "official list has it here": 9095,
-  "from the company's own list, address unclear": 1083,
-  "official branch within 3 km": 670,
-  "two sources agree": 665
+  "official list has it here": 9051,
+  "from the company's own list, address unclear": 933,
+  "two sources agree": 665,
+  "official branch within 3 km": 655
  },
- "ready with phone": 92297,
+ "ready with phone": 92153,
  "ready: sources": {
-  "overture": 96375,
+  "overture": 96177,
   "gov": 40946,
   "osm": 35045,
   "osm+overture": 11562,
@@ -69,18 +69,18 @@
   "gov+osm+overture": 118
  },
  "ready: kinds": {
-  "school": 23779,
+  "school": 23778,
   "food": 17990,
-  "bank": 11333,
+  "bank": 11288,
   "bus stop": 10865,
   "hospital": 10039,
   "hotel": 7906,
   "clothes and shoes": 7146,
   "clinic": 7094,
   "panchayat": 5604,
-  "vehicles": 5524,
-  "atm": 5363,
-  "fuel": 5082,
+  "vehicles": 5523,
+  "atm": 5264,
+  "fuel": 5031,
   "mobile and electronics": 5011,
   "finance office": 4799,
   "temple": 4368,
@@ -98,7 +98,7 @@
   "gym": 1892,
   "hall": 1611,
   "government office": 1502,
-  "post office": 1198,
+  "post office": 1197,
   "mosque": 1163,
   "lab": 1147,
   "church": 890,

@@ -118,7 +118,7 @@ if len(sys.argv) > 2:
             if extra: M[i] = ({**extra, **M.get(i, ({}, c))[0]}, c); where_osm[i] = (la, lo)
     print('OpenStreetMap now has', len(twin), 'of them, by kind', collections.Counter(p[7] for p in P if p[0] in twin).most_common(12))
     P = [p for p in P if p[0] not in twin]
-assert len(P) > 700000, f'only {len(P)} places left'
+assert len(P) > 1200000, f'only {len(P)} places left'
 
 def key(level, lat, lon): s = BASE / 2 ** level; return f'{level}_{math.floor((lon + 180) / s)}_{math.floor((lat + 90) / s)}'
 def cut(L, leaf, deepest, level=0, out=None):

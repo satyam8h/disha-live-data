@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 env:
-  STATES: karnataka tamil_nadu telangana andhra_pradesh kerala gujarat
+  STATES: karnataka tamil_nadu telangana andhra_pradesh kerala gujarat maharashtra west_bengal madhya_pradesh rajasthan uttar_pradesh bihar jharkhand delhi
 jobs:
   extract:
     runs-on: ubuntu-latest

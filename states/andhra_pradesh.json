@@ -32,35 +32,35 @@
   "high": 28112
  },
  "held back (trusted, but spot in doubt)": {
-  "address says somewhere else": 1496,
-  "no free official branch of this bank within 3 km": 722,
-  "its listings disagree": 471,
-  "on the default spot of its city": 278,
+  "address says somewhere else": 1568,
+  "no free official branch of this bank within 3 km": 659,
+  "on the default spot of its city": 523,
+  "its listings disagree": 469,
   "no free official branch of this bank within 3 km: may be a small service point": 261,
   "not on the railway map": 66
  },
  "rough (trusted, for search only)": {
-  "only the town fits": 4964,
-  "no address to check it with": 187
+  "only the town fits": 4877,
+  "no address to check it with": 179
  },
- "READY TO SHOW": 87503,
+ "READY TO SHOW": 87346,
  "ready: spot": {
-  "approximate": 30306,
+  "approximate": 30172,
   "survey": 28807,
-  "exact": 28390
+  "exact": 28367
  },
  "ready: why": {
-  "in its own PIN area": 29250,
+  "in its own PIN area": 29252,
   "government field survey": 28807,
   "mapped by a person": 23057,
-  "official list has it here": 4968,
-  "from the company's own list, address unclear": 702,
+  "official list has it here": 4945,
+  "from the company's own list, address unclear": 582,
   "two sources agree": 365,
-  "official branch within 3 km": 354
+  "official branch within 3 km": 338
  },
- "ready with phone": 31422,
+ "ready with phone": 31316,
  "ready: sources": {
-  "overture": 33782,
+  "overture": 33625,
   "gov": 30167,
   "osm": 18262,
   "osm+overture": 3931,
@@ -72,18 +72,18 @@
   "panchayat": 11859,
   "school": 10787,
   "hospital": 8308,
-  "bank": 5216,
-  "fuel": 4046,
+  "bank": 5178,
+  "fuel": 4004,
   "food": 3820,
   "finance office": 3160,
   "temple": 3074,
   "animal hospital": 2873,
   "bus stop": 2655,
   "vehicles": 2581,
-  "clothes and shoes": 2533,
+  "clothes and shoes": 2534,
   "clinic": 2487,
   "hotel": 2246,
-  "atm": 2137,
+  "atm": 2059,
   "college": 1913,
   "mobile and electronics": 1823,
   "medicine shop": 1555,
