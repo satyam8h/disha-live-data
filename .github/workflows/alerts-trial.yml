@@ -6,6 +6,10 @@ on:
   push:
     branches: [road-alerts]
 
+concurrency:
+  group: alerts-trial
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -22,7 +26,10 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
       - name: Build
         run: |
-          curl -fsSL --retry 4 --retry-delay 20 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+          # A download that crawls is dropped and tried again, then from the second address.
+          get() { for n in 1 2 3; do curl -fsSL --connect-timeout 20 --speed-limit 3000000 --speed-time 45 -o india.osm.pbf "$1" && return 0; echo "try $n of $1 failed"; sleep 10; done; return 1; }
+          date; get https://download.geofabrik.de/asia/india-latest.osm.pbf || get https://download.openstreetmap.fr/extracts/asia/india-latest.osm.pbf
+          date; ls -lh india.osm.pbf
           export OSM_DATE=$(osmium fileinfo -g header.option.osmosis_replication_timestamp india.osm.pbf)
           places/alerts.sh india.osm.pbf out/v1
       - name: Put them on the alerts-trial branch
