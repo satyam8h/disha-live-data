@@ -1,0 +1,840 @@
+{
+ "release": "2026-12-16.0",
+ "India": {
+  "places": 4969985,
+  "phone%": 73.3,
+  "website%": 39.3,
+  "social%": 84.4,
+  "address%": 91.5,
+  "confidence>=0.5": 3408929,
+  "confidence>=0.77": 1658676
+ },
+ "sources": [
+  [
+   "meta",
+   4151352
+  ],
+  [
+   "Microsoft",
+   492123
+  ],
+  [
+   "Foursquare",
+   228039
+  ],
+  [
+   "AllThePlaces",
+   76170
+  ],
+  [
+   "DAC",
+   16177
+  ],
+  [
+   "Uberall",
+   3362
+  ],
+  [
+   "PinMeTo",
+   2734
+  ],
+  [
+   "OpenTravel",
+   23
+  ],
+  [
+   "Birdeye",
+   5
+  ]
+ ],
+ "status": [
+  [
+   "None",
+   4963011
+  ],
+  [
+   "open",
+   6872
+  ],
+  [
+   "permanently_closed",
+   69
+  ],
+  [
+   "temporarily_closed",
+   33
+  ]
+ ],
+ "kinds": [
+  [
+   "shopping",
+   322165
+  ],
+  [
+   "fashion_and_apparel_store",
+   224953
+  ],
+  [
+   "None",
+   221039
+  ],
+  [
+   "restaurant",
+   195270
+  ],
+  [
+   "bank_or_credit_union",
+   152760
+  ],
+  [
+   "hotel",
+   144478
+  ],
+  [
+   "place_of_learning",
+   137776
+  ],
+  [
+   "real_estate_service",
+   130718
+  ],
+  [
+   "hindu_place_of_worship",
+   125441
+  ],
+  [
+   "financial_service",
+   125216
+  ],
+  [
+   "professional_service",
+   120143
+  ],
+  [
+   "education",
+   109710
+  ],
+  [
+   "electronics_store",
+   107899
+  ],
+  [
+   "event_or_party_service",
+   106847
+  ],
+  [
+   "hardware_home_and_garden_store",
+   102112
+  ],
+  [
+   "hospital",
+   100595
+  ],
+  [
+   "personal_or_beauty_service",
+   80843
+  ],
+  [
+   "historic_site",
+   78595
+  ],
+  [
+   "manufacturer",
+   71565
+  ],
+  [
+   "food_and_beverage_store",
+   70032
+  ],
+  [
+   "home_service",
+   68648
+  ],
+  [
+   "college_university",
+   67015
+  ],
+  [
+   "travel_service",
+   64532
+  ],
+  [
+   "casual_eatery",
+   63264
+  ],
+  [
+   "specialty_school",
+   61879
+  ],
+  [
+   "corporate_or_business_office",
+   61407
+  ],
+  [
+   "automotive_service",
+   59882
+  ],
+  [
+   "lodging",
+   55939
+  ],
+  [
+   "diagnostics_imaging_or_lab_service",
+   52866
+  ],
+  [
+   "gas_station",
+   52441
+  ],
+  [
+   "technical_service",
+   49588
+  ],
+  [
+   "pharmacy_and_drug_store",
+   48694
+  ],
+  [
+   "auto_dealer",
+   46400
+  ],
+  [
+   "government_office",
+   45524
+  ],
+  [
+   "atm",
+   42390
+  ],
+  [
+   "resort",
+   38566
+  ],
+  [
+   "gym",
+   38190
+  ],
+  [
+   "health_care",
+   33776
+  ],
+  [
+   "dental_clinic",
+   33678
+  ],
+  [
+   "media_service",
+   33329
+  ]
+ ],
+ "areas": {
+  "Bihar (box)": {
+   "places": 203267,
+   "phone%": 67.7,
+   "website%": 33.7,
+   "social%": 86.8,
+   "address%": 84.4,
+   "confidence>=0.5": 148823,
+   "confidence>=0.77": 65204,
+   "disha now": 8904,
+   "good and already in Disha": 1631,
+   "good and new to Disha": 147192,
+   "likely repeats among good": 256,
+   "Disha places that would gain a phone": 840,
+   "kinds": [
+    [
+     "place_of_learning",
+     12425
+    ],
+    [
+     "bank_or_credit_union",
+     6223
+    ],
+    [
+     "fashion_and_apparel_store",
+     5867
+    ],
+    [
+     "None",
+     5757
+    ],
+    [
+     "hindu_place_of_worship",
+     5687
+    ],
+    [
+     "hotel",
+     4710
+    ],
+    [
+     "education",
+     4657
+    ],
+    [
+     "electronics_store",
+     4631
+    ],
+    [
+     "hospital",
+     4453
+    ],
+    [
+     "hardware_home_and_garden_store",
+     4084
+    ],
+    [
+     "restaurant",
+     3968
+    ],
+    [
+     "financial_service",
+     3497
+    ],
+    [
+     "shopping",
+     3344
+    ],
+    [
+     "college_university",
+     2924
+    ],
+    [
+     "gas_station",
+     2840
+    ]
+   ]
+  },
+  "Patna city": {
+   "places": 32587,
+   "phone%": 80.2,
+   "website%": 42.3,
+   "social%": 85.4,
+   "address%": 90.0,
+   "confidence>=0.5": 23312,
+   "confidence>=0.77": 10753,
+   "disha now": 1367,
+   "good and already in Disha": 343,
+   "good and new to Disha": 22969,
+   "likely repeats among good": 47,
+   "Disha places that would gain a phone": 224,
+   "kinds": [
+    [
+     "fashion_and_apparel_store",
+     1153
+    ],
+    [
+     "place_of_learning",
+     1020
+    ],
+    [
+     "hospital",
+     905
+    ],
+    [
+     "restaurant",
+     828
+    ],
+    [
+     "None",
+     810
+    ],
+    [
+     "hotel",
+     737
+    ],
+    [
+     "education",
+     693
+    ],
+    [
+     "diagnostics_imaging_or_lab_service",
+     627
+    ],
+    [
+     "financial_service",
+     622
+    ],
+    [
+     "bank_or_credit_union",
+     602
+    ],
+    [
+     "electronics_store",
+     580
+    ],
+    [
+     "event_or_party_service",
+     532
+    ],
+    [
+     "hardware_home_and_garden_store",
+     525
+    ],
+    [
+     "shopping",
+     465
+    ],
+    [
+     "hindu_place_of_worship",
+     455
+    ]
+   ]
+  },
+  "Danapur": {
+   "places": 3532,
+   "phone%": 81.7,
+   "website%": 45.4,
+   "social%": 82.2,
+   "address%": 92.2,
+   "confidence>=0.5": 2492,
+   "confidence>=0.77": 1253,
+   "disha now": 154,
+   "good and already in Disha": 30,
+   "good and new to Disha": 2462,
+   "likely repeats among good": 2,
+   "Disha places that would gain a phone": 20,
+   "kinds": [
+    [
+     "place_of_learning",
+     114
+    ],
+    [
+     "hotel",
+     111
+    ],
+    [
+     "restaurant",
+     107
+    ],
+    [
+     "fashion_and_apparel_store",
+     103
+    ],
+    [
+     "hospital",
+     91
+    ],
+    [
+     "bank_or_credit_union",
+     78
+    ],
+    [
+     "None",
+     77
+    ],
+    [
+     "diagnostics_imaging_or_lab_service",
+     75
+    ],
+    [
+     "financial_service",
+     74
+    ],
+    [
+     "real_estate_service",
+     69
+    ],
+    [
+     "event_or_party_service",
+     67
+    ],
+    [
+     "hardware_home_and_garden_store",
+     67
+    ],
+    [
+     "historic_site",
+     61
+    ],
+    [
+     "electronics_store",
+     55
+    ],
+    [
+     "personal_or_beauty_service",
+     55
+    ]
+   ]
+  },
+  "Sonepur 5 km": {
+   "places": 1551,
+   "phone%": 77.2,
+   "website%": 34.1,
+   "social%": 85.2,
+   "address%": 90.2,
+   "confidence>=0.5": 1180,
+   "confidence>=0.77": 579,
+   "disha now": 100,
+   "good and already in Disha": 23,
+   "good and new to Disha": 1157,
+   "likely repeats among good": 4,
+   "Disha places that would gain a phone": 12,
+   "kinds": [
+    [
+     "place_of_learning",
+     93
+    ],
+    [
+     "fashion_and_apparel_store",
+     73
+    ],
+    [
+     "None",
+     56
+    ],
+    [
+     "bank_or_credit_union",
+     54
+    ],
+    [
+     "hospital",
+     52
+    ],
+    [
+     "education",
+     45
+    ],
+    [
+     "electronics_store",
+     40
+    ],
+    [
+     "hindu_place_of_worship",
+     38
+    ],
+    [
+     "diagnostics_imaging_or_lab_service",
+     36
+    ],
+    [
+     "hardware_home_and_garden_store",
+     33
+    ],
+    [
+     "restaurant",
+     31
+    ],
+    [
+     "financial_service",
+     27
+    ],
+    [
+     "hotel",
+     23
+    ],
+    [
+     "college_university",
+     22
+    ],
+    [
+     "shopping",
+     22
+    ]
+   ]
+  },
+  "Sakra 10 km": {
+   "places": 380,
+   "phone%": 59.2,
+   "website%": 27.1,
+   "social%": 85.0,
+   "address%": 76.3,
+   "confidence>=0.5": 302,
+   "confidence>=0.77": 135,
+   "disha now": 24,
+   "good and already in Disha": 1,
+   "good and new to Disha": 301,
+   "likely repeats among good": 0,
+   "Disha places that would gain a phone": 1,
+   "kinds": [
+    [
+     "place_of_learning",
+     26
+    ],
+    [
+     "bank_or_credit_union",
+     17
+    ],
+    [
+     "None",
+     16
+    ],
+    [
+     "arts_and_entertainment",
+     14
+    ],
+    [
+     "shipping_or_delivery_service",
+     12
+    ],
+    [
+     "hindu_place_of_worship",
+     12
+    ],
+    [
+     "education",
+     11
+    ],
+    [
+     "food_and_beverage_store",
+     11
+    ],
+    [
+     "gas_station",
+     10
+    ],
+    [
+     "fashion_and_apparel_store",
+     10
+    ],
+    [
+     "college_university",
+     10
+    ],
+    [
+     "vehicle_dealer",
+     8
+    ],
+    [
+     "shopping",
+     8
+    ],
+    [
+     "financial_service",
+     8
+    ],
+    [
+     "elementary_school",
+     7
+    ]
+   ]
+  },
+  "Madhya Pradesh (box)": {
+   "places": 519829,
+   "phone%": 70.7,
+   "website%": 36.3,
+   "social%": 85.2,
+   "address%": 91.0,
+   "confidence>=0.5": 360031,
+   "confidence>=0.77": 169433,
+   "disha now": 28717,
+   "good and already in Disha": 5267,
+   "good and new to Disha": 354764,
+   "likely repeats among good": 698,
+   "Disha places that would gain a phone": 2989,
+   "kinds": [
+    [
+     "bank_or_credit_union",
+     16538
+    ],
+    [
+     "place_of_learning",
+     16227
+    ],
+    [
+     "fashion_and_apparel_store",
+     15224
+    ],
+    [
+     "restaurant",
+     13180
+    ],
+    [
+     "hotel",
+     13154
+    ],
+    [
+     "hindu_place_of_worship",
+     12428
+    ],
+    [
+     "shopping",
+     11955
+    ],
+    [
+     "None",
+     11603
+    ],
+    [
+     "education",
+     11566
+    ],
+    [
+     "financial_service",
+     10494
+    ],
+    [
+     "hospital",
+     9559
+    ],
+    [
+     "electronics_store",
+     9406
+    ],
+    [
+     "gas_station",
+     8347
+    ],
+    [
+     "hardware_home_and_garden_store",
+     8134
+    ],
+    [
+     "college_university",
+     7221
+    ]
+   ]
+  },
+  "Indore": {
+   "places": 41222,
+   "phone%": 80.1,
+   "website%": 41.2,
+   "social%": 84.9,
+   "address%": 94.3,
+   "confidence>=0.5": 25941,
+   "confidence>=0.77": 12948,
+   "disha now": 4225,
+   "good and already in Disha": 546,
+   "good and new to Disha": 25395,
+   "likely repeats among good": 55,
+   "Disha places that would gain a phone": 221,
+   "kinds": [
+    [
+     "fashion_and_apparel_store",
+     1303
+    ],
+    [
+     "restaurant",
+     1203
+    ],
+    [
+     "shopping",
+     1003
+    ],
+    [
+     "financial_service",
+     970
+    ],
+    [
+     "None",
+     885
+    ],
+    [
+     "bank_or_credit_union",
+     763
+    ],
+    [
+     "hindu_place_of_worship",
+     760
+    ],
+    [
+     "hotel",
+     732
+    ],
+    [
+     "place_of_learning",
+     684
+    ],
+    [
+     "hardware_home_and_garden_store",
+     625
+    ],
+    [
+     "real_estate_service",
+     608
+    ],
+    [
+     "education",
+     557
+    ],
+    [
+     "electronics_store",
+     554
+    ],
+    [
+     "personal_or_beauty_service",
+     549
+    ],
+    [
+     "professional_service",
+     527
+    ]
+   ]
+  },
+  "Bengaluru": {
+   "places": 223057,
+   "phone%": 76.9,
+   "website%": 46.4,
+   "social%": 80.7,
+   "address%": 95.9,
+   "confidence>=0.5": 141346,
+   "confidence>=0.77": 78740,
+   "disha now": 23676,
+   "good and already in Disha": 6757,
+   "good and new to Disha": 134589,
+   "likely repeats among good": 684,
+   "Disha places that would gain a phone": 4297,
+   "kinds": [
+    [
+     "restaurant",
+     8725
+    ],
+    [
+     "fashion_and_apparel_store",
+     6152
+    ],
+    [
+     "shopping",
+     5067
+    ],
+    [
+     "electronics_store",
+     4086
+    ],
+    [
+     "bank_or_credit_union",
+     3977
+    ],
+    [
+     "None",
+     3851
+    ],
+    [
+     "real_estate_service",
+     3636
+    ],
+    [
+     "hotel",
+     3627
+    ],
+    [
+     "event_or_party_service",
+     3596
+    ],
+    [
+     "hardware_home_and_garden_store",
+     3545
+    ],
+    [
+     "personal_or_beauty_service",
+     3079
+    ],
+    [
+     "professional_service",
+     2975
+    ],
+    [
+     "place_of_learning",
+     2904
+    ],
+    [
+     "historic_site",
+     2888
+    ],
+    [
+     "financial_service",
+     2771
+    ]
+   ]
+  }
+ }
+}
