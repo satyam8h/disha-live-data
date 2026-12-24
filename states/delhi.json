@@ -10,10 +10,10 @@
  },
  "raised by an official list": 4036,
  "left out": {
-  "type unknown": 7930,
+  "type unknown": 7931,
   "agent, not an office": 2689,
   "village or area, not a place": 1050,
-  "group, person or party page": 567,
+  "group, person or party page": 568,
   "only a person's name": 68,
   "no usable name": 38,
   "page, not a place": 42
@@ -23,64 +23,65 @@
   "near, with the same name": 7296,
   "unnamed point beside a named one": 209
  },
- "places": 154170,
+ "places": 154168,
  "trust": {
   "low": 67222,
-  "good": 64405,
+  "good": 64403,
   "high": 22543
  },
  "held back (trusted, but spot in doubt)": {
-  "address says somewhere else": 2206,
-  "its listings disagree": 806,
-  "no free official branch of this bank within 3 km": 497,
-  "not on the railway map": 179
+  "address says somewhere else": 1935,
+  "its listings disagree": 809,
+  "on the default spot of its city": 691,
+  "no free official branch of this bank within 3 km": 493,
+  "not on the railway map": 172
  },
  "rough (trusted, for search only)": {
-  "only the town fits": 2908,
-  "no address to check it with": 2232
+  "only the town fits": 2559,
+  "no address to check it with": 2191
  },
- "READY TO SHOW": 70847,
+ "READY TO SHOW": 70823,
  "ready: spot": {
-  "approximate": 53244,
-  "exact": 17603
+  "approximate": 53235,
+  "exact": 17588
  },
  "ready: why": {
-  "in its own PIN area": 52359,
+  "in its own PIN area": 52367,
   "mapped by a person": 15270,
-  "official list has it here": 2333,
-  "official branch within 3 km": 485,
-  "from the company's own list, address unclear": 400
+  "official list has it here": 2318,
+  "official branch within 3 km": 480,
+  "from the company's own list, address unclear": 388
  },
- "ready with phone": 55066,
+ "ready with phone": 55049,
  "ready: sources": {
-  "overture": 55577,
+  "overture": 55553,
   "osm": 10823,
   "osm+overture": 4447
  },
  "ready: kinds": {
-  "food": 7301,
+  "food": 7294,
   "school": 5509,
   "clothes and shoes": 5280,
   "clinic": 4649,
-  "hotel": 4182,
+  "hotel": 4181,
   "mobile and electronics": 2993,
-  "bank": 2953,
-  "atm": 2898,
+  "bank": 2941,
+  "atm": 2886,
   "hospital": 2642,
-  "office": 2371,
+  "office": 2372,
   "vehicles": 2337,
   "coaching": 2301,
   "finance office": 2197,
   "grocery": 1952,
   "park": 1819,
-  "shop": 1790,
-  "salon": 1710,
-  "hardware and building": 1575,
+  "shop": 1791,
+  "salon": 1709,
+  "hardware and building": 1576,
   "gym": 1315,
   "lab": 1298,
   "temple": 1044,
   "medicine shop": 967,
-  "home services": 934,
+  "home services": 936,
   "travel agency": 848,
   "hall": 738,
   "factory": 657,
@@ -94,7 +95,7 @@
   "property dealer": 315,
   "insurance": 261,
   "lawyer": 247,
-  "metro station": 225,
+  "metro station": 227,
   "police": 214,
   "gas agency": 197,
   "courier": 195,
@@ -110,7 +111,7 @@
   "pet shop": 76,
   "toilets": 59,
   "parking": 57,
-  "railway station": 50,
+  "railway station": 52,
   "stadium": 43,
   "bus stop": 42,
   "court": 15,

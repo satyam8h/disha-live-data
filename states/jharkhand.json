@@ -8,7 +8,7 @@
   "post offices": 10011,
   "schools": 119782
  },
- "raised by an official list": 2191,
+ "raised by an official list": 2190,
  "left out": {
   "type unknown": 2290,
   "agent, not an office": 392,
@@ -21,45 +21,46 @@
   "government: position far from its own block": 106
  },
  "joined": {
-  "same phone and name": 1571,
+  "same phone and name": 1572,
   "near, with the same name": 2207,
   "unnamed point beside a named one": 173
  },
- "places": 59679,
+ "places": 59678,
  "trust": {
-  "good": 36852,
-  "low": 18267,
+  "good": 36850,
+  "low": 18268,
   "high": 4560
  },
  "held back (trusted, but spot in doubt)": {
-  "address says somewhere else": 527,
+  "address says somewhere else": 506,
   "its listings disagree": 419,
-  "no free official branch of this bank within 3 km": 299,
+  "no free official branch of this bank within 3 km": 294,
   "no free official branch of this bank within 3 km: may be a small service point": 281,
+  "on the default spot of its city": 213,
   "not on the railway map": 47
  },
  "rough (trusted, for search only)": {
-  "only the town fits": 4014,
+  "only the town fits": 3838,
   "no address to check it with": 55
  },
- "READY TO SHOW": 34908,
+ "READY TO SHOW": 34895,
  "ready: spot": {
-  "approximate": 15815,
+  "approximate": 15813,
   "survey": 12176,
-  "exact": 6917
+  "exact": 6906
  },
  "ready: why": {
-  "in its own PIN area": 15300,
+  "in its own PIN area": 15305,
   "government field survey": 12176,
   "mapped by a person": 3447,
-  "official list has it here": 3326,
-  "from the company's own list, address unclear": 343,
-  "official branch within 3 km": 172,
+  "official list has it here": 3315,
+  "from the company's own list, address unclear": 338,
+  "official branch within 3 km": 170,
   "two sources agree": 144
  },
- "ready with phone": 13898,
+ "ready with phone": 13888,
  "ready: sources": {
-  "overture": 17460,
+  "overture": 17447,
   "gov": 13765,
   "osm": 2293,
   "osm+overture": 1045,
@@ -68,19 +69,19 @@
   "gov+osm+overture": 40
  },
  "ready: kinds": {
-  "school": 7192,
+  "school": 7190,
   "panchayat": 3952,
   "hospital": 3144,
-  "bank": 1971,
+  "bank": 1967,
   "fuel": 1565,
-  "food": 1339,
+  "food": 1337,
   "vehicles": 1276,
   "clothes and shoes": 1060,
   "hotel": 953,
   "clinic": 889,
   "hardware and building": 839,
   "mobile and electronics": 830,
-  "atm": 823,
+  "atm": 818,
   "bus stop": 803,
   "finance office": 700,
   "shop": 607,
@@ -89,7 +90,7 @@
   "grocery": 508,
   "temple": 422,
   "coaching": 389,
-  "post office": 383,
+  "post office": 382,
   "lab": 364,
   "railway station": 334,
   "salon": 325,
@@ -103,7 +104,7 @@
   "home services": 179,
   "hall": 161,
   "insurance": 103,
-  "studio": 92,
+  "studio": 93,
   "factory": 86,
   "business": 83,
   "police": 56,

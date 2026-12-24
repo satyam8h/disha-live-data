@@ -122,7 +122,7 @@ RULES = [(k, re.compile(p, re.I)) for k, p in [
   ('church', r'\bchurch\b|chapel|गिरजाघर'),
   ('hall', r'mangal ?karyalay|मंगल कार्यालय|\blawns\b|anus?than (bhavan|bhaban|bari)|bibaha|biye ?bari|marriage|banquet|vivah|utsav (hall|bhawan)|community hall|विवाह'),
   ('hotel', r'\bhotel\b|\boyo\b|guest house|\blodge\b|\binn\b|resort|dharam?shala|होटल|\bhostel\b'),
-  ('food', r'misal|vada ?pav|wada ?pav|khanaval|chat bhandar|mis?h?t+h?ann?a?\b|\bmisti\b|namkeen|tea (stall|house|point)|chinese (corner|center|centre)|upahar ?g(ru|ri)ha?|उपहारगृह|खानावळ|भेळ|restaurant|dhaba|ढाबा|\bcafe\b|café|sweets|mithai|mishthan|biryani|pizza|bakery|\bfast food\b|\bkitchen\b(?! equip)|रेस्टोरेंट|भोजनालय|bhojnalaya|litti|momo|\bchai\b|burger|\brestro\b|eatery|tandoor|ice ?cream|juice|chaat|\bdosa\b|bikaner'),
+  ('food', r'misal|vada ?pav|wada ?pav|khanaval|chat bhandar|mis?h?t+h?ann?a?\b|\bmisti\b|namkeen|tea (stall|house|point)|chinese (corner|center|centre)|upahar ?g(ru|ri)ha?|उपहारगृह|खानावळ|भेळ|restaurant|dhaba|ढाबा|\bcafe\b|café|sweets|mithai|mishthan|biryani|pizza|bakery|\bfast food\b|(?<!modular )\bkitchen\b(?! equip)|रेस्टोरेंट|भोजनालय|bhojnalaya|litti|momo|\bchai\b|burger|\brestro\b|eatery|tandoor|ice ?cream|juice|chaat|\bdosa\b|bikaner'),
   ('travel agency', r'\b(holidays|travels?|tours?|tourism)\b'), ('gym', r'\bgym\b|fitness'), ('salon', r'salon|parlou?r|beauty|\bspa\b|सैलून'),
   ('cinema', r'cinema|talkies|\binox\b|\bpvr\b|multiplex'),
   ('library', r'vachanalay|granthalay|pathagar|granthagar|वाचनालय|ग्रंथालय|library|पुस्तकालय'),
@@ -150,7 +150,7 @@ OV.update({'corporate_or_business_office': 'office', 'technical_service': 'home 
 OV.update({'fire_station': 'fire station', 'nature_reserve': 'sight', 'land_feature': 'sight', 'aquarium': 'sight', 'agricultural_service': 'shop', 'government_department': 'government office', 'farmers_market': 'market', 'theatre_venue': 'hall', 'cultural_center': 'hall', 'sport_field': 'stadium', 'second_hand_store': 'shop', 'swimming_pool': 'gym', 'fort': 'sight', 'castle': 'sight', 'beach': 'sight', 'national_park': 'sight', 'animal_attraction': 'sight', 'zoo': 'sight', 'waterfall': 'sight', 'campground': 'hotel'})
 WEAK -= {'community_center'}; WEAK |= {'bridge', 'geographic_entities', 'apartment', 'canal', 'mountain', 'lake', 'river', 'place_of_worship', 'family_service', 'sport_or_recreation_club', 'public_utility', 'environmental_or_ecological_service'}
 ACADEMY = re.compile(r'\bacademy\b(?!.*(sport|cricket|dance|music|gun|martial))|\binstitute\b(?!.*medical)', re.I)
-NEARBY = re.compile(r'(?<=...)[\s,(-]+\b(near|opp|opposite|behind|next to|beside)\b.*', re.I)
+NEARBY = re.compile(r'(?<=...)[\s,(-]+\b(near|opp|opposite|behind|next to|beside|in between|in ?front of)\b.*', re.I)
 def kind(name, given):
     name = NEARBY.sub('', name)   # 'Hotel Grand near Railway Station' is a hotel
     other = '' if name.isascii() else latin(name)

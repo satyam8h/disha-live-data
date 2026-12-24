@@ -20,17 +20,26 @@ Used only to check places, with no position or text copied: Reserve Bank of Indi
 
 ## Files for the app
 
-`python3 states/tiles.py <out folder>` writes the ready places that OpenStreetMap does not have yet (3,41,807) as small
-files for Disha's `js/moreplaces.js`, and the phone numbers and websites for 9,239 of OpenStreetMap's own places. They are made
+`python3 states/tiles.py <out folder> <OpenStreetMap folder>` writes the ready places that OpenStreetMap does not have yet (8,59,647 in
+eight states on 25 Dec 2026) as small files for Disha's `js/moreplaces.js`, and the phone numbers and websites for 34,755 of
+OpenStreetMap's own places. They are made
 every week by `places.yml` and served at https://satyam8h.github.io/disha-live-data/places/more/v1/. Each time, places that
 OpenStreetMap has got since are left out. The lists themselves (`<state>.csv.gz`) are not made again by that: for a new release of
 Overture, `extract.py`, `build.py` and `contacts.py` have to be run by hand.
 
-Before that, each approximate place is tested against its own address: where 2,809 roads and areas are is learned from the
-addresses themselves. Of 44,145 places that could be tested this way, 88% were within 1 km of the road or area they name, 7% were
-1 to 2 km away and 5% further. The 2,209 approximate ones that were further than 2 km are left out. The other places name no
+Before that, each approximate place is tested against its own address: where 8,077 roads and areas are is learned from the
+addresses themselves. Of 126,720 places that could be tested this way, 88% were within 1 km of the road or area they name, 7% were
+1 to 2 km away and 5% further. The 5,724 approximate ones that were further than 2 km are left out. The other places name no
 road or area that could be learned, so this says nothing about them.
 
 `contacts.py` fetches phone, website and address of the listings from Overture.
 
 What was read from Overture (`<state>.overture.csv.gz`, needed by `build.py`) is on the branch `four-states`.
+
+## Added with West Bengal, Madhya Pradesh, Rajasthan and Maharashtra
+
+- Bengali and Marathi names (and the other Indian scripts, letter by letter) are compared with English ones.
+- Pages of students, fans and alumni, and names that are only a person's, are left out.
+- Default spots: some lists put places they can't locate at the middle of the city. Where 5 or more listings within 150 m belong to a
+  PIN code far away, a place whose own address does not fit there is held back (11,008 in the eight states).
+- Rajasthan's official list of bank branches is not complete: even banks from OpenStreetMap are within 1 km of it only 55% of the time.

@@ -152,6 +152,14 @@ def lies(p):
     if p['off'] is None: return 0 if t is None else -1
     return 1 if p['off'] <= 3000 else -1
 for p in P: p['lies'] = lies(p) if p['src'] == 'overture' else 2
+# Some lists put a place they can't find in the middle of its city, a few metres apart: branches of Mangalore and Dahanu lie together at
+# one point of Mumbai. Such a spot shows itself: within 150 m there are 5 or more listings whose own PIN is far away, and few that fit.
+I = [i for i, p in enumerate(P) if p['src'] == 'overture' and p['off'] is not None]
+Q = xy([(P[i]['lat'], P[i]['lon']) for i in I]); bad = [k for k, i in enumerate(I) if P[i]['off'] > 3000]
+A = [i for i, p in enumerate(P) if p['src'] == 'overture']; X = xy([(P[i]['lat'], P[i]['lon']) for i in A])
+wrong = cKDTree(Q[bad]).query_ball_point(X, 150, return_length=True) if bad else np.zeros(len(A), int); every = cKDTree(Q).query_ball_point(X, 150, return_length=True)
+for i, w, n in zip(A, wrong, every): P[i]['dump'] = bool(w >= 5 and w >= .4 * n)
+log('listings on a default spot', sum(P[i]['dump'] for i in A), 'of them with another address', sum(P[i]['dump'] and P[i]['lies'] < 2 for i in A))
 
 BR = [(k, re.compile(p)) for k, p in [('gramin', r'gram[i]?n|garmin|grameen|gramya|ग्रामीण|গ্রামীণ|aryavart|prathama|baroda u\.? ?p|\bubgb\b|\bdbgb\b'), ('sbi', r'state bank of|\bsbi\b'), ('pnb', r'punjab national|\bpnb\b|oriental bank|united bank of india'), ('central', r'central bank|\bcbi\b'), ('baroda', r'baroda|\bbob\b|vijaya bank|dena bank'), ('union', r'union bank|andhra bank|corporation bank'), ('psb', r'punjab (and|&|n) sind'), ('boi', r'bank of india|\bboi\b'), ('canara', r'canara|syndicate bank'), ('uco', r'\buco\b'), ('indian', r'indian bank|allahabad bank'), ('iob', r'indian overseas|\biob\b'),
   ('hdfc', r'hdfc'), ('icici', r'icici'), ('axis', r'\baxis'), ('bandhan', r'bandhan'), ('kotak', r'kotak'), ('idbi', r'idbi'), ('indus', r'indus'), ('mah', r'bank of maharashtra|\bbom\b'), ('saraswat', r'saraswat'), ('cosmos', r'cosmos'), ('svc', r'\bsvc\b|shamrao'), ('tjsb', r'\btjsb\b'), ('abhyudaya', r'abhyudaya'), ('federal', r'federal'), ('yes', r'\byes ?bank'), ('idfc', r'idfc'), ('rbl', r'\brbl\b|ratnakar'), ('dcb', r'\bdcb\b'), ('karnataka', r'karnataka bank'), ('sib', r'south indian'), ('kvb', r'karur|vysya'), ('cub', r'city union'), ('jk', r'jammu|j ?& ?k'), ('csb', r'\bcsb\b|catholic syrian'), ('tmb', r'tamilnad'), ('dhan', r'dhan ?la(x|ksh)mi'), ('hsbc', r'hsbc|hongkong'), ('sc', r'standard chartered'), ('citi', r'citi ?bank'), ('dbs', r'\bdbs\b|lakshmi vilas'), ('deutsche', r'deutsche'), ('au', r'\bau small|\bau bank'), ('ujjivan', r'ujjivan'), ('utkarsh', r'utkarsh'), ('jana', r'\bjana\b'), ('equitas', r'equitas'), ('esaf', r'esaf'), ('suryoday', r'suryoday'), ('unity', r'unity small'), ('shivalik', r'shivalik'), ('capital', r'capital small'), ('nainital', r'nainital')]]
@@ -223,11 +231,11 @@ NUMBER = re.compile(r'\(?(?:\+?91[\s-]?)?(?<!\d)[6-9]\d{4}[\s-]?\d{5}(?!\d)\)?')
 out = []; rank = {'osm': 0, 'overture': 1, 'gov': 2}
 for L in groups.values():
     L = [P[i] for i in L]; named = [p for p in L if p['name']]; best = min(named, key=lambda p: (rank[p['src']], -p['conf'])) if named else L[0]; srcs = {p['src'] for p in L}
-    spot = min(L, key=lambda p: (p['src'] != 'osm', p['lies'] < 1, p.get('pile', False), p['src'] == 'gov', -p['lies'], -p['conf']))
+    spot = min(L, key=lambda p: (p['src'] != 'osm', p.get('dump', False), p['lies'] < 1, p.get('pile', False), p['src'] == 'gov', -p['lies'], -p['conf']))
     good = [p for p in L if p['lies'] > 0] or L; spread = max(far(spot, p) for p in good)
     k = best['kind'] if best['kind'] != 'business' else next((p['kind'] for p in L if p['kind'] != 'business'), 'business'); c = 0 if k == 'airport' else max(p['conf'] for p in L)
     out.append(dict(id=best['id'], name=NUMBER.sub('', best['name']).strip(' -|,:/') or best['name'], hindi=next((p['alt'] for p in L if p['alt']), ''), kind=k, lat=spot['lat'], lon=spot['lon'], trust='high' if len(srcs) > 1 or srcs == {'osm'} else 'good' if srcs == {'gov'} or c >= .77 else 'low', spot='', why='',
-        phone=int(any(p['phone'] for p in L)), web=int(any(p['web'] for p in L)), hours=int(any(p['hours'] for p in L)), sources='+'.join(sorted(srcs)), listed=len(L), _s=srcs, _spread=spread, _lies=spot['lies'], _off=spot['off'], _pile=spot.get('pile', False), _at=spot['at'], _c=c,
+        phone=int(any(p['phone'] for p in L)), web=int(any(p['web'] for p in L)), hours=int(any(p['hours'] for p in L)), sources='+'.join(sorted(srcs)), listed=len(L), _s=srcs, _spread=spread, _lies=spot['lies'], _off=spot['off'], _pile=spot.get('pile', False), _dump=spot.get('dump', False), _at=spot['at'], _c=c,
         _all=[p['id'] for p in L if p['src'] == 'overture'], _osm=next((p['id'] for p in L if p['src'] == 'osm'), ''), _two=any(far(spot, p) <= 300 for p in L if p['src'] != spot['src'])))
 
 # ---------- check 2: official lists. A place near its official position has a proven spot
@@ -277,6 +285,7 @@ for d, i, j in pairs_near(L, SC, 1000, lambda r, t: len(r['_k'] & t[2]) >= 2 or 
 def judge(r):
     osm, b = 'osm' in r['_s'], r.get('_bank')
     if osm: return 'exact', 'mapped by a person'
+    if r['_dump']: return ('approximate', 'in its own PIN area') if r['_lies'] == 2 and b != 'none' else ('hold', 'on the default spot of its city')
     if b == 'proven' or r.get('_post', 9e9) <= 300 or r.get('_school', 9e9) <= 300: return 'exact', 'official list has it here'
     if b == 'none': return 'hold', 'no free official branch of this bank within 3 km' + (': may be a small service point' if 'gov' in r['_s'] else '')
     if r['_two']: return 'exact', 'two sources agree'
