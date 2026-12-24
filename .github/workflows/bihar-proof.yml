@@ -1,0 +1,19 @@
+name: Bihar trial, outside proof (one time)
+on:
+  push:
+    branches: [bihar-trial]
+    paths: ['trial/proof/fetch.py']
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install duckdb
+      - run: python trial/proof/fetch.py | tee trial/proof/log.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trial/proof && git commit -m "Bihar trial: outside proof" && git push

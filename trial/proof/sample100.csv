@@ -1,0 +1,101 @@
+n,id,name,kind,lat,lon,trust,sources,town
+1,1e0af21b-c71e-4f70-a5b4-c1ec1ff3a527,Skills Uno Training and Consulting,business,25.626581,85.11305,good,overture,Patna 800013
+2,n6956608952,DR. M. Kumar Medical Dental Institute And Hospital,hospital,26.46241,84.44005,high,osm,
+3,n6953517715,Ashutosh Memorial Hospital,hospital,25.58813,85.05451,high,osm+overture,
+4,6b0d9168-db3b-4224-b9fd-cc626a334737,Subhadra Tempal,temple,27.285797,84.570969,good,overture,Gawnaha 
+5,08d6cae8-437b-4dd9-820b-1dc3373f8e8a,"Eastern Residential Public School, Salmari",school,25.61836,87.85736,good,overture,Azamnagar 855113
+6,8566d4b9-05f9-4ebc-adf6-b10f56563c3b,SNS Enterprises,clinic,26.110432,85.264574,good,overture,Paroo 843107
+7,g10263,"Panchayat Bhawan, Rasulpur Mobarak",panchayat,25.77223659,85.42298065,good,gov,"Rasulpur Mobarak, Mahua, Vaishali"
+8,8e63db45-7e48-4799-8036-bbdf5f377a56,Patanjali Arogya Kendra,grocery,25.810651,85.395413,good,overture,Vaishali 844122
+9,6da766d7-8a93-421d-a4d4-5caeec3c0c2e,Patsara Post Office,post office,26.036994,85.639505,good,overture,Bandra 
+10,g30215,"Petrol Pump, Bithnauli Mushari",fuel,25.82015526,87.39558627,good,gov,"BITHNAULI MUSHARI, Kritya Nand Nagar, Purnia"
+11,ced8b948-9b60-4a41-9998-1a5193f12feb,Nuvoco - RD Construction,hardware and building,25.744692,85.013788,good,overture,Saran 841207
+12,c98c9e24-8b37-425b-8b7c-0dc4fdc88eef,Saroj Multispeciality Centre,hospital,25.617192,85.081105,good,overture,Patna 800025
+13,54ae49ed-939d-46c9-b27c-1ec895bb08bf,Kiddie's WORLD Montessori,school,25.60666,85.070281,good,overture,Patna 800014
+14,g1371,Uttar Bihar Gramin Bank,bank,26.26587112,84.20781508,good,gov,"Kabir Pur North , Mairwa, Siwan"
+15,782532f9-7b75-4f67-abbe-f657952c2d84,Maple Inn,hotel,25.61253,85.141037,good,overture,Patna 800001
+16,f39545ac-1b3e-4f48-8803-eba0539e9159,Anupama IVF Center,business,25.810711,87.515244,good,overture,Krityanand Nagar 854302
+17,ff5ed289-3499-43f0-bc6f-6e2a13e0aa84,Punjab National Bank,bank,24.683865,84.434699,good,overture,BELSARA 
+18,n8999700639,Haldita Bihar,railway station,26.1656,87.35894,high,osm,
+19,g6707,Ayushman Bhart Health Centre,hospital,25.595201666667,84.43857,good,gov,"Belauti, Shahpur, Bhojpur"
+20,3bfe7f67-e23a-45f6-bffd-f9f161b2713b,Bajaj Finance Branch,finance office,25.960001,87.7272,good,overture,Baisi 854315
+21,9eba52cc-9b13-4c6c-87c9-7b699e398b95,Bank of Baroda,bank,26.628661,85.324445,good,overture,SHEOHAR 843334
+22,g20069,"Panchayat Bhawan, Husaina Kurd",panchayat,25.88596802,85.30623705,good,gov,"Husaina Kurd, Bhagwanpur, Vaishali"
+23,n11690490265,80 feet Buddha temple,temple,24.69053,84.98235,high,osm,
+24,g11133,"Panchayat Bhawan, Dighar",panchayat,24.75801259,83.4756129,good,gov,"DIGHAR, Adhaura, Kaimur (Bhabhua)"
+25,461106b4-e213-471d-950c-06fae29cc2d8,Ram-Janaki Mandir,temple,25.99684,84.406046,good,overture,Siswan 841203
+26,22dc1039-d693-4efe-bb8c-47c482b5aae0,Sanjay Opticals,clothes and shoes,26.120285,85.384598,good,overture,Muzaffarpur 842001
+27,c5cdec92-18cd-477c-a859-e74df664cb10,IndianOil,fuel,25.66529,87.846594,high,gov+overture,Kadwa 855113
+28,137b6e38-ff29-4d25-b2fa-625799040c33,Sri Raj Nursing Training And Paramedical Institute,coaching,25.594751,85.136721,good,overture,Patna 800001
+29,87b24d36-3694-43d1-bd8e-43d7bfb5afe7,panda Palace,food,26.30565,86.34637,good,overture,Andhra Tharhi 847109
+30,g11618,"School, Anandpur",school,25.61625163,84.87025095,good,gov,"Anandpur, Bihta, Patna"
+31,2fd4cff3-7df1-4cad-aec3-e57f2683e8b0,Delhi Public School Satmalpur,school,25.865674,85.77571,good,overture,Samastipur 848101
+32,011872c5-6542-4ee4-b1b6-6f242dc61e76,Sonalika - D K Auto,vehicles,26.142049,85.899144,good,overture,Darbhanga 846005
+33,2d50a5cb-8fad-4f4f-9bcc-7c97b0d04370,Rupam Sarees,clothes and shoes,26.160228,85.890214,good,overture,Darbhanga 846004
+34,a39a7409-e460-440f-9a5b-fb3976c19630,Bhagyashree Automobiles,vehicles,25.19935,85.521355,good,overture,Bihar Sharif 803101
+35,n7531524450,Vivek Healthcare,clinic,24.79274,84.98601,high,osm,
+36,06aa3a0d-c111-494b-8173-620e274a2bf4,Pureit Water Purifier Centre | Ajay Kumar,business,25.543817,87.571673,good,overture,Katihar 854105
+37,04d261f8-96ff-4452-bf51-38e23a10371f,Hari Om Laxmi Narayan Jewellers,clothes and shoes,25.248644,86.977087,good,overture,Bhagalpur 812002
+38,g28056,Tez Narayan High School,school,25.38607315,87.19181616,good,gov,"Rangra, Rengra Chowk, Bhagalpur"
+39,g26602,Mangaldeep service station,fuel,26.84284257,84.99986389,good,gov,"Ekdari, Narkatia  or  Chhauradano, East Champaran"
+40,73ac2ccf-acc0-456a-bb68-d44334211145,Indane - Safeway Gas Agency,gas agency,25.612772,85.117414,good,overture,Patna 800001
+41,g20490,"Panchayat Bhawan, Barew",panchayat,24.83824651,85.55365181,good,gov,"BAREW, Akbarpur, Nawada"
+42,n12878289280,The Prime Strong Gym,gym,25.78037,84.73716,high,osm+overture,
+43,9397bac1-d8ed-414b-9005-11cfdfc1e385,Continental Tyres - Patna Tyre House,vehicles,25.60734,85.13627,good,overture,Patna 800001
+44,g29937,"Sahid Chandranath Balika uccha Vidyalaya,Gorhari,Sitamarhi",school,26.77808113,85.72208718,good,gov,"Bela Khurd , Parihar, Sitamarhi"
+45,defb57eb-bfa1-4781-8afc-e85946197d9f,The Raymond shop,clothes and shoes,25.747643,86.029342,good,overture,Rosera 848210
+46,8975add4-8da3-4523-bbb9-7cba630371fa,The Chakhna Street,grocery,25.606873,85.173507,good,overture,Patna 800006
+47,96ed4714-5253-4df6-93a0-e6fd0fec0ff0,श्री राम जानकी मंदिर पटेल नगर ढाका,temple,26.674946,85.16606,good,overture,Dhaka 845418
+48,g3058,Extra Primary Health Centre,hospital,25.02007147,85.87584557,good,gov,"LOHAN, Chewara, Sheikhpura"
+49,7cb8125a-ad80-4806-98ec-eabe6260c7e4,Dr Lal PathLabs - Patient Service Centre,lab,25.587653,85.239416,good,overture,Patna 800008
+50,9ea1f228-f425-43a6-b09f-fa484feb52d0,Sharekhan,finance office,25.610801,85.153151,good,overture,Patna 800004
+51,g1024,Uchhtar Madhyamik Vidyalay 10 + 2 Patori Singheshwar Madhepura,school,25.98714361,86.8350428,good,gov,"Patori, Singheshwar, Madhepura"
+52,ba57493b-4091-468c-9970-300ed4b67ebb,"Holy Angel's School , Madhepura",school,25.917817,86.789034,good,overture,Madhepura 852113
+53,g22034,Pancha Devi shayama Kant inter mahavidyalaya sadanandpur,school,25.418441666667,86.282575,good,gov,"SADANANDPUR, Baliya, Begusarai"
+54,g29135,Block Head Quarter,government office,26.43203728,84.39691113,good,gov,"Bidesi Tola, Thawe, Gopalganj"
+55,cdcb8797-1995-41ec-b294-8a961be41af4,Dr NIRAJ KUMAR,clinic,25.614638,85.059759,good,overture,Patna 801503
+56,g204,"School, Jalalpur",school,25.751147414558,84.848914900795,good,gov,"Jalalpur, Sadar Chapra, Chapra(Saran)"
+57,g18275,"Panchayat Bhawan, Dubhal",panchayat,24.45385397,84.55216368,good,gov,"Dubhal, Imamganj, Gaya"
+58,g15159,"Panchayat Bhawan, Butatari",panchayat,24.61785108,86.89091493,good,gov,"Butatari, Katoria, Banka"
+59,8074b320-aaa1-4982-abcf-f1bac07480e7,Buddha Advertisement,business,25.608703,85.145882,good,overture,Patna 800003
+60,e7c0f002-ab7d-45f3-8216-8288882398d3,Arpan jewellers,clothes and shoes,24.9525,84.018721,good,overture,Sasaram 821115
+61,g4984,Veterinary Hospital Sikandra,animal hospital,24.9616406,86.0345221,good,gov,"Sikandra, Sikandra, Jamui"
+62,55e02a06-9b87-4c72-a9e7-e29e8f9d2245,Mr. Computer,mobile and electronics,25.782336,84.744356,good,overture,Chapra 841301
+63,589ee3dc-ce35-41c7-8f7d-066eb9345b6c,Patanjali Gramin Arogya Kendra,grocery,25.487042,85.387332,good,overture,Patna 803202
+64,42ea2093-8818-485b-aade-16b5bd74f323,The DNA Academy,business,24.75164,84.380258,good,overture,Aurangabad 824101
+65,g21106,Gandhi Higher Secondray High School Harsidhi,school,26.6671005,84.71345524,good,gov,"Pakariya harsidhi, Harsidhhi, East Champaran"
+66,g27752,"School, Dihura",school,24.99119644,84.84247538,good,gov,"DIHURA, Tekari, Gaya"
+67,7024bf3d-23f4-4909-8ccb-825c41761c69,Redcliffe Labs - Collection Center,lab,25.573969,85.059364,good,overture,Patna 801505
+68,c913882d-62e5-4838-9c7c-8e560e531567,"Dr. Gautam Kumar Kanodia, Urologist",clinic,26.126784,85.904309,good,overture,Darbhanga 846001
+69,b0b4f99d-6cc5-42dc-a0e1-d3559be0fc47,Lakshmi Jewellers,clothes and shoes,25.54494,87.567932,good,overture,Katihar 854105
+70,8552f8c1-f3b4-4471-af7a-90ad28c43c4b,Family dental care,clinic,26.801184,84.508684,good,overture,Bettiah 845438
+71,g23868,"School, Balthi Rusulpur",school,26.15647423,85.5380263,good,gov,"Balthi Rusulpur, Bochaha, Muzaffarpur"
+72,db46c22e-4fe5-4f69-8a1b-d40ab6478eee,Punjab National Bank - ATM,atm,25.616145,85.153595,good,overture,Patna 800004
+73,e8f31407-7441-47e2-b9ab-47ca5dedff65,"om public school Chakmehsi, Kalyanpur, Samastipur",school,26.01641,85.76131,good,overture,Kalyanpur 848302
+74,g676,"Panchayat Bhawan, Kanharia",panchayat,25.76846983,87.70403214,good,gov,"Kanharia, Dagarua, Purnia"
+75,cf1f7591-2fd2-4aef-b628-a8426c08a9ec,Bihar Agriculture University Sabour,college,25.237851,87.050635,good,overture,Bhagalpur 813210
+76,f0490dfe-1ff4-4af0-b3bd-1b4f8957678b,KAMAL Automobiles,vehicles,26.14049,85.35921,good,overture,Muzaffarpur 843106
+77,0c9ed172-c053-40ac-a698-e9c6b19b2f98,ASTHA Hospital,hospital,25.25639,87.22034,good,overture,Kahalgaon 813214
+78,g19278,Kedar Sant Ramashry Intermediate Mahavidhyalay,school,25.75363685,85.72878243,good,gov,"Gopalpur Tola, Sarairanjan, Samastipur"
+79,g8684,"Panchayat Bhawan, Bouri Dih",panchayat,25.075153084472,85.256319902837,good,gov,"Bouri Dih, Islampur, Nalanda"
+80,f7d4e0c5-c846-494d-8690-6dddfc65564b,MAA TARA Shopping Complex,shop,26.167769,86.372177,good,overture,Madhepur 847408
+81,6c62260a-7589-43f3-9695-b296e7c35d34,Unique Children's School,school,26.462794,84.441676,good,overture,Gopalganj 841428
+82,47d3e00a-12d2-4cd8-aba3-bf2f89f2e3fb,District Administration Saran,grocery,25.789796,84.740228,good,overture,Chapra 841301
+83,f6da51df-af6f-4aa1-89fe-8d1575eea7fd,Dev Ratan Store,business,25.615281,85.148923,good,overture,Patna 800004
+84,g30160,"Panchayat Bhawan, Balua",panchayat,25.613056666667,84.975103333333,good,gov,"Balua, Maner, Patna"
+85,4b63705e-e81e-4d9c-a56f-8d5600d20146,Dr Lal PathLabs - Patient Service Centre,lab,26.460841,84.442405,good,overture,Gopalganj 841428
+86,745ece47-8cb8-4e14-8c24-0d600bd842ce,Audal Patti Middle School,school,25.917217,84.764938,good,overture,Marhaura 841442
+87,be4336f6-f673-4f12-bd99-9fc8b280c9d9,Hyundai,vehicles,25.795017,87.55953,good,overture,Purnia Sub-District 854305
+88,n12757195626,Canara Bank,bank,25.58207,85.1176,high,osm,
+89,9e8601ef-a0ac-4177-8efa-6fda0494baba,Shivam Communication Csc,mobile and electronics,27.095789,84.089834,good,overture,Bagaha 845101
+90,9355905f-42b2-4a87-a482-c07158128e53,K D S College Gogri (RATAN),college,25.421448,86.643238,good,overture,Gogri 851202
+91,g7508,"Panchayat Bhawan, Sonapur",panchayat,26.38829427,87.20249181,good,gov,"Sonapur, Narpatganj, Araria"
+92,g7831,"Panchayat Bhawan, Anjua",panchayat,27.07066217,84.41624235,good,gov,"Anjua, Narkatiaganj, West Champaran"
+93,g25855,Girls Highschool,school,26.36677245,84.29560677,good,gov,"HATHUA, Hathwa, Gopalganj"
+94,n13701184201,Bihar Darbhanga Indira colony,sight,26.13551,85.91134,high,osm,
+95,n6965178145,Saurav Hospital,hospital,26.45734,84.44984,high,osm,
+96,g4264,"Panchayat Bhawan, Shiv Nagar",panchayat,25.22486,85.296863333333,good,gov,"Shiv Nagar, Parwalpur, Nalanda"
+97,89838763-abc3-47d7-901b-739b1f09583a,Food Plaza,food,26.122728,85.386712,good,overture,Muzaffarpur 842001
+98,g21852,"Panchayat Bhawan, Naili",panchayat,24.75838864,84.98809092,good,gov,"Naili, Gaya sadar, Gaya"
+99,b366e793-2c4e-45b8-a656-6f76cef16856,Eastman Batteries - Rani Enterprises,mobile and electronics,25.527992,87.588284,good,overture,Katihar 854105
+100,4e8967a5-c632-4148-a5a2-8884e2d7730a,Indianoil,fuel,24.868824,86.30039,high,gov+overture,Sheikhpura 811305
