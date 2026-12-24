@@ -6,7 +6,9 @@ import base64, collections, csv, glob, gzip, json, math, os, re, statistics, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; sys.path.insert(0, HERE)
 from rules import words, alike, fits, FAR, KW, latin
 CODE = dict(bihar='b', uttar_pradesh='u', jharkhand='j', delhi='d', west_bengal='w', madhya_pradesh='m', rajasthan='r', maharashtra='h',
-  karnataka='k', tamil_nadu='t', telangana='l', andhra_pradesh='a', kerala='e', gujarat='g')   # ids are kept on phones: never change one
+  karnataka='k', tamil_nadu='t', telangana='l', andhra_pradesh='a', kerala='e', gujarat='g',
+  punjab='pb', haryana='hr', odisha='od', assam='as', chhattisgarh='cg', uttarakhand='uk', himachal_pradesh='hp', jammu_and_kashmir='jk', ladakh='la', goa='ga', arunachal_pradesh='ar', manipur='mn', meghalaya='ml', mizoram='mz', nagaland='nl', sikkim='sk',
+  tripura='tr', chandigarh='ch', puducherry='py', dadra_nagar_haveli_daman_diu='dh', andaman_nicobar='an', lakshadweep='ld')   # ids are kept on phones: never change one
 BASE, LEVELS, LEAF = 2, 6, 800; ALL_LEVELS, ALL_LEAF = 9, 500
 COVER = dict(west=60, south=5, east=100, north=40, step=.1)
 A = lambda v: {'amenity': v}; S = lambda v: {'shop': v}; O = lambda v: {'office': v}
