@@ -1,6 +1,9 @@
 """Every city, town, village and part of a town in India, with its district and state, for finding "SBI Ranchi" from far away.
-Usage: towns.py <settlements.geojsonseq> <borders.geojsonseq> <out.tsv.gz>. Columns: kind, name, other names, lat, lon, district, state, people."""
-import bisect, collections, gzip, json, math, sys
+OpenStreetMap has few villages in Bihar or Uttar Pradesh. The Ministry of Rural Development's list of habitations (states/habitations.py) fills that.
+Usage: towns.py <settlements.geojsonseq> <borders.geojsonseq> <out.tsv.gz>. Columns: kind, name, other names, lat, lon, district, state, people, block."""
+import bisect, collections, gzip, json, math, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../states')
+from fold import keys
 STEP = .005   # borders are followed in rows of about 500 m
 NAMES = ('name:en', 'name', 'name:hi', 'alt_name', 'alt_name:en', 'old_name', 'old_name:en', 'official_name', 'short_name')
 def lines(f):
@@ -11,7 +14,9 @@ for f in lines(sys.argv[1]):
     t = f['properties']; g = f['geometry']
     if g['type'] != 'Point': continue
     names = list(dict.fromkeys(x.strip() for k in NAMES for x in t.get(k, '').split(';') if x.strip() and '\t' not in x))
-    if names: towns.append([t['place'], names, g['coordinates'][1], g['coordinates'][0], '', '', ''.join(c for c in t.get('population', '') if c.isdigit())[:9]])
+    if names: towns.append([t['place'], names, g['coordinates'][1], g['coordinates'][0], '', '', ''.join(c for c in t.get('population', '') if c.isdigit())[:9], ''])
+for l in gzip.open(HERE + '/../states/habitations.tsv.gz', 'rt', encoding='utf-8'):
+    n, b, la, lo, p = l.rstrip('\n').split('\t'); towns.append(['habitation', [n], float(la), float(lo), '', '', p, b])
 rows = collections.defaultdict(list)
 for i, t in enumerate(towns): rows[math.floor(t[2] / STEP)].append((t[3], i))
 for r in rows.values(): r.sort()
@@ -33,7 +38,21 @@ for f in lines(sys.argv[2]):
         for a, b in zip(xs[::2], xs[1::2]):
             for x, i in rows[k][bisect.bisect_left(rows[k], (a, -1)):bisect.bisect_right(rows[k], (b, len(towns)))]: towns[i][at] = name
 kept = [t for t in towns if t[5]]
+# one that is in both lists, or twice in one, is there once: the same name within 3 km
+far = lambda a, b: math.hypot(a[2] - b[2], (a[3] - b[3]) * math.cos(math.radians(a[2]))) * 111.2
+cells = collections.defaultdict(list); one = []; apart = collections.Counter(); order = {k: i for i, k in enumerate(('city', 'town', 'municipality', 'suburb', 'village', 'quarter', 'neighbourhood', 'hamlet', 'locality', 'habitation'))}
+for t in sorted(kept, key=lambda t: (order.get(t[0], 9), -int(t[6] or 0))):
+    K = {k for n in t[1] for k in [' '.join(keys(n))] if k}; x, y = math.floor(t[2] / .05), math.floor(t[3] / .05)
+    twins = [(far(t, o), o) for i in range(-1, 2) for j in range(-1, 2) for k in K for o in cells[x + i, y + j, k]]
+    d, o = min(twins, key=lambda a: a[0], default=(99, None))
+    if t[0] == 'habitation' and o and o[0] != 'habitation': apart['under 1 km' if d < 1 else '1 to 2 km' if d < 2 else '2 to 3 km' if d < 3 else '3 to 6 km'] += 1
+    if d < 3:
+        o[1] += [n for n in t[1] if n not in o[1]] if t[0] != 'habitation' else []
+        o[6] = o[6] or t[6]; o[7] = o[7] or t[7]; continue
+    one.append(t)
+    for k in K: cells[x, y, k].append(t)
+print('habitations near a settlement of the same name:', dict(apart), '| together', len(kept), '->', len(one)); kept = one
 with gzip.open(sys.argv[3], 'wt', encoding='utf-8') as o:
-    for k, n, la, lo, d, s, p in sorted(kept, key=lambda t: (t[5], t[4], t[1])): print(k, n[0], '|'.join(n[1:]), round(la, 4), round(lo, 4), d, s, p, sep='\t', file=o)
-print('borders', dict(count), 'settlements', len(towns), 'in India', len(kept), 'without a district', sum(not t[4] for t in kept), collections.Counter(t[0] for t in kept).most_common())
-assert len(kept) > 200000
+    for k, n, la, lo, d, s, p, b in sorted(kept, key=lambda t: (t[5], t[4], t[1])): print(k, n[0], '|'.join(n[1:]), round(la, 4), round(lo, 4), d, s, p, b, sep='\t', file=o)
+print(collections.Counter(t[5] for t in kept).most_common()); print('borders', dict(count), 'settlements', len(towns), 'in India', len(kept), 'without a district', sum(not t[4] for t in kept), collections.Counter(t[0] for t in kept).most_common())
+assert len(kept) > 900000
