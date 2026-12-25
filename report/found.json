@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-25T02:26:34.493Z",
+  "at": "2026-12-25T08:30:25.194Z",
   "found": [
     {
       "channel": "UCSmi9AQVgpfy-iP8omwd7vA",
@@ -18,6 +18,22 @@
       "times": 1
     },
     {
+      "channel": "UCuerQ47I9Y2qxr4eIopxbYw",
+      "name": "Live Takhat Sachkhand Hazur Sahib 24x7",
+      "title": "Live Takhat Sachkhand Hazur Sahib 24x7",
+      "video": "C4ZuoKJfcqg",
+      "about": "This is a official Youtube Channel of Gurudwara Takhat Sachkhand Sri Hazur Abchalnagar Sahib Nanded, displaying most updated 24x7 channel with Live Gurbani of the Takhat Sahib. All the Copy Rights are reserved to Gurudwara Sachkhand Board N",
+      "live": true,
+      "ended": "",
+      "india": true,
+      "country": "IN",
+      "started": "2026-08-11T00:19:07Z",
+      "score": 5,
+      "first": "2026-12-23T20:12:52.382Z",
+      "last": "2026-12-25T08:30:25.194Z",
+      "times": 2
+    },
+    {
       "channel": "UCr0o9kqCDU_a3JXQUsx38ww",
       "name": "VARDAN",
       "title": "LIVE1-24x7🔴 महामृत्युंजय मंत्र | बस 10 मिनट सुन लें, कल तक महादेव जरूर कुछ अच्छी खबर देंगे | VARDAN",
@@ -31,22 +47,6 @@
       "score": 5,
       "first": "2026-12-23T20:18:57.815Z",
       "last": "2026-12-23T20:18:57.815Z",
-      "times": 1
-    },
-    {
-      "channel": "UCuerQ47I9Y2qxr4eIopxbYw",
-      "name": "Live Takhat Sachkhand Hazur Sahib 24x7",
-      "title": "Live Takhat Sachkhand Hazur Sahib 24x7",
-      "video": "C4ZuoKJfcqg",
-      "about": "This is a official Youtube Channel of Gurudwara Takhat Sachkhand Sri Hazur Abchalnagar Sahib Nanded, displaying most updated 24x7 channel with Live Gurbani of the Takhat Sahib. All the Copy Rights are reserved to Gurudwara Sachkhand Board N",
-      "live": true,
-      "ended": "",
-      "india": true,
-      "country": "IN",
-      "started": "2026-08-11T00:19:07Z",
-      "score": 5,
-      "first": "2026-12-23T20:12:52.382Z",
-      "last": "2026-12-23T20:12:52.382Z",
       "times": 1
     }
   ]
