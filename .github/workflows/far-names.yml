@@ -1,0 +1,16 @@
+name: Towns and villages once, for the test branch
+on: {push: {branches: [far-names], paths: ['places/towns.*', '.github/workflows/far-names.yml']}}
+permissions: {contents: write}
+jobs:
+  towns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - run: |
+          for n in 1 2 3 4; do curl -fsSL --connect-timeout 20 --speed-limit 3000000 --speed-time 45 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf && break; sleep $((n * 60)); done
+          places/towns.sh india.osm.pbf towns.tsv.gz
+          ls -l towns.tsv.gz
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan far-names-data && git rm -rfq --cached . && git add -f towns.tsv.gz && git commit -qm "Towns and villages" && git push -qf origin far-names-data
