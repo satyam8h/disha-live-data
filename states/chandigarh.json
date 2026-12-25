@@ -1,0 +1,119 @@
+{
+ "state": "Chandigarh",
+ "openstreetmap (Disha now)": 1984,
+ "overture, score 0.5 or more": 13889,
+ "government survey": 0,
+ "official lists used for checking": {
+  "bank branches": 935,
+  "post offices": 114,
+  "schools": 843
+ },
+ "raised by an official list": 177,
+ "left out": {
+  "type unknown": 722,
+  "agent, not an office": 87,
+  "village or area, not a place": 54,
+  "page, not a place": 15,
+  "group, person or party page": 24,
+  "no usable name": 4,
+  "only a person's name": 3,
+  "military": 1
+ },
+ "joined": {
+  "same phone and name": 551,
+  "near, with the same name": 638,
+  "unnamed point beside a named one": 5
+ },
+ "places": 13769,
+ "trust": {
+  "good": 6164,
+  "low": 5654,
+  "high": 1951
+ },
+ "held back (trusted, but spot in doubt)": {
+  "address says somewhere else": 292,
+  "on the default spot of its city": 113,
+  "its listings disagree": 80,
+  "no free official branch of this bank within 3 km": 39,
+  "not on the railway map": 3
+ },
+ "rough (trusted, for search only)": {
+  "no address to check it with": 437,
+  "only the town fits": 222
+ },
+ "READY TO SHOW": 5901,
+ "ready: spot": {
+  "approximate": 4771,
+  "exact": 1130
+ },
+ "ready: why": {
+  "in its own PIN area": 4655,
+  "mapped by a person": 923,
+  "official list has it here": 207,
+  "official branch within 3 km": 76,
+  "from the company's own list, address unclear": 40
+ },
+ "ready with phone": 4957,
+ "ready: sources": {
+  "overture": 4978,
+  "osm": 564,
+  "osm+overture": 359
+ },
+ "ready: kinds": {
+  "food": 627,
+  "clinic": 421,
+  "clothes and shoes": 416,
+  "hotel": 399,
+  "school": 331,
+  "bank": 301,
+  "atm": 268,
+  "office": 251,
+  "coaching": 248,
+  "vehicles": 241,
+  "mobile and electronics": 191,
+  "shop": 177,
+  "grocery": 152,
+  "hardware and building": 147,
+  "hospital": 137,
+  "park": 127,
+  "salon": 126,
+  "finance office": 124,
+  "gym": 103,
+  "lab": 90,
+  "government office": 81,
+  "home services": 79,
+  "travel agency": 79,
+  "college": 77,
+  "temple": 63,
+  "studio": 60,
+  "medicine shop": 58,
+  "hall": 53,
+  "fuel": 52,
+  "business": 46,
+  "sight": 45,
+  "factory": 40,
+  "wholesaler": 30,
+  "lawyer": 29,
+  "printing shop": 26,
+  "property dealer": 26,
+  "insurance": 21,
+  "gurudwara": 18,
+  "gas agency": 17,
+  "courier": 16,
+  "church": 15,
+  "cinema": 12,
+  "parking": 11,
+  "post office": 11,
+  "laundry": 9,
+  "pet shop": 8,
+  "police": 8,
+  "computer and online centre": 7,
+  "library": 6,
+  "stadium": 6,
+  "court": 5,
+  "bus stop": 4,
+  "mosque": 4,
+  "panchayat": 1,
+  "railway station": 1
+ }
+}

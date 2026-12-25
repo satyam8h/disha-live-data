@@ -1,0 +1,118 @@
+{
+ "state": "Mizoram",
+ "openstreetmap (Disha now)": 336,
+ "overture, score 0.5 or more": 2259,
+ "government survey": 1511,
+ "official lists used for checking": {
+  "bank branches": 276,
+  "post offices": 378,
+  "schools": 6267
+ },
+ "raised by an official list": 116,
+ "left out": {
+  "village or area, not a place": 33,
+  "type unknown": 186,
+  "no usable name": 3,
+  "page, not a place": 1,
+  "group, person or party page": 3,
+  "agent, not an office": 1,
+  "government: kind not needed": 262,
+  "government: position far from its own block": 126
+ },
+ "joined": {
+  "same phone and name": 77,
+  "near, with the same name": 194
+ },
+ "places": 3220,
+ "trust": {
+  "good": 1975,
+  "low": 897,
+  "high": 348
+ },
+ "held back (trusted, but spot in doubt)": {
+  "on the default spot of its city": 59,
+  "address says somewhere else": 37,
+  "no free official branch of this bank within 3 km": 17,
+  "its listings disagree": 13,
+  "no free official branch of this bank within 3 km: may be a small service point": 1
+ },
+ "rough (trusted, for search only)": {
+  "only the town fits": 220,
+  "no address to check it with": 13
+ },
+ "READY TO SHOW": 1927,
+ "ready: spot": {
+  "survey": 840,
+  "exact": 627,
+  "approximate": 460
+ },
+ "ready: why": {
+  "government field survey": 840,
+  "in its own PIN area": 418,
+  "official list has it here": 332,
+  "mapped by a person": 289,
+  "from the company's own list, address unclear": 34,
+  "official branch within 3 km": 8,
+  "two sources agree": 6
+ },
+ "ready with phone": 516,
+ "ready: sources": {
+  "gov": 1053,
+  "overture": 562,
+  "osm": 213,
+  "osm+overture": 71,
+  "gov+overture": 23,
+  "gov+osm": 3,
+  "gov+osm+overture": 2
+ },
+ "ready: kinds": {
+  "school": 478,
+  "panchayat": 331,
+  "hospital": 118,
+  "bus stop": 117,
+  "bank": 112,
+  "fuel": 87,
+  "market": 75,
+  "church": 69,
+  "government office": 69,
+  "hotel": 55,
+  "police": 54,
+  "college": 39,
+  "food": 37,
+  "vehicles": 31,
+  "atm": 29,
+  "gas agency": 28,
+  "animal hospital": 22,
+  "post office": 20,
+  "park": 19,
+  "mobile and electronics": 17,
+  "finance office": 14,
+  "shop": 14,
+  "clinic": 12,
+  "hardware and building": 9,
+  "temple": 9,
+  "clothes and shoes": 8,
+  "salon": 6,
+  "sight": 6,
+  "railway station": 5,
+  "grocery": 4,
+  "home services": 3,
+  "insurance": 3,
+  "lab": 3,
+  "medicine shop": 3,
+  "stadium": 3,
+  "cold store": 2,
+  "hall": 2,
+  "office": 2,
+  "studio": 2,
+  "wholesaler": 2,
+  "business": 1,
+  "gurudwara": 1,
+  "gym": 1,
+  "laundry": 1,
+  "pet shop": 1,
+  "printing shop": 1,
+  "property dealer": 1,
+  "travel agency": 1
+ }
+}

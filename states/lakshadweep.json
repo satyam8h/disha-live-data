@@ -1,0 +1,67 @@
+{
+ "state": "Lakshadweep",
+ "openstreetmap (Disha now)": 51,
+ "overture, score 0.5 or more": 52,
+ "government survey": 0,
+ "official lists used for checking": {
+  "bank branches": 15,
+  "post offices": 3,
+  "schools": 39
+ },
+ "raised by an official list": 1,
+ "left out": {
+  "village or area, not a place": 1,
+  "type unknown": 2,
+  "group, person or party page": 1
+ },
+ "joined": {
+  "same phone and name": 1,
+  "near, with the same name": 3
+ },
+ "places": 95,
+ "trust": {
+  "high": 51,
+  "low": 25,
+  "good": 19
+ },
+ "held back (trusted, but spot in doubt)": {
+  "no free official branch of this bank within 3 km": 1,
+  "address says somewhere else": 1
+ },
+ "rough (trusted, for search only)": {
+  "only the town fits": 3,
+  "no address to check it with": 2
+ },
+ "READY TO SHOW": 47,
+ "ready: spot": {
+  "exact": 35,
+  "approximate": 12
+ },
+ "ready: why": {
+  "mapped by a person": 35,
+  "in its own PIN area": 12
+ },
+ "ready with phone": 11,
+ "ready: sources": {
+  "osm": 32,
+  "overture": 12,
+  "osm+overture": 3
+ },
+ "ready: kinds": {
+  "hotel": 11,
+  "school": 8,
+  "hospital": 5,
+  "food": 4,
+  "gas agency": 3,
+  "park": 3,
+  "government office": 2,
+  "grocery": 2,
+  "mobile and electronics": 2,
+  "mosque": 2,
+  "courier": 1,
+  "gym": 1,
+  "hall": 1,
+  "hardware and building": 1,
+  "police": 1
+ }
+}

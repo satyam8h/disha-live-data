@@ -1,0 +1,118 @@
+{
+ "state": "Nagaland",
+ "openstreetmap (Disha now)": 1023,
+ "overture, score 0.5 or more": 2615,
+ "government survey": 2352,
+ "official lists used for checking": {
+  "bank branches": 677,
+  "post offices": 1090,
+  "schools": 12379
+ },
+ "raised by an official list": 92,
+ "left out": {
+  "type unknown": 169,
+  "village or area, not a place": 23,
+  "group, person or party page": 1,
+  "agent, not an office": 9,
+  "government: kind not needed": 132,
+  "government: position far from its own block": 200
+ },
+ "joined": {
+  "same phone and name": 150,
+  "near, with the same name": 315,
+  "unnamed point beside a named one": 24
+ },
+ "places": 4967,
+ "trust": {
+  "good": 3032,
+  "high": 1013,
+  "low": 922
+ },
+ "held back (trusted, but spot in doubt)": {
+  "on the default spot of its city": 257,
+  "address says somewhere else": 62,
+  "its listings disagree": 30,
+  "no free official branch of this bank within 3 km": 19,
+  "no free official branch of this bank within 3 km: may be a small service point": 11
+ },
+ "rough (trusted, for search only)": {
+  "only the town fits": 192,
+  "no address to check it with": 15
+ },
+ "READY TO SHOW": 3270,
+ "ready: spot": {
+  "survey": 1675,
+  "exact": 1077,
+  "approximate": 518
+ },
+ "ready: why": {
+  "government field survey": 1675,
+  "mapped by a person": 774,
+  "in its own PIN area": 479,
+  "official list has it here": 273,
+  "from the company's own list, address unclear": 32,
+  "two sources agree": 30,
+  "official branch within 3 km": 7
+ },
+ "ready with phone": 530,
+ "ready: sources": {
+  "gov": 1875,
+  "osm": 630,
+  "overture": 572,
+  "osm+overture": 99,
+  "gov+overture": 49,
+  "gov+osm": 32,
+  "gov+osm+overture": 13
+ },
+ "ready: kinds": {
+  "school": 599,
+  "panchayat": 424,
+  "hospital": 301,
+  "market": 290,
+  "bus stop": 274,
+  "church": 178,
+  "bank": 161,
+  "fuel": 158,
+  "government office": 158,
+  "food": 128,
+  "college": 92,
+  "hotel": 91,
+  "sight": 47,
+  "clinic": 40,
+  "gas agency": 35,
+  "park": 33,
+  "vehicles": 33,
+  "atm": 25,
+  "clothes and shoes": 23,
+  "shop": 23,
+  "animal hospital": 22,
+  "post office": 19,
+  "temple": 17,
+  "coaching": 12,
+  "grocery": 10,
+  "police": 10,
+  "mobile and electronics": 8,
+  "salon": 7,
+  "hall": 5,
+  "hardware and building": 5,
+  "gym": 4,
+  "lab": 4,
+  "medicine shop": 4,
+  "railway station": 4,
+  "travel agency": 4,
+  "finance office": 3,
+  "laundry": 3,
+  "office": 3,
+  "business": 2,
+  "printing shop": 2,
+  "cinema": 1,
+  "cold store": 1,
+  "factory": 1,
+  "insurance": 1,
+  "library": 1,
+  "mosque": 1,
+  "stadium": 1,
+  "toilets": 1,
+  "wholesaler": 1
+ }
+}

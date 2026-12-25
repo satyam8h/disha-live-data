@@ -4,7 +4,7 @@ that OpenStreetMap has by now are left out, and their phone number and website g
 source o = Overture, g = the survey, og = both. "all" holds every place, for the map and for names. m = contacts that OpenStreetMap's own places lack."""
 import base64, collections, csv, glob, gzip, json, math, os, re, statistics, sys, unicodedata, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; sys.path.insert(0, HERE)
-from rules import words, alike, fits, FAR, KW, latin
+from rules import words, alike, fits, FAR, KW, latin, MILITARY, DUTY
 CODE = dict(bihar='b', uttar_pradesh='u', jharkhand='j', delhi='d', west_bengal='w', madhya_pradesh='m', rajasthan='r', maharashtra='h',
   karnataka='k', tamil_nadu='t', telangana='l', andhra_pradesh='a', kerala='e', gujarat='g',
   punjab='pb', haryana='hr', odisha='od', assam='as', chhattisgarh='cg', uttarakhand='uk', himachal_pradesh='hp', jammu_and_kashmir='jk', ladakh='la', goa='ga', arunachal_pradesh='ar', manipur='mn', meghalaya='ml', mizoram='mz', nagaland='nl', sikkim='sk',
@@ -43,6 +43,7 @@ for f in sorted(glob.glob(HERE + '/*.members.csv.gz')):
     for r in csv.DictReader(gzip.open(f, 'rt')): mem[r['id']].append((r['overture'], r['osm']))
     for r in csv.DictReader(gzip.open(f'{HERE}/{st}.csv.gz', 'rt')):
         if r['trust'] == 'low' or r['spot'] not in ('exact', 'survey', 'approximate') or not r['name']: continue
+        if r['kind'] in DUTY and MILITARY.search(r['name']) and 'antonment board' not in r['name'].lower(): continue
         cs = [contacts[o] for o, _ in mem[r['id']] if o in contacts]; extra = {}
         ph = next((phone(c['phone']) for c in cs if phone(c['phone'])), ''); wb = next((web(c['web']) for c in cs if web(c['web'])), ''); ad = max((address(c) for c in cs), key=len, default='')
         if ph: extra['phone'] = ph
@@ -120,7 +121,7 @@ if len(sys.argv) > 2:
             if extra: M[i] = ({**extra, **M.get(i, ({}, c))[0]}, c); where_osm[i] = (la, lo)
     print('OpenStreetMap now has', len(twin), 'of them, by kind', collections.Counter(p[7] for p in P if p[0] in twin).most_common(12))
     P = [p for p in P if p[0] not in twin]
-assert len(P) > 1200000, f'only {len(P)} places left'
+assert len(P) > 1500000, f'only {len(P)} places left'
 
 def key(level, lat, lon): s = BASE / 2 ** level; return f'{level}_{math.floor((lon + 180) / s)}_{math.floor((lat + 90) / s)}'
 def cut(L, leaf, deepest, level=0, out=None):
