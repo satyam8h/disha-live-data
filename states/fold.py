@@ -25,7 +25,7 @@ def roman(s):
     return s.replace('ə', 'a')
 RULES = [(re.compile(a), b) for a, b in (('sch', 'sk'), ('chh?', 'C'), ('c(?=[eiy])', 's'), ('ck', 'k'), ('c', 'k'), ('sh', 's'), ('ph', 'f'), ('([bdgjkt])h', r'\1'), ('q', 'k'), ('x', 'ks'), ('w', 'v'), ('z', 'j'), ('ee', 'i'), ('oo', 'u'), ('au|ou', 'o'), ('y', 'i'), ('n(?=[pbm])', 'm'),
   (r'(.)\1+', r'\1'), ('(?<=[aeiou])h$', ''), ('(?<=..)a$', ''), ('C', 'c'))]
-ALIAS = {'center': 'centre', 'stet': 'state', 'medikal': 'medical', 'govt': 'government', 'gurdwara': 'gurudwara', 'temple': 'mandir', 'mosque': 'masjid', 'vidyalya': 'vidyalaya', 'vidhalaya': 'vidyalaya', 'bidyalaya': 'vidyalaya', 'and': '', 'the': '', 'of': '', 'ka': '', 'ki': '', 'ke': ''}
+ALIAS = {'center': 'centre', 'stet': 'state', 'stor': 'store', 'stors': 'stores', 'galri': 'gallery', 'medikals': 'medicals', 'medikal': 'medical', 'govt': 'government', 'gurdwara': 'gurudwara', 'temple': 'mandir', 'mosque': 'masjid', 'vidyalya': 'vidyalaya', 'vidhalaya': 'vidyalaya', 'bidyalaya': 'vidyalaya', 'and': '', 'the': '', 'of': '', 'ka': '', 'ki': '', 'ke': ''}
 @functools.lru_cache(1000000)
 def fold(w):
     w = ALIAS.get(w, w)
