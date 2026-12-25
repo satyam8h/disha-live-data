@@ -1,0 +1,120 @@
+{
+ "state": "Goa",
+ "openstreetmap (Disha now)": 11059,
+ "overture, score 0.5 or more": 24308,
+ "government survey": 0,
+ "official lists used for checking": {
+  "bank branches": 738,
+  "post offices": 388,
+  "schools": 2117
+ },
+ "raised by an official list": 261,
+ "left out": {
+  "type unknown": 1186,
+  "group, person or party page": 20,
+  "village or area, not a place": 29,
+  "no usable name": 7,
+  "agent, not an office": 25,
+  "only a person's name": 8,
+  "page, not a place": 6
+ },
+ "joined": {
+  "same phone and name": 1538,
+  "near, with the same name": 2993,
+  "unnamed point beside a named one": 29
+ },
+ "places": 29526,
+ "trust": {
+  "good": 11237,
+  "high": 10839,
+  "low": 7450
+ },
+ "held back (trusted, but spot in doubt)": {
+  "its listings disagree": 308,
+  "address says somewhere else": 295,
+  "on the default spot of its city": 95,
+  "no free official branch of this bank within 3 km": 88,
+  "not on the railway map": 10
+ },
+ "rough (trusted, for search only)": {
+  "only the town fits": 1356,
+  "no address to check it with": 144
+ },
+ "READY TO SHOW": 17737,
+ "ready: spot": {
+  "exact": 9039,
+  "approximate": 8698
+ },
+ "ready: why": {
+  "mapped by a person": 8796,
+  "in its own PIN area": 8584,
+  "official list has it here": 243,
+  "from the company's own list, address unclear": 61,
+  "official branch within 3 km": 53
+ },
+ "ready with phone": 10082,
+ "ready: sources": {
+  "overture": 8941,
+  "osm": 6418,
+  "osm+overture": 2378
+ },
+ "ready: kinds": {
+  "food": 4488,
+  "hotel": 4435,
+  "grocery": 649,
+  "clothes and shoes": 641,
+  "bank": 547,
+  "vehicles": 517,
+  "school": 516,
+  "temple": 441,
+  "clinic": 411,
+  "church": 392,
+  "mobile and electronics": 380,
+  "salon": 352,
+  "atm": 320,
+  "hospital": 271,
+  "sight": 267,
+  "medicine shop": 257,
+  "hardware and building": 238,
+  "government office": 236,
+  "shop": 226,
+  "park": 224,
+  "finance office": 205,
+  "gym": 183,
+  "fuel": 156,
+  "office": 145,
+  "hall": 135,
+  "travel agency": 112,
+  "college": 111,
+  "business": 86,
+  "home services": 75,
+  "studio": 71,
+  "parking": 70,
+  "lab": 67,
+  "post office": 66,
+  "property dealer": 57,
+  "coaching": 55,
+  "police": 47,
+  "insurance": 37,
+  "factory": 31,
+  "cinema": 26,
+  "railway station": 22,
+  "mosque": 19,
+  "pet shop": 19,
+  "courier": 18,
+  "gas agency": 18,
+  "wholesaler": 17,
+  "printing shop": 16,
+  "toilets": 16,
+  "stadium": 13,
+  "laundry": 11,
+  "bus stop": 6,
+  "library": 4,
+  "charging": 3,
+  "computer and online centre": 3,
+  "lawyer": 3,
+  "court": 2,
+  "fire station": 2,
+  "gurudwara": 2
+ }
+}

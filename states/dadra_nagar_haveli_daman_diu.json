@@ -1,0 +1,104 @@
+{
+ "state": "Dadra Nagar Haveli Daman Diu",
+ "openstreetmap (Disha now)": 261,
+ "overture, score 0.5 or more": 2690,
+ "government survey": 0,
+ "official lists used for checking": {
+  "bank branches": 503,
+  "post offices": 433,
+  "schools": 2347
+ },
+ "raised by an official list": 61,
+ "left out": {
+  "type unknown": 133,
+  "village or area, not a place": 5,
+  "group, person or party page": 2,
+  "agent, not an office": 18
+ },
+ "joined": {
+  "same phone and name": 86,
+  "near, with the same name": 127,
+  "unnamed point beside a named one": 2
+ },
+ "places": 2578,
+ "trust": {
+  "low": 1208,
+  "good": 1112,
+  "high": 258
+ },
+ "held back (trusted, but spot in doubt)": {
+  "its listings disagree": 25,
+  "no free official branch of this bank within 3 km": 21,
+  "address says somewhere else": 17,
+  "on the default spot of its city": 9
+ },
+ "rough (trusted, for search only)": {
+  "only the town fits": 148,
+  "no address to check it with": 2
+ },
+ "READY TO SHOW": 1066,
+ "ready: spot": {
+  "approximate": 840,
+  "exact": 226
+ },
+ "ready: why": {
+  "in its own PIN area": 804,
+  "mapped by a person": 176,
+  "official list has it here": 50,
+  "from the company's own list, address unclear": 21,
+  "official branch within 3 km": 15
+ },
+ "ready with phone": 792,
+ "ready: sources": {
+  "overture": 890,
+  "osm": 97,
+  "osm+overture": 79
+ },
+ "ready: kinds": {
+  "hotel": 186,
+  "food": 110,
+  "school": 86,
+  "bank": 73,
+  "atm": 69,
+  "hospital": 52,
+  "mobile and electronics": 48,
+  "fuel": 45,
+  "park": 38,
+  "finance office": 35,
+  "clothes and shoes": 28,
+  "office": 22,
+  "temple": 22,
+  "clinic": 20,
+  "factory": 20,
+  "grocery": 20,
+  "salon": 19,
+  "shop": 19,
+  "gym": 16,
+  "vehicles": 15,
+  "hardware and building": 14,
+  "sight": 14,
+  "college": 12,
+  "property dealer": 12,
+  "government office": 9,
+  "coaching": 8,
+  "police": 6,
+  "church": 5,
+  "cinema": 5,
+  "wholesaler": 5,
+  "home services": 4,
+  "post office": 4,
+  "travel agency": 4,
+  "courier": 3,
+  "hall": 3,
+  "lab": 3,
+  "gas agency": 2,
+  "insurance": 2,
+  "mosque": 2,
+  "bus stop": 1,
+  "court": 1,
+  "library": 1,
+  "medicine shop": 1,
+  "printing shop": 1,
+  "stadium": 1
+ }
+}

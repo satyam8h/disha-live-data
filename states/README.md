@@ -20,21 +20,21 @@ Used only to check places, with no position or text copied: Reserve Bank of Indi
 
 ## Files for the app
 
-`python3 states/tiles.py <out folder> <OpenStreetMap folder>` writes the ready places that OpenStreetMap does not have yet (14,44,782 in
-fourteen states on 25 Dec 2026) as small packed files (gzip) for Disha's `js/moreplaces.js`, and the phone numbers and websites for 84,338 of
+`python3 states/tiles.py <out folder> <OpenStreetMap folder>` writes the ready places that OpenStreetMap does not have yet (18,22,081 in
+all of India on 25 Dec 2026) as small packed files (gzip) for Disha's `js/moreplaces.js`, and the phone numbers and websites for 1,00,421 of
 OpenStreetMap's own places. They are made
 every week by `places.yml` and served at https://satyam8h.github.io/disha-live-data/places/more/v2/. Each time, places that
 OpenStreetMap has got since are left out. The lists themselves (`<state>.csv.gz`) are not made again by that: for a new release of
 Overture, `extract.py`, `build.py` and `contacts.py` have to be run by hand.
 
-Before that, each approximate place is tested against its own address: where 14,612 roads and areas are is learned from the
-addresses themselves. Of 229,087 places that could be tested this way, 88% were within 1 km of the road or area they name, 7% were
-1 to 2 km away and 5% further. The 10,477 approximate ones that were further than 2 km are left out. The other places name no
+Before that, each approximate place is tested against its own address: where 16,837 roads and areas are is learned from the
+addresses themselves. Of 263,908 places that could be tested this way, 87% were within 1 km of the road or area they name, 7% were
+1 to 2 km away and 5% further. The 12,630 approximate ones that were further than 2 km are left out. The other places name no
 road or area that could be learned, so this says nothing about them.
 
 `contacts.py <state> ...` fetches phone, website and address of the listings from Overture.
 
-What was read from Overture (`<state>.overture.csv.gz`, needed by `build.py`) is on the branches `four-states`, `states-2` and `states-3`.
+What was read from Overture (`<state>.overture.csv.gz`, needed by `build.py`) is on the branches `four-states`, `states-2`, `states-3` and `states-4`.
 
 ## Added with West Bengal, Madhya Pradesh, Rajasthan and Maharashtra
 
@@ -51,3 +51,8 @@ What was read from Overture (`<state>.overture.csv.gz`, needed by `build.py`) is
 - Default spots are also found in busy centres now: by what lies within 25 m of a place.
 - A place whose own address is over 10 km away, in a town that does not fit either, is held back, also when a branch of the same bank
   happens to be near.
+
+## Added with the rest of India
+
+- Punjabi, Odia and Assamese names are compared with English ones. Urdu, Manipuri and Santali letters are not read yet.
+- Military bases, camps and stations are left out, because maps of them are restricted. Schools, hospitals and banks with such a name stay.

@@ -42,7 +42,7 @@ jobs:
         env:
           APP: app
         run: node places/check.mjs out/v1 out/v1/check.json
-      # Places of other open lists for fourteen states (states/README.md), less those that OpenStreetMap has by now.
+      # Places of other open lists for all of India (states/README.md), less those that OpenStreetMap has by now.
       # If that fails, last week's stay.
       - name: More places
         run: |

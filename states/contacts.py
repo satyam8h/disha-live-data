@@ -12,3 +12,4 @@ for s in sys.argv[1:]:
     db.execute(f"COPY (SELECT * EXCLUDE state FROM c WHERE state='{s}' ORDER BY id) TO 'states/{s}.contacts.csv.gz' (HEADER)")
     print(s, db.execute(f"SELECT count(*), count(phone), count(web), count(address) FROM c WHERE state='{s}'").fetchall())
 # all fourteen, 25 Dec 2026
+# all of India, 25 Dec 2026
