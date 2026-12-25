@@ -1,7 +1,7 @@
 """Every city, town, village and part of a town in India, with its district and state, for finding "SBI Ranchi" from far away.
 OpenStreetMap has few villages in Bihar or Uttar Pradesh. The Ministry of Rural Development's list of habitations (states/habitations.py) fills that.
 Usage: towns.py <settlements.geojsonseq> <borders.geojsonseq> <out.tsv.gz>. Columns: kind, name, other names, lat, lon, district, state, people, block."""
-import bisect, collections, gzip, json, math, os, sys
+import bisect, collections, glob, gzip, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../states')
 from fold import keys
 STEP = .005   # borders are followed in rows of about 500 m
@@ -24,13 +24,17 @@ rows = collections.defaultdict(list)
 for i, t in enumerate(towns): rows[math.floor(t[2] / STEP)].append((t[3], i))
 for r in rows.values(): r.sort()
 count = collections.Counter()
-for f in lines(sys.argv[2]):
-    t = f['properties']; level = t.get('admin_level'); g = f['geometry']
-    if g['type'] != 'MultiPolygon' or level not in ('4', '5'): continue
-    if level == '4' and not t.get('ISO3166-2', 'IN-').startswith('IN-'): continue
-    name = (t.get('name:en') or t.get('name') or '').replace(' District', '').replace(' district', '').strip(); at = 5 if level == '4' else 4; count[level] += 1
+def borders():
+    for f in lines(sys.argv[2]):
+        t = f['properties']; level = t.get('admin_level'); g = f['geometry']
+        if g['type'] != 'MultiPolygon' or level not in ('4', '5') or (level == '4' and not t.get('ISO3166-2', 'IN-').startswith('IN-')): continue
+        count[level] += 1; yield (t.get('name:en') or t.get('name') or '').replace(' District', '').replace(' district', '').strip(), 5 if level == '4' else 4, g['coordinates']
+    # a state whose border is not whole in that file (Arunachal Pradesh): our own outline, for what has no state yet
+    for f in sorted(glob.glob(HERE + '/../states/*.outline.txt')):
+        g = json.load(open(f)); yield f.split('/')[-1].split('.')[0].replace('_', ' ').title().replace(' And ', ' and '), 0, [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+for name, at, polys in borders():
     cross = collections.defaultdict(list)
-    for poly in g['coordinates']:
+    for poly in polys:
         for ring in poly:
             for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
                 if y1 > y2: x1, y1, x2, y2 = x2, y2, x1, y1
@@ -39,7 +43,9 @@ for f in lines(sys.argv[2]):
     for k, xs in cross.items():
         xs.sort()
         for a, b in zip(xs[::2], xs[1::2]):
-            for x, i in rows[k][bisect.bisect_left(rows[k], (a, -1)):bisect.bisect_right(rows[k], (b, len(towns)))]: towns[i][at] = name
+            for x, i in rows[k][bisect.bisect_left(rows[k], (a, -1)):bisect.bisect_right(rows[k], (b, len(towns)))]:
+                if at: towns[i][at] = name
+                elif not towns[i][5]: towns[i][5] = name; count['by our outline: ' + name] += 1
 kept = [t for t in towns if t[5]]
 # one that is in both lists, or twice in one, is there once: the same name within 3 km
 far = lambda a, b: math.hypot(a[2] - b[2], (a[3] - b[3]) * math.cos(math.radians(a[2]))) * 111.2
