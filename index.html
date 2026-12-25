@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disha Live camera catalogue</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:20px;color:#1d1d1f}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f4f4f2}small{color:#666}.big{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.big div{background:#f4f4f2;border-radius:10px;padding:10px 14px}.big b{display:block;font-size:22px}
+</style></head><body>
+<h1>Disha Live camera catalogue</h1>
+<p>Public cameras that their owners publish for everyone to see (road agencies, official streams), listed for the
+<a href="https://satyam8h.github.io/disha-maps/">Disha</a> map. Disha shows each camera from its owner's own server; nothing is copied,
+relayed or recorded here. This list is rebuilt every 3 hours. Built 2026-12-25T05:17:43.331Z.</p>
+<div class="big">
+<div><b>7458</b>cameras</div>
+<div><b>1314</b>live video seen working</div>
+<div><b>825</b>video clips seen working</div>
+<div><b>5019</b>photos seen working</div>
+<div><b>273</b>not checked yet</div>
+<div><b>6</b>not working or old</div>
+<div><b>7</b>countries</div>
+</div>
+<table><thead><tr><th>Source</th><th>Status</th><th>Cameras</th><th>Live</th><th>Clips and photos</th><th>Not checked</th><th>Not working</th><th>Licence</th></tr></thead>
+<tbody>
+<tr><td>Fintraffic road weather cameras</td><td>ok</td><td>811</td><td>0</td><td>810</td><td>0</td><td>1</td><td><small>CC BY 4.0</small></td></tr>
+<tr><td>TfL JamCams</td><td>ok</td><td>825</td><td>0</td><td>825</td><td>0</td><td>0</td><td><small>TfL open data licence (based on the Open Government Licence v2.0)</small></td></tr>
+<tr><td>Caltrans traffic cameras</td><td>ok</td><td>3452</td><td>1310</td><td>2137</td><td>0</td><td>5</td><td><small>Public data published by Caltrans for third-party use</small></td></tr>
+<tr><td>Hong Kong traffic snapshots</td><td>ok</td><td>1015</td><td>0</td><td>1015</td><td>0</td><td>0</td><td><small>DATA.GOV.HK terms and conditions</small></td></tr>
+<tr><td>DriveBC highway cameras</td><td>ok</td><td>1057</td><td>0</td><td>1057</td><td>0</td><td>0</td><td><small>Open Government Licence – British Columbia</small></td></tr>
+<tr><td>Live Traffic NSW cameras</td><td>ok</td><td>252</td><td>0</td><td>0</td><td>252</td><td>0</td><td><small>Creative Commons Attribution</small></td></tr>
+<tr><td>Ontario 511 cameras</td><td>needs key<br><small>needs a free developer key from 511on.ca (secret ON511_KEY)</small></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><small>Open Government Licence – Ontario</small></td></tr>
+<tr><td>Official live streams on YouTube</td><td>ok</td><td>25</td><td>4</td><td>0</td><td>21</td><td>0</td><td><small>Shown in YouTube’s own player under YouTube’s terms</small></td></tr>
+<tr><td>AQI.in live cameras</td><td>ok</td><td>21</td><td>0</td><td>0</td><td>0</td><td>0</td><td><small>Link only: the feeds belong to AQI.in and are watched on its website</small></td></tr>
+</tbody></table>
+<p><small>"Seen working" means a check from the build server in the last 48 hours. Checks are spread over builds, so most cameras are checked within a day or two. A photo or a clip is never counted as live video.</small></p>
+<h2>Left out on purpose</h2><ul><li><b>Directories of unsecured or exposed cameras (Insecam and similar), and scanning tools</b>: Cameras whose owners never meant them to be public. Never used.</li>
+<li><b>Licence-plate reader and surveillance-camera maps</b>: Built for tracking people and vehicles. Never used.</li>
+<li><b>Police or crime-prevention CCTV lists</b>: Not published for public viewing.</li>
+<li><b>Windy webcams (free plan)</b>: Its terms forbid storing and republishing its list, image links expire after minutes, and the key may not be put in an app. Needs a small server first; later phase.</li>
+<li><b>Relaying or re-hosting any provider’s video</b>: Video always loads from the provider itself; Disha never copies or records it.</li>
+<li><b>NYC DOT cameras</b>: No clear permission for use in other apps.</li>
+<li><b>Lithuania road cameras</b>: No clear permission for use in other apps.</li>
+<li><b>Singapore traffic images</b>: Free to use, but every picture gets a new address, so a list built every 3 hours would show old photos. Needs work in the app first.</li>
+<li><b>New Zealand (NZTA) cameras</b>: Its terms ask each publisher to register, and limit commercial use.</li>
+<li><b>Commercial webcam sites without an API</b>: No permission to embed or list them.</li></ul>
+<p>Data files: <a href="v1/index.json">v1/index.json</a> · <a href="v1/report.json">v1/report.json</a> · <a href="v1/sources.json">v1/sources.json</a> ·
+code: <a href="https://github.com/satyam8h/disha-live-data">github.com/satyam8h/disha-live-data</a>.
+To report a camera that should not be here, <a href="https://github.com/satyam8h/disha-live-data/issues/new">open an issue</a>.</p>
+</body></html>
