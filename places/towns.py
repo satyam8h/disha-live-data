@@ -12,8 +12,11 @@ def lines(f):
 towns = []
 for f in lines(sys.argv[1]):
     t = f['properties']; g = f['geometry']
-    if g['type'] != 'Point': continue
-    names = list(dict.fromkeys(x.strip() for k in NAMES for x in t.get(k, '').split(';') if x.strip() and '\t' not in x))
+    if 'place' not in t: continue
+    if g['type'] == 'MultiPolygon':   # Bhubaneswar, for one, is only there as an area
+        ring = max((p[0] for p in g['coordinates']), key=len); g = {'coordinates': [(min(x) + max(x)) / 2 for x in zip(*ring)]}
+    elif g['type'] != 'Point': continue
+    names = list(dict.fromkeys(' '.join(x.split()) for k in NAMES for x in t.get(k, '').split(';') if x.strip()))
     if names: towns.append([t['place'], names, g['coordinates'][1], g['coordinates'][0], '', '', ''.join(c for c in t.get('population', '') if c.isdigit())[:9], ''])
 for l in gzip.open(HERE + '/../states/habitations.tsv.gz', 'rt', encoding='utf-8'):
     n, b, la, lo, p = l.rstrip('\n').split('\t'); towns.append(['habitation', [n], float(la), float(lo), '', '', p, b])
@@ -42,11 +45,11 @@ kept = [t for t in towns if t[5]]
 far = lambda a, b: math.hypot(a[2] - b[2], (a[3] - b[3]) * math.cos(math.radians(a[2]))) * 111.2
 cells = collections.defaultdict(list); one = []; apart = collections.Counter(); order = {k: i for i, k in enumerate(('city', 'town', 'municipality', 'suburb', 'village', 'quarter', 'neighbourhood', 'hamlet', 'locality', 'habitation'))}
 for t in sorted(kept, key=lambda t: (order.get(t[0], 9), -int(t[6] or 0))):
-    K = {k for n in t[1] for k in [' '.join(keys(n))] if k}; x, y = math.floor(t[2] / .05), math.floor(t[3] / .05)
+    K = {k for n in t[1] for k in [' '.join(keys(n))] if k}; x, y = math.floor(t[2] / .1), math.floor(t[3] / .1)
     twins = [(far(t, o), o) for i in range(-1, 2) for j in range(-1, 2) for k in K for o in cells[x + i, y + j, k]]
     d, o = min(twins, key=lambda a: a[0], default=(99, None))
     if t[0] == 'habitation' and o and o[0] != 'habitation': apart['under 1 km' if d < 1 else '1 to 2 km' if d < 2 else '2 to 3 km' if d < 3 else '3 to 6 km'] += 1
-    if d < 3:
+    if d < (12 if o and 'city' in (o[0], t[0]) else 6 if o and 'town' in (o[0], t[0]) and t[0] != 'habitation' else 3):
         o[1] += [n for n in t[1] if n not in o[1]] if t[0] != 'habitation' else []
         o[6] = o[6] or t[6]; o[7] = o[7] or t[7]; continue
     one.append(t)

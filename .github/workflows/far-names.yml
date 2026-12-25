@@ -1,5 +1,5 @@
 name: Towns and villages once, for the test branch
-on: {push: {branches: [far-names], paths: ['places/towns.*', '.github/workflows/far-names.yml']}}
+on: {push: {branches: [far-names], paths: ['places/towns.*', 'states/fold.py', '.github/workflows/far-names.yml']}}
 permissions: {contents: write}
 jobs:
   towns:
