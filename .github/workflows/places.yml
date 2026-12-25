@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -37,6 +37,7 @@ jobs:
         env:
           KINDS: app/js/kinds.js
           PREVIOUS: https://satyam8h.github.io/disha-live-data/places/v1/index.json
+          TOWNS: ${{ github.workspace }}/towns.tsv.gz
         run: places/make.sh out/v1
       - name: Check with the app's own search
         env:
@@ -52,6 +53,16 @@ jobs:
             rm -rf out/more last
             git clone --quiet --depth 1 --branch places "https://github.com/${GITHUB_REPOSITORY}.git" last
             if [ -d last/more ]; then cp -r last/more out/more; fi
+          fi
+      # The dictionary for finding a name from far away. If that fails, last week's stays: it leads to almost all places still.
+      - name: Names
+        run: |
+          export BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          if [ ! -s towns.tsv.gz ] || ! python3 -u states/names.py out/more/v2 towns.tsv.gz; then
+            echo "::warning::names: keeping the last ones"
+            rm -rf out/more/v2/names last
+            git clone --quiet --depth 1 --branch places "https://github.com/${GITHUB_REPOSITORY}.git" last
+            if [ -d last/more/v2/names ]; then cp -r last/more/v2/names out/more/v2/names; fi
           fi
       # Phones that still have the app of before 25 Dec 2026 read the unpacked files. They stay, as they were, for some days.
       - name: The files for older app versions
