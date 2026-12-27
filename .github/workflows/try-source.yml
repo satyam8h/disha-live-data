@@ -1,0 +1,29 @@
+name: Try the servers of the map (test branch only)
+on: {push: {branches: [osm-source]}}
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {from: [geofabrik, france, broken]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: satyam8h/disha-maps, path: app}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: The first server is down
+        if: matrix.from == 'broken'
+        run: echo "127.0.0.1 download.geofabrik.de" | sudo tee -a /etc/hosts
+      - name: Build
+        env: {KINDS: app/js/kinds.js, PREVIOUS: "https://satyam8h.github.io/disha-live-data/places/v1/index.json", TOWNS: "${{ github.workspace }}/towns.tsv.gz"}
+        run: |
+          if [ ${{ matrix.from }} != broken ]; then export SOURCES=${{ matrix.from }}; fi
+          places/make.sh out/v1
+      - env: {APP: app}
+        run: node places/check.mjs out/v1 out/v1/check.json
+      - run: python3 states/tiles.py out/more/v2 out/v1
+      - run: python3 -u states/names.py out/more/v2 towns.tsv.gz
+      - uses: actions/upload-artifact@v4
+        if: matrix.from != 'broken'
+        with: {name: "${{ matrix.from }}", path: "out/v1"}
