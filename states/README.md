@@ -56,3 +56,16 @@ What was read from Overture (`<state>.overture.csv.gz`, needed by `build.py`) is
 
 - Punjabi, Odia and Assamese names are compared with English ones. Urdu, Manipuri and Santali letters are not read yet.
 - Military bases, camps and stations are left out, because maps of them are restricted. Schools, hospitals and banks with such a name stay.
+
+## Names from far away
+
+`names.py` makes `names/` beside the files of places: a dictionary of all their names, and of 11.8 lakh cities, towns, villages and
+hamlets, cut into files of about 35 kB. The app reads one to three of them to find "SBI Ranchi" or a village from anywhere in India.
+`fold.py` is the rule that makes "Choudhary Vidhyalaya" and "चौधरी विद्यालय" alike; the app has the same rule in js/fold.js.
+
+- Towns and villages: OpenStreetMap, and the habitations of the Ministry of Rural Development (PMGSY Rural Connectivity Datasets, 2022,
+  Government Open Data License - India, from github.com/datameet/pmgsy-geosadak). `habitations.tsv.gz` was made once, by `habitations.py`.
+- Of 1,63,634 habitations with an OpenStreetMap settlement of the same name within about 6 km, 92% are within 1 km of it.
+- Tried with 400 random places outside the search's own neighbourhood, typed as "name town": the place itself was in the list for 315,
+  another branch of it in that town for 39. Of 300 random villages typed with their district, 285 were found.
+- Weak: chains with hundreds of branches, and towns whose name many places share.
