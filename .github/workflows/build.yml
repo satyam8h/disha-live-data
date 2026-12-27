@@ -118,6 +118,12 @@ jobs:
           test -s /tmp/places/v1/index.json
           rm -rf /tmp/places/.git && cp -r /tmp/places _site/places
 
+      # What people who use the app agree on about places ("Is this place here?"). See answers/judge.mjs.
+      - name: Add what people say about places
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node answers/run.mjs https://disha-answers.sellerscalpel.workers.dev _site/answers.json
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,0 +1,1 @@
+# Places that people's answers do not change, one id on a line: for a place that somebody is trying to push off the map.
