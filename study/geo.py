@@ -1,3 +1,4 @@
+import urllib.request as _u; _o = _u.build_opener(); _o.addheaders = [('User-Agent', 'DishaMaps-study/1.0 (https://github.com/satyam8h/disha-maps)')]; _u.install_opener(_o)
 import gzip, re, urllib.request, json, collections
 u = 'https://dumps.wikimedia.org/commonswiki/latest/commonswiki-latest-geo_tags.sql.gz'
 urllib.request.urlretrieve(u, 'g.gz'); n = 0; o = gzip.open('out/commons.csv.gz', 'wt'); first = 1

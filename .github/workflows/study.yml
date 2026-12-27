@@ -4,10 +4,11 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: {fail-fast: false, matrix: {what: [overture, atp, wikidata, voyage, geo, small, sites]}}
+    strategy: {fail-fast: false, matrix: {what: [overture, atp, voyage, geo, small]}}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q duckdb && mkdir out && python3 -u study/${{ matrix.what }}.py | tee out/${{ matrix.what }}.txt
+      - shell: bash
+        run: pip install -q duckdb && mkdir out && python3 -u study/${{ matrix.what }}.py | tee out/${{ matrix.what }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "${{ matrix.what }}", path: out}

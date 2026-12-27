@@ -1,3 +1,4 @@
+import urllib.request as _u; _o = _u.build_opener(); _o.addheaders = [('User-Agent', 'DishaMaps-study/1.0 (https://github.com/satyam8h/disha-maps)')]; _u.install_opener(_o)
 import json, urllib.request, zipfile, collections, gzip, re
 h = json.load(urllib.request.urlopen('https://data.alltheplaces.xyz/runs/latest.json')); print(h)
 urllib.request.urlretrieve(h['output_url'], 'atp.zip'); z = zipfile.ZipFile('atp.zip'); n = collections.Counter(); per = collections.defaultdict(collections.Counter)

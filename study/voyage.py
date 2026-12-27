@@ -1,3 +1,4 @@
+import urllib.request as _u; _o = _u.build_opener(); _o.addheaders = [('User-Agent', 'DishaMaps-study/1.0 (https://github.com/satyam8h/disha-maps)')]; _u.install_opener(_o)
 import urllib.request, bz2, re, collections, json
 urllib.request.urlretrieve('https://dumps.wikimedia.org/enwikivoyage/latest/enwikivoyage-latest-pages-articles.xml.bz2', 'v.bz2')
 t = bz2.open('v.bz2', 'rt', encoding='utf-8').read(); print(len(t)); out = []
