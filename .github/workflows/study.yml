@@ -1,0 +1,13 @@
+name: Study of open photos, hours and reviews (test branch only)
+on: {push: {branches: [cards-study], paths: ['study/**', '.github/workflows/study.yml']}}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {what: [overture, atp, wikidata, voyage, geo, small, sites]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q duckdb && mkdir out && python3 -u study/${{ matrix.what }}.py | tee out/${{ matrix.what }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.what }}", path: out}
