@@ -62,6 +62,13 @@ for f in sorted(glob.glob(HERE + '/*.members.csv.gz')):
         if i[0] == 'g': i = f"g{CODE[st]}{i[1:]}"
         P.append([i, round(float(r['lat']), 5), round(float(r['lon']), 5), {**tags, **extra}, {'exact': 0, 'survey': 1, 'approximate': 2}[r['spot']], ('o' if 'overture' in r['sources'] else '') + ('g' if 'gov' in r['sources'] else ''), cat, r['kind']]); count[r['kind']] += 1
 assert len({p[0] for p in P}) == len(P)
+# Opening hours from the companies' own branch lists and photos of Wikimedia Commons (README.md says how they were chosen), by place id. They count only while the place has the same name.
+more = collections.defaultdict(dict); CARD = ('opening_hours', 'hours:by', 'photo')
+for r in csv.DictReader(gzip.open(HERE + '/hours.csv.gz', 'rt')): more[r['id']].update({'name': r['name'], 'opening_hours': r['hours'], 'hours:by': r['brand']})
+for r in csv.DictReader(gzip.open(HERE + '/photos.csv.gz', 'rt')): more[r['id']].update({'name': r['name'], 'photo': '|'.join((r['file'], r['author'], r['licence']))})
+def card(i, tags):
+    m = more.get(i, {}); return {k: m[k] for k in CARD if k in m and not (k != 'photo' and tags.get('opening_hours'))} if m.get('name') == tags.get('name') else {}
+for p in P: p[3].update(card(p[0], p[3]))
 
 # Does an approximate place lie where its own address says? Where roads and areas are is learned from the addresses themselves: a name
 # that 8 or more places within about 40 km share, and most of them within 1 km of its middle. Towns are too large to tell anything.
@@ -91,15 +98,16 @@ print('address against spot:', dict(tested), '| names learned', len(middle), '| 
 P = [p for p in P if p[0] not in off]
 
 # ---------- places that OpenStreetMap has by now
-where_osm = {}
+where_osm, cards = {}, {}
 if len(sys.argv) > 2:
     OSM = {'atm': 'atm', 'banks': 'bank', 'cafes': 'food', 'cinema': 'cinema', 'fuel': 'fuel', 'grocery': 'grocery', 'gyms': 'gym', 'hospital': 'hospital', 'hotels': 'hotel', 'parks': 'park', 'pharmacy': 'medicine shop', 'restaurants': 'food', 'shopping': 'shop', 'sights': 'sight', 'worship': 'temple',
       'schools': 'school', 'offices': 'government office', 'post': 'post office', 'labs': 'lab', 'gas': 'gas agency', 'electronics': 'mobile and electronics', 'clothes': 'clothes and shoes', 'hardware': 'hardware and building', 'garages': 'vehicles', 'salons': 'salon', 'halls': 'hall'}
     CELL = .015; near = collections.defaultdict(list); have = {(math.floor(p[1] / .1), math.floor(p[2] / .1)) for p in P}; n = 0
     for f in glob.glob(sys.argv[2] + '/*/*.json'):
-        c = f.split('/')[-2]
-        if c not in OSM: continue
-        for i, la, lo, t in json.load(open(f))['p']:
+        c = f.split('/')[-2]; d = json.load(open(f))
+        for i, la, lo, t in d.get('p', ()) if isinstance(d, dict) else ():
+            if i in more and (x := card(i, t)): cards[i] = (x, c, la, lo)
+            if c not in OSM: continue
             name = t.get('name:en') or t.get('name')
             if name and (math.floor(la / .1), math.floor(lo / .1)) in have:
                 w = [tuple(x) for x in {tuple(words(v)) for v in (t.get('name'), t.get('name:en'), t.get('name:hi')) if v} if x]; near[math.floor(la / CELL), math.floor(lo / CELL)].append((i, la, lo, w, OSM[c], c)); n += 1
@@ -117,10 +125,11 @@ if len(sys.argv) > 2:
     assert len(twin) < len(P) * .5, f'{len(twin)} of {len(P)} are the same as in OpenStreetMap'
     for p in P:
         if p[0] in twin:
-            _, i, c, la, lo = twin[p[0]]; extra = {q: p[3][q] for q in ('phone', 'website', 'addr:full') if q in p[3]}
+            _, i, c, la, lo = twin[p[0]]; extra = {q: p[3][q] for q in ('phone', 'website', 'addr:full', *CARD) if q in p[3]}
             if extra: M[i] = ({**extra, **M.get(i, ({}, c))[0]}, c); where_osm[i] = (la, lo)
     print('OpenStreetMap now has', len(twin), 'of them, by kind', collections.Counter(p[7] for p in P if p[0] in twin).most_common(12))
     P = [p for p in P if p[0] not in twin]
+    for i, (x, c, la, lo) in cards.items(): M[i] = ({**M.get(i, ({}, c))[0], **x}, M.get(i, ({}, c))[1] or c); where_osm[i] = (la, lo)
 assert len(P) > 1500000, f'only {len(P)} places left'
 
 def key(level, lat, lon): s = BASE / 2 ** level; return f'{level}_{math.floor((lon + 180) / s)}_{math.floor((lat + 90) / s)}'
@@ -156,5 +165,5 @@ for p in P: cover(p[1], p[2])
 json.dump({'v': 2, 'built': os.environ.get('BUILT', ''), 'places': len(P), 'counts': {c: len(v) for c, v in cats.items()}, 'grid': {'base': BASE, 'levels': LEVELS}, 'all': {'base': BASE, 'levels': ALL_LEVELS}, 'cover': {**COVER, 'cols': cols, 'rows': rows, 'bits': base64.b64encode(bits).decode()},
   'credit': 'Overture Maps Foundation; PMGSY rural facilities, Government of India', 'leaves': leaves}, open(OUT + '/index.json', 'w'), separators=(',', ':'))
 s = [x for x in sizes if x[2] == 'all']; print('places', len(P), 'files', len(sizes), 'MB', round(sum(x[0] for x in sizes) / 1e6), 'packed MB', round(sum(x[1] for x in sizes) / 1e6), 'index kB', os.path.getsize(OUT + '/index.json') // 1000, '| all: files', len(s), 'biggest', max(s), 'median packed kB', sorted(x[1] for x in s)[len(s) // 2] / 1000, '| OSM places given contacts', len(M), '| biggest category files', sorted(sizes)[-3:])
-print(count.most_common(12), {c: len(v) for c, v in cats.items()}); print(sum(p[4] == 0 for p in P), sum(p[4] == 1 for p in P), sum(p[4] == 2 for p in P), 'phone', sum('phone' in p[3] for p in P), 'web', sum('website' in p[3] for p in P), 'address', sum('addr:full' in p[3] for p in P))
+print('on cards:', {q: (sum(q in p[3] for p in P), sum(q in x for x, _ in M.values())) for q in CARD}); print(count.most_common(12), {c: len(v) for c, v in cats.items()}); print(sum(p[4] == 0 for p in P), sum(p[4] == 1 for p in P), sum(p[4] == 2 for p in P), 'phone', sum('phone' in p[3] for p in P), 'web', sum('website' in p[3] for p in P), 'address', sum('addr:full' in p[3] for p in P))
 for p in P[5000::60000]: print(p)

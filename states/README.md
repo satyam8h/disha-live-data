@@ -69,3 +69,11 @@ hamlets, cut into files of about 35 kB. The app reads one to three of them to fi
 - Tried with 400 random places outside the search's own neighbourhood, typed as "name town": the place itself was in the list for 315,
   another branch of it in that town for 39. Of 300 random villages typed with their district, 285 were found.
 - Weak: chains with hundreds of branches, and towns whose name many places share.
+
+## Opening hours and photos on the cards
+
+`hours.csv.gz` (place id, name, company, hours) comes from the companies' own branch pages as [All the Places](https://www.alltheplaces.xyz/) collects them (CC0), run of 12 December 2026. A branch was joined to a place of the same company close by. Left out: "24/7" on bank branches (that is the ATM), branch hours on ATMs, places with two different answers, places that already have hours. Indian banks do not list that they close on the second and fourth Saturday of the month; `Sa[2,4] off` was added to those that open on Saturdays.
+
+`photos.csv.gz` (place id, name, file, author, licence) names photos of [Wikimedia Commons](https://commons.wikimedia.org/). They were found in three ways: the place's own Wikidata item in OpenStreetMap; a Wikidata item with the same name within 700 m; a photo taken within 200 m whose title names the place. Only JPEG photos under CC BY, CC BY-SA, CC0, FAL, GODL-India or in the public domain, never marked as showing a person. The app shows the author and the licence on the photo and links to the original. Of 189 photos from the second and third way that were looked at, about 4 did not show the place.
+
+`tiles.py` puts both into the place files, and only while a place still has the same name. The lists are made by hand and need a refresh about once a month.
