@@ -1,7 +1,7 @@
 import json, urllib.request, urllib.parse, time, re, html, random, os
 from concurrent.futures import ThreadPoolExecutor
 UA = {'User-Agent': 'DishaMaps-study/1.0 (https://github.com/satyam8h/disha-maps)'}
-F = json.load(open('study/files.json')); out = {}; bad = 0
+F = json.load(open('study/look.json')); out = {}; bad = 0
 clean = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
 for k in range(0, len(F), 50):
     q = {'action': 'query', 'format': 'json', 'formatversion': 2, 'titles': '|'.join('File:' + f for f in F[k:k + 50]), 'prop': 'imageinfo', 'iiprop': 'size|mime|extmetadata|url', 'iiurlwidth': 250, 'iiextmetadatafilter': 'Artist|LicenseShortName|Restrictions|Credit|Attribution', 'maxlag': 5}
