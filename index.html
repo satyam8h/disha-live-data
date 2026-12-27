@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disha places data</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:34rem;margin:2rem auto;padding:0 1rem;color-scheme:light dark}td{padding:.15rem 1.5rem .15rem 0}td+td{text-align:right}</style>
+<h1>Places in India for Disha</h1>
+<p>Built every week from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> (ODbL). <a href="https://github.com/satyam8h/disha-live-data/tree/main/places">How it works</a></p>
+<p id="when">Loading…</p><table id="t"></table>
+<script>
+fetch('v1/index.json').then((r) => r.json()).then((d) => {
+  document.getElementById('when').textContent = `${d.places.toLocaleString('en-IN')} places. Map data from ${d.osm.slice(0, 10)}.`;
+  for (const [k, n] of Object.entries(d.counts)) { const r = document.getElementById('t').insertRow(); r.insertCell().textContent = k; r.insertCell().textContent = n.toLocaleString('en-IN'); }
+}).catch(() => { document.getElementById('when').textContent = 'Could not load the numbers.'; });
+</script></html>
