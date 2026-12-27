@@ -4,7 +4,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: {fail-fast: false, matrix: {what: [overture, atp, voyage, geo, small]}}
+    strategy: {fail-fast: false, matrix: {what: [geo]}}
     steps:
       - uses: actions/checkout@v4
       - shell: bash

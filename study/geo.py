@@ -6,9 +6,9 @@ for l in gzip.open('g.gz', 'rt', errors='replace'):
     if not l.startswith('INSERT'): 
         if first and ('`gt_' in l): print(l.strip())
         continue
-    first = 0
     for r in re.findall(r"\((\d+),(\d+),'([^']*)',(\d),([-\d.]+|NULL),([-\d.]+|NULL),", l):
         try: la, lo = float(r[4]), float(r[5])
         except ValueError: continue
-        if 6 < la < 37.6 and 68 < lo < 97.6: n += 1; print(r[1], r[3], la, lo, sep=',', file=o)
+        if r[2] == 'earth' and 6 < la < 37.6 and 68 < lo < 97.6: n += 1; print(r[1], r[3], la, lo, sep=',', file=o)
+    if first < 3: first += 1; print(l[:400])
 print('Commons files with a position in the box around India', n)
