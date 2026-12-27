@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T04:15:03.370Z",
-  "build": "202612270415",
+  "generated": "2026-12-27T06:40:10.227Z",
+  "build": "202612270640",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -27,14 +27,14 @@
       "page": 21
     },
     "verified": {
-      "live": 1343,
-      "liveAlsoPlayableWithHlsJs": 1339,
-      "liveWithWorkingPhoto": 1337,
+      "live": 1347,
+      "liveAlsoPlayableWithHlsJs": 1343,
+      "liveWithWorkingPhoto": 1341,
       "clip": 831,
-      "photo": 4985
+      "photo": 4980
     },
     "externalOnly": 21,
-    "stale": 9,
+    "stale": 10,
     "failing": 2,
     "untested": 273,
     "providerOff": 261,
@@ -64,15 +64,15 @@
       "published": 811,
       "skipped": 0,
       "invalid": 0,
-      "ms": 935,
+      "ms": 525,
       "entries": 811,
       "views": 2270,
       "kinds": {
         "photo": 811
       },
       "classes": {
-        "photo": 803,
-        "stale": 8
+        "photo": 802,
+        "stale": 9
       },
       "licence": "CC BY 4.0",
       "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
@@ -85,7 +85,7 @@
       "published": 831,
       "skipped": 58,
       "invalid": 0,
-      "ms": 441,
+      "ms": 516,
       "entries": 831,
       "views": 831,
       "kinds": {
@@ -105,7 +105,7 @@
       "published": 3452,
       "skipped": 187,
       "invalid": 0,
-      "ms": 4796,
+      "ms": 1532,
       "entries": 3452,
       "views": 3452,
       "kinds": {
@@ -113,8 +113,8 @@
         "live": 2198
       },
       "classes": {
-        "photo": 2110,
-        "live": 1339,
+        "photo": 2106,
+        "live": 1343,
         "failing": 2,
         "stale": 1
       },
@@ -129,7 +129,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 468,
+      "ms": 51,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -149,7 +149,7 @@
       "published": 1057,
       "skipped": 15,
       "invalid": 0,
-      "ms": 617,
+      "ms": 414,
       "entries": 1057,
       "views": 1057,
       "kinds": {
@@ -169,7 +169,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 783,
+      "ms": 512,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -206,7 +206,7 @@
       "published": 25,
       "skipped": 0,
       "invalid": 0,
-      "ms": 130,
+      "ms": 146,
       "entries": 25,
       "views": 25,
       "kinds": {
@@ -227,7 +227,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 1,
+      "ms": 0,
       "entries": 21,
       "views": 0,
       "kinds": {
