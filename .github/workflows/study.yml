@@ -1,5 +1,5 @@
 name: Study of open photos, hours and reviews (test branch only)
-on: {push: {branches: [cards-study], paths: ['study/**', '.github/workflows/study.yml']}}
+on: workflow_dispatch
 jobs:
   look:
     runs-on: ubuntu-latest
