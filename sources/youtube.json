@@ -404,6 +404,22 @@
       "evidence": "The channel's own fixed camera: frames of different days show the same yard and road. Streams of one to two and a half hours on most days; the latest was on 22 December 2026 (checked 24 Dec 2026). The titles name only Malda and Gour, so it is pinned in the Gour area, not at the house.",
       "hours": "one or two hours, most days",
       "tz": "Asia/Kolkata"
+    },
+    {
+      "id": "yt:meghraj-gayatri-mandir-road",
+      "name": "Gayatri Mandir Road, Meghraj",
+      "about": "Town road with passing vehicles, from a private yard's own camera. Pinned at the town, not at the camera",
+      "region": "Meghraj, Aravalli, Gujarat",
+      "cc": "IN",
+      "cat": "road",
+      "lat": 23.4974,
+      "lon": 73.5131,
+      "channel": "UC3JEEePSt--FBoG3fI4LV_w",
+      "channelName": "Yakin Trivedi Official",
+      "official": "https://www.youtube.com/@yakintrivediofficial2310/streams",
+      "evidence": "One fixed camera over a yard and the road beside it, streamed on most days since early December 2026 under the same title, which names the road, the town and the district. Streams of a few minutes to about 12 hours; the latest was on 31 December 2026 (checked 1 Jan 2027). The channel does not say whose camera it is. The exact spot is not published and it is private property, so the pin is the town's.",
+      "hours": "several hours, most days",
+      "tz": "Asia/Kolkata"
     }
   ]
 }
