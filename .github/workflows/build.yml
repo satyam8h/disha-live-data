@@ -124,6 +124,12 @@ jobs:
         timeout-minutes: 5
         run: node answers/run.mjs https://disha-answers.sellerscalpel.workers.dev _site/answers.json
 
+      # Places that people added in the app and the reviewer let through ("Add a missing place"). See added/run.mjs.
+      - name: Add the places that people added
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node added/run.mjs https://disha-places.sellerscalpel.workers.dev _site/added.json
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
