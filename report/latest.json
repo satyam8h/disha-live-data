@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T01:07:45.514Z",
-  "build": "202612310107",
+  "generated": "2027-01-01T01:17:47.709Z",
+  "build": "202701010117",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,29 +15,29 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7728,
-    "entries": 7439,
+    "providerRows": 7727,
+    "entries": 7442,
     "duplicatesRemoved": 3,
-    "uniqueCameras": 7436,
-    "views": 8870,
+    "uniqueCameras": 7439,
+    "views": 8873,
     "byKind": {
       "photo": 4381,
-      "clip": 807,
-      "live": 2227,
+      "clip": 811,
+      "live": 2226,
       "page": 21
     },
     "verified": {
-      "live": 1066,
-      "liveAlsoPlayableWithHlsJs": 1062,
-      "liveWithWorkingPhoto": 1060,
-      "clip": 807,
-      "photo": 5264
+      "live": 914,
+      "liveAlsoPlayableWithHlsJs": 910,
+      "liveWithWorkingPhoto": 909,
+      "clip": 811,
+      "photo": 5413
     },
     "externalOnly": 21,
-    "stale": 3,
-    "failing": 1,
+    "stale": 4,
+    "failing": 2,
     "untested": 274,
-    "providerOff": 289,
+    "providerOff": 285,
     "invalid": 0,
     "countries": [
       "AU",
@@ -64,15 +64,15 @@
       "published": 808,
       "skipped": 0,
       "invalid": 0,
-      "ms": 524,
+      "ms": 754,
       "entries": 808,
       "views": 2263,
       "kinds": {
         "photo": 808
       },
       "classes": {
-        "photo": 807,
-        "stale": 1
+        "photo": 805,
+        "stale": 3
       },
       "licence": "CC BY 4.0",
       "credit": "Source: Fintraffic / digitraffic.fi, licence CC 4.0 BY"
@@ -82,17 +82,17 @@
       "name": "TfL JamCams",
       "status": "ok",
       "rows": 889,
-      "published": 807,
-      "skipped": 82,
+      "published": 811,
+      "skipped": 78,
       "invalid": 0,
-      "ms": 592,
-      "entries": 807,
-      "views": 807,
+      "ms": 378,
+      "entries": 811,
+      "views": 811,
       "kinds": {
-        "clip": 807
+        "clip": 811
       },
       "classes": {
-        "clip": 807
+        "clip": 811
       },
       "licence": "TfL open data licence (based on the Open Government Licence v2.0)",
       "credit": "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016 and Geomni UK Map data © and database rights [2019]"
@@ -101,23 +101,23 @@
       "id": "caltrans",
       "name": "Caltrans traffic cameras",
       "status": "ok",
-      "rows": 3645,
-      "published": 3457,
+      "rows": 3644,
+      "published": 3456,
       "skipped": 185,
       "invalid": 0,
-      "ms": 9338,
-      "entries": 3457,
-      "views": 3457,
+      "ms": 5030,
+      "entries": 3456,
+      "views": 3456,
       "kinds": {
         "photo": 1255,
-        "live": 2202
+        "live": 2201
       },
       "classes": {
-        "photo": 2391,
-        "live": 1062,
+        "photo": 2542,
+        "live": 910,
+        "failing": 2,
         "untested": 1,
-        "stale": 2,
-        "failing": 1
+        "stale": 1
       },
       "licence": "Public data published by Caltrans for third-party use",
       "credit": "Camera: Caltrans (California Department of Transportation)"
@@ -130,7 +130,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 186,
+      "ms": 176,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -150,7 +150,7 @@
       "published": 1051,
       "skipped": 21,
       "invalid": 0,
-      "ms": 1147,
+      "ms": 299,
       "entries": 1051,
       "views": 1051,
       "kinds": {
@@ -170,7 +170,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 755,
+      "ms": 120,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -207,7 +207,7 @@
       "published": 25,
       "skipped": 0,
       "invalid": 0,
-      "ms": 116,
+      "ms": 160,
       "entries": 25,
       "views": 25,
       "kinds": {
@@ -228,7 +228,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 0,
+      "ms": 1,
       "entries": 21,
       "views": 0,
       "kinds": {
@@ -304,6 +304,16 @@
     ],
     "skipped": [
       {
+        "id": "tfl:JamCams_00001.03675",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.03758",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
         "id": "tfl:JamCams_00001.05825",
         "why": "provider: not available",
         "src": "tfl"
@@ -324,17 +334,7 @@
         "src": "tfl"
       },
       {
-        "id": "tfl:JamCams_00001.01401",
-        "why": "provider: not available",
-        "src": "tfl"
-      },
-      {
-        "id": "tfl:JamCams_00001.01606",
-        "why": "provider: not available",
-        "src": "tfl"
-      },
-      {
-        "id": "tfl:JamCams_00001.04530",
+        "id": "tfl:JamCams_00001.09078",
         "why": "provider: not available",
         "src": "tfl"
       },
@@ -374,22 +374,12 @@
         "src": "tfl"
       },
       {
-        "id": "tfl:JamCams_00001.04880",
+        "id": "tfl:JamCams_00001.03752",
         "why": "provider: not available",
         "src": "tfl"
       },
       {
-        "id": "tfl:JamCams_00001.01417",
-        "why": "provider: not available",
-        "src": "tfl"
-      },
-      {
-        "id": "tfl:JamCams_00001.02313",
-        "why": "provider: not available",
-        "src": "tfl"
-      },
-      {
-        "id": "tfl:JamCams_00001.02269",
+        "id": "tfl:JamCams_00001.07367",
         "why": "provider: not available",
         "src": "tfl"
       },
@@ -399,7 +389,17 @@
         "src": "tfl"
       },
       {
-        "id": "tfl:JamCams_00001.02258",
+        "id": "tfl:JamCams_00001.08009",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.04605",
+        "why": "provider: not available",
+        "src": "tfl"
+      },
+      {
+        "id": "tfl:JamCams_00001.09606",
         "why": "provider: not available",
         "src": "tfl"
       }
