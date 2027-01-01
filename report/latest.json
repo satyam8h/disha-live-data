@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T05:30:36.057Z",
-  "build": "202701010530",
+  "generated": "2027-01-01T05:40:39.499Z",
+  "build": "202701010540",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -27,11 +27,11 @@
       "page": 21
     },
     "verified": {
-      "live": 906,
-      "liveAlsoPlayableWithHlsJs": 902,
-      "liveWithWorkingPhoto": 901,
+      "live": 919,
+      "liveAlsoPlayableWithHlsJs": 915,
+      "liveWithWorkingPhoto": 914,
       "clip": 811,
-      "photo": 5422
+      "photo": 5409
     },
     "externalOnly": 21,
     "stale": 3,
@@ -64,7 +64,7 @@
       "published": 808,
       "skipped": 0,
       "invalid": 0,
-      "ms": 187,
+      "ms": 762,
       "entries": 808,
       "views": 2263,
       "kinds": {
@@ -85,7 +85,7 @@
       "published": 811,
       "skipped": 78,
       "invalid": 0,
-      "ms": 211,
+      "ms": 314,
       "entries": 811,
       "views": 811,
       "kinds": {
@@ -105,7 +105,7 @@
       "published": 3456,
       "skipped": 185,
       "invalid": 0,
-      "ms": 8121,
+      "ms": 6354,
       "entries": 3456,
       "views": 3456,
       "kinds": {
@@ -113,8 +113,8 @@
         "live": 2201
       },
       "classes": {
-        "photo": 2550,
-        "live": 902,
+        "photo": 2537,
+        "live": 915,
         "failing": 2,
         "untested": 1,
         "stale": 1
@@ -130,7 +130,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 65,
+      "ms": 244,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -150,7 +150,7 @@
       "published": 1051,
       "skipped": 21,
       "invalid": 0,
-      "ms": 1004,
+      "ms": 859,
       "entries": 1051,
       "views": 1051,
       "kinds": {
@@ -170,7 +170,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 117,
+      "ms": 717,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -207,7 +207,7 @@
       "published": 26,
       "skipped": 0,
       "invalid": 0,
-      "ms": 118,
+      "ms": 117,
       "entries": 26,
       "views": 26,
       "kinds": {
@@ -228,7 +228,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 0,
+      "ms": 1,
       "entries": 21,
       "views": 0,
       "kinds": {
