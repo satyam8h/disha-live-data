@@ -17,10 +17,12 @@ export function proper(d) {
     if (!(lat > 6 && lat < 37.6 && lon > 68 && lon < 97.6) || typeof tags?.name !== 'string' || !tags.name || !Object.values(tags).every((v) => typeof v === 'string' && v.length < 100)) return false;
     seen.add(id);
     return true;
-  }).map(([id, lat, lon, tags]) => [id, lat, lon, tags]) };
+  }).map(([id, lat, lon, tags]) => [id, lat, lon, tags]),
+  // opening hours that people gave for places that were on the map already
+  h: Object.fromEntries(Object.entries(d.h && typeof d.h === 'object' ? d.h : {}).filter(([id, v]) => /^([nwr]\d{1,14}|o[0-9a-f]{32}|g[a-z]{1,2}\d{1,8})$/.test(id) && typeof v === 'string' && /^(24\/7|[A-Za-z,-]{2,30} \d\d:\d\d-\d\d:\d\d)$/.test(v))) };
 }
 /** All gone at once is more likely a broken server than a decision. */
-export const strange = (now, before) => now.p.length === 0 && (before?.p?.length || 0) > 20;
+export const strange = (now, before) => (now.p.length === 0 && (before?.p?.length || 0) > 20) || (Object.keys(now.h || {}).length === 0 && Object.keys(before?.h || {}).length > 20);
 
 async function run(server, out) {
   const get = async (url) => { const r = await fetch(url, { signal: AbortSignal.timeout(30000) }); if (!r.ok) throw Object.assign(new Error(`${url} says ${r.status}`), { status: r.status }); return r.json(); };
@@ -29,9 +31,9 @@ async function run(server, out) {
   try { before = await get(`${LIVE}?${Date.now()}`); } catch (e) { if (e.status !== 404) console.log(`::warning::added places: ${e.message}`); }
   try {
     const now = proper(await get(`${server}/added`));
-    if (strange(now, before)) throw new Error(`all ${before.p.length} are gone. If that is right, delete this check for one run`);
+    if (strange(now, before)) throw new Error(`all of them are gone (${before.p.length} places, ${Object.keys(before.h || {}).length} hours). If that is right, delete this check for one run`);
     keep(now);
-    console.log(`added places: ${now.p.length}`);
+    console.log(`added places: ${now.p.length}, opening hours: ${Object.keys(now.h).length}`);
   } catch (e) {
     console.log(`::warning::added places: ${e.message}. Keeping the last file`);
     if (before) keep(before);
