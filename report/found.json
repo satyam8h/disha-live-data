@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T02:23:35.868Z",
+  "at": "2027-01-02T08:21:55.873Z",
   "found": [
     {
       "channel": "UCSmi9AQVgpfy-iP8omwd7vA",
@@ -46,8 +46,8 @@
       "started": "2026-08-11T00:19:07Z",
       "score": 5,
       "first": "2026-12-23T20:12:52.382Z",
-      "last": "2026-12-31T20:16:06.757Z",
-      "times": 10
+      "last": "2027-01-02T08:21:55.873Z",
+      "times": 11
     },
     {
       "channel": "UCr0o9kqCDU_a3JXQUsx38ww",
@@ -127,6 +127,22 @@
       "score": 5,
       "first": "2027-01-01T02:30:42.473Z",
       "last": "2027-01-01T02:30:42.473Z",
+      "times": 1
+    },
+    {
+      "channel": "UCwqusr8YDwM-3mEYTDeJHzw",
+      "name": "Republic World",
+      "title": "Republic TV 24X7 LIVE: Gurez Avalanche | US-Israel Joint Strikes Hit Iran | Trump | Eisenkot",
+      "video": "ZWclWn4PdRM",
+      "about": "Republic TV 24X7 LIVE: Gurez Avalanche | US-Israel Joint Strikes Hit Iran | Trump | Eisenkot Stay tuned to Republic TV’s 24x7 live coverage for the latest on two major developing stories. In Jammu and Kashmir’s remote Gurez valley near the ",
+      "live": true,
+      "ended": "",
+      "india": true,
+      "country": "IN",
+      "started": "2026-11-07T16:27:12Z",
+      "score": 4,
+      "first": "2027-01-02T08:21:55.873Z",
+      "last": "2027-01-02T08:21:55.873Z",
       "times": 1
     }
   ]
