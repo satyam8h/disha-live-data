@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T07:44:43.188Z",
-  "build": "202701020744",
+  "generated": "2027-01-02T10:11:24.466Z",
+  "build": "202701021011",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -16,28 +16,28 @@
   },
   "totals": {
     "providerRows": 13143,
-    "entries": 12613,
+    "entries": 12614,
     "duplicatesRemoved": 4,
-    "uniqueCameras": 12609,
-    "views": 14331,
+    "uniqueCameras": 12610,
+    "views": 14330,
     "byKind": {
       "photo": 8262,
       "clip": 823,
-      "live": 3503,
+      "live": 3504,
       "page": 21
     },
     "verified": {
-      "live": 1928,
-      "liveAlsoPlayableWithHlsJs": 1847,
-      "liveWithWorkingPhoto": 1341,
+      "live": 2216,
+      "liveAlsoPlayableWithHlsJs": 2135,
+      "liveWithWorkingPhoto": 1595,
       "clip": 823,
-      "photo": 6698
+      "photo": 7415
     },
     "externalOnly": 21,
-    "stale": 190,
-    "failing": 38,
-    "untested": 2911,
-    "providerOff": 488,
+    "stale": 316,
+    "failing": 64,
+    "untested": 1755,
+    "providerOff": 487,
     "invalid": 0,
     "countries": [
       "AU",
@@ -84,9 +84,9 @@
       "published": 807,
       "skipped": 0,
       "invalid": 0,
-      "ms": 490,
+      "ms": 348,
       "entries": 807,
-      "views": 2262,
+      "views": 2260,
       "kinds": {
         "photo": 807
       },
@@ -105,7 +105,7 @@
       "published": 823,
       "skipped": 66,
       "invalid": 0,
-      "ms": 284,
+      "ms": 209,
       "entries": 823,
       "views": 823,
       "kinds": {
@@ -125,7 +125,7 @@
       "published": 3456,
       "skipped": 185,
       "invalid": 0,
-      "ms": 8837,
+      "ms": 10614,
       "entries": 3456,
       "views": 3456,
       "kinds": {
@@ -133,8 +133,8 @@
         "live": 2201
       },
       "classes": {
-        "photo": 2483,
-        "live": 969,
+        "photo": 2438,
+        "live": 1014,
         "untested": 2,
         "stale": 1,
         "failing": 1
@@ -150,7 +150,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 211,
+      "ms": 145,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -170,7 +170,7 @@
       "published": 1051,
       "skipped": 21,
       "invalid": 0,
-      "ms": 780,
+      "ms": 1100,
       "entries": 1051,
       "views": 1051,
       "kinds": {
@@ -190,7 +190,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 52,
+      "ms": 62,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -210,7 +210,7 @@
       "published": 795,
       "skipped": 42,
       "invalid": 0,
-      "ms": 116,
+      "ms": 97,
       "entries": 795,
       "views": 1083,
       "kinds": {
@@ -218,11 +218,10 @@
         "photo": 120
       },
       "classes": {
-        "live": 386,
-        "photo": 82,
-        "untested": 295,
-        "failing": 29,
-        "stale": 3
+        "live": 606,
+        "photo": 131,
+        "failing": 53,
+        "stale": 5
       },
       "licence": "CC BY 4.0",
       "credit": "Camera: Iowa Department of Transportation, CC BY 4.0"
@@ -232,19 +231,18 @@
       "name": "Maryland CHART traffic cameras",
       "status": "ok",
       "rows": 554,
-      "published": 524,
-      "skipped": 30,
+      "published": 525,
+      "skipped": 29,
       "invalid": 0,
       "ms": 53,
-      "entries": 524,
-      "views": 524,
+      "entries": 525,
+      "views": 525,
       "kinds": {
-        "live": 524
+        "live": 525
       },
       "classes": {
-        "live": 492,
-        "untested": 24,
-        "failing": 8
+        "live": 515,
+        "failing": 10
       },
       "licence": "Maryland open data: free to distribute, with acknowledgement of the State of Maryland",
       "credit": "Camera: State of Maryland, MDOT State Highway Administration (CHART)"
@@ -257,15 +255,15 @@
       "published": 2381,
       "skipped": 0,
       "invalid": 0,
-      "ms": 1508,
+      "ms": 1762,
       "entries": 2381,
       "views": 2381,
       "kinds": {
         "photo": 2381
       },
       "classes": {
-        "photo": 481,
-        "untested": 1900
+        "photo": 972,
+        "untested": 1409
       },
       "licence": "Open Government Data License, version 1.0 (Taiwan)",
       "credit": "Source: Highway Bureau, MOTC, Taiwan, under the Open Government Data License, version 1.0"
@@ -278,16 +276,16 @@
       "published": 826,
       "skipped": 185,
       "invalid": 0,
-      "ms": 464,
+      "ms": 640,
       "entries": 826,
       "views": 826,
       "kinds": {
         "photo": 826
       },
       "classes": {
-        "photo": 318,
-        "stale": 182,
-        "untested": 326
+        "stale": 306,
+        "photo": 517,
+        "untested": 3
       },
       "licence": "Public domain",
       "credit": "Camera: City of Austin, Texas (data.austintexas.gov)"
@@ -300,15 +298,15 @@
       "published": 336,
       "skipped": 0,
       "invalid": 0,
-      "ms": 224,
+      "ms": 244,
       "entries": 336,
       "views": 336,
       "kinds": {
         "photo": 336
       },
       "classes": {
-        "photo": 245,
-        "untested": 90,
+        "photo": 268,
+        "untested": 67,
         "stale": 1
       },
       "licence": "Open Government Licence – Toronto",
@@ -322,7 +320,7 @@
       "published": 219,
       "skipped": 0,
       "invalid": 0,
-      "ms": 222,
+      "ms": 295,
       "entries": 219,
       "views": 219,
       "kinds": {
@@ -344,7 +342,7 @@
       "skipped": 0,
       "invalid": 0,
       "error": "needs a free developer key from 511on.ca (secret ON511_KEY)",
-      "ms": 0,
+      "ms": 1,
       "entries": 0,
       "views": 0,
       "kinds": {},
@@ -360,7 +358,7 @@
       "published": 103,
       "skipped": 0,
       "invalid": 0,
-      "ms": 235,
+      "ms": 294,
       "entries": 103,
       "views": 103,
       "kinds": {
@@ -381,7 +379,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 1,
+      "ms": 0,
       "entries": 21,
       "views": 0,
       "kinds": {
