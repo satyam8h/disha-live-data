@@ -1,0 +1,56 @@
+state|title|kind|lat|lon|reach|names
+bihar|de[ov] s(ur|un)|देव सूर्य|temple|24.6588|84.4369|1500|Deo Surya Mandir Deo/Deo Sun Temple/Surya Mandir Deo/Sun Temple/देव सूर्य मंदिर/सूर्य मंदिर
+bihar|gurpa hill|hill|24.5469|85.3005|3000|Gurpa Mountain/Gurpa Hill/Gurpa Peak/गुरपा पर्वत
+bihar|valmiki tiger|\bVTR\b|wild|27.3710|84.3001|45000|Valmiki Tiger Reserve/Valmiki WLS/Tiger Reserve/Valmiki National park/Valmiki Wildlife Sanctuary/वाल्मीकि टाइगर रिजर्व
+bihar|iskcon temple|इस्कॉन मंदिर|temple|25.6081|85.1344|1500|ISKCON Temple Patna/ISKCON Temple/ISKCON Patna/ISKCON/इस्कॉन मंदिर
+bihar|hariharnath|हरिहरनाथ|temple|25.6843|85.1877|1500|Baba Hariharnath mandir/Hariharnath Temple/Hariharnath Mandir/हरिहरनाथ मंदिर
+bihar|सोमेश्वरनाथ धाम|someshwar ?nath|temple|26.5495|84.6657|2500|Someshwar Nath Dham/Someshwar Nath Mandir/Someshwarnath Temple/सोमेश्वरनाथ धाम
+bihar|बड़ी दरगाह|badi dargah|mosque|25.1813|85.5199|2000|Badi Dargah/Bari Dargah/Dargah of Makhdoom Sharfuddin/बड़ी दरगाह
+bihar|punaura|पुनौरा|temple|26.5874|85.4665|1500|Punaura Dham/Janki Janmabhoomi Mandir/Maa Sita Janmabhoomi Mandir Punaura Dham/पुनौरा धाम
+bihar|haleshwar|हेलेश्वर|temple|26.6338|85.4846|1500|Haleshwar Sthan/Haleshwarnath Temple/हलेश्वर स्थान
+bihar|shyama mai|श्यामा माई|temple|26.1605|85.8999|1500|Shyama Mai Temple/Shyama Kali Temple/श्यामा माई मंदिर
+bihar|ashoka?n? pillar.*vaishali|ashoka pillar . vaishali|kolhua|pillar|26.0140|85.1090|1500|Ashoka Pillar/Ashokan Pillar/Kolhua/अशोक स्तंभ
+bihar|rampurva|rampurwa|pillar|27.2700|84.4995|1500|Rampurwa Ashoka Pillars/Ashoka Pillar
+bihar|garib ?nath|गरीबनाथ|temple|26.1247|85.3914|1500|Shri Garib Nath Mandir/Baba Garib Nath Temple/Garibnath Temple/गरीबनाथ मंदिर
+bihar|jal mandir|temple|25.0914|85.5389|1500|Jal Mandir/Pawapuri Jal Mandir/जल मंदिर
+bihar|pandu pokhar|park|25.0260|85.4173|4500|Pandu Pokhar/PanduPokhar/पांडु पोखर
+bihar|ghora ?katora|lake|25.0180|85.4983|4000|Ghora katora lake/Ghora Katora/घोड़ा कटोरा झील
+bihar|(ruins|site|ancient) .*nalanda|nalanda university ruins|nalanda mahavihara|ruins|25.1368|85.4438|1500|Nalanda mahavihara/Nalanda Mahavihara/Nalanda University Ruins/Ruins of Nalanda University/Ancient Nalanda University/Archaeological Site of Nalanda Mahavihara/नालंदा महाविहार
+bihar|^(?!.*(vaishali|वैशाली)).*(vishwa ?shanti stupa|विश्व शांति स्तूप)|stupa|25.0045|85.4445|1500|Vishwa Shanti Stupa/World Peace Pagoda/Peace Pagoda/विश्व शांति स्तूप
+bihar|g[r]?idh[r]?a ?kuta|vulture peak|hill|25.0025|85.4490|1500|Griddhakuta/Gridhakuta Hill/Gridhakut/Vulture Peak/गृद्धकूट पर्वत
+bihar|hiuen tsang|memorial|25.1450|85.4540|2500|Xuan Zang Memorial/Hiuen Tsang Memorial Hall/Xuanzang Memorial Hall
+bihar|shringi rishi|temple|25.1677|86.0956|4000|Baba Shringirishi Dham/Shringi Rishi Dham/श्रृंगी ऋषि धाम
+bihar|jana?ki (temple|mandir)|जानकी मंदिर|temple|26.5955|85.4971|1500|janki mandir/Janaki Temple/Janki Mandir/जानकी मंदिर
+bihar|nagi.?nakti|nagi dam|wild|24.8143|86.4095|8000|Nagi Dam WLS/Nakti Dam WLS/Nagi Bird Sanctuary/Nakti Bird Sanctuary/Nagi Dam Bird Sanctuary/Nakti Dam Bird Sanctuary
+bihar|kumhrar|park|25.5991|85.1850|1500|Kumhrar Excavation Park/Kumhrar Park/Kumhrar/कुम्हरार
+bihar|hari ?mandir ji|हरिमंदिर|harmandir|gurudwara|25.5961|85.2298|1500|Takht Shri Harmandir Ji Patna Sahib/Takht Sri Harimandir Ji/Takhat Sri Patna Sahib/तख्त श्री हरिमंदिर जी पटना साहिब
+bihar|सीता कुंड.*मुंगेर|sita kund.*munger|kund|25.3683|86.5375|3000|Sitakund/Sita Kund/सीता कुंड
+bihar|badi patan ?devi|बड़ी पटन देवी|temple|25.6053|85.2063|1500|Patan Devi/Shaktipeeth Bari Patan Devi Mandir/Shri Badi Patan Devi Temple/Badi Patan Devi/पटन देवी/बड़ी पटन देवी मंदिर
+bihar|राजनगर .*काली|rajnagar|palace|26.4048|86.1717|1500|Rajnagar Palace/Navlakha Palace/Rajnagar Kali Temple/Rajnagar Kali Mandir/नौलखा महल, मधुबनी
+bihar|bh[ie]+m ?bandh|भीमबांध|wild|25.1486|86.3579|18000|Bhimbandh WLS/Bhimbandh Wildlife Sanctuary/Bhimbandh/भीमबांध अभयारण्य
+bihar|patna zoo|sanjay gandhi|park|25.5992|85.1005|1800|Sanjay Gandhi Jaivik Udyan/Patna Zoo/Sanjay Gandhi Biological Park/संजय गांधी जैविक उद्यान
+bihar|rajdhani vatika|eco park.{0,4}patna|patna.{0,4}eco park|park|25.6018|85.1151|1500|Rajdhani Vatika/Eco park/Eco Park Patna/ECO Park Patna/राजधानी वाटिका
+bihar|bhitiharwa|math|27.2387|84.4895|1500|Bhitiharwa (Champaran) Gandhi Ashram/Bhitiharwa Ashram/Bhitiharwa Gandhi Ashram/भितिहरवा आश्रम
+bihar|kesar?iya stupa|kesaria stupa|केसरिया स्तूप|stupa|26.3342|84.8549|1500|Kesariya stupa/Kesaria Stupa/केसरिया स्तूप
+bihar|vikramshila.*(dolphin|sanctuary)|dolphins? .*vikramshila|wild|25.2876|86.9899|15000|Vikramshila Gangetic Dolphin WLS/Vikramshila Gangetic Dolphin Sanctuary/Vikramshila Dolphin Sanctuary
+bihar|bihar museum|बिहार संग्रहालय|museum|25.6078|85.1204|1500|Bihar Museum/बिहार संग्रहालय
+bihar|patna museum|पटना संग्रहालय|museum|25.6125|85.1330|1500|Patna Museum/पटना संग्रहालय
+bihar|golghar|गोलघर|memorial|25.6203|85.1395|1500|Golghar/गोलघर
+bihar|rohtas ?gar?h|रोहतासगढ़|fort|24.6234|83.9178|4000|Rohtasgarh Fort/रोहतास दुर्ग
+bihar|shergarh|fort|24.8303|83.7303|2500|Shergarh Fort
+bihar|mandar (hill|parvat)|मंदार पर्वत|hill|24.8400|87.0330|3000|Mandar Parvat/Mandar Hill/Mandar Hills/मंदार पर्वत
+bihar|brahma?yoni|bramhayoni|brahmayoni|hill|24.7702|84.9846|2000|Brahmayoni Hill/Brahmayoni Temple/Brahmayoni/ब्रह्मयोनि
+bihar|venuvan|japani? (mandir|temple).*rajgir|temple|25.0157|85.4156|1500|Venuvan Japanese temple/Japanese Temple
+bihar|veerayatan|museum|25.0135|85.4090|3000|Veerayatan/Veerayatan Museum
+bihar|kundalpur|temple|25.1475|85.4480|1500|Kundalpur Digamber Jain Temple/Kundalpur Mandir/Kundalpur Jain Temple
+bihar|kanwar lake|kabartal|lake|25.6100|86.1400|9000|Kanwar Lake Bird Sanctuary/Kanwar Lake/Kabar Taal/कांवर झील
+bihar|lachhuar|temple|24.9147|86.0147|2500|Lachhuar Shwetambar Jain Temple/Lachhuar Temple
+bihar|kusheshwar|कुशेश्वर|temple|25.8324|86.2805|3000|Kusheshwar Asthan/Kusheshwar Nath Temple/कुशेश्वर स्थान
+bihar|odh?a?h?ni ?dam|odhni lake|dam|24.8349|86.8137|3000|Odhni Dam/Odhani Dam/ओढ़नी डैम
+kerala|muzhap+ilang+ad|beach|11.7944|75.4433|4000|Muzhappilangad Beach/Muzhappilangad Drive-in Beach/Muzhappilangad/മുഴപ്പിലങ്ങാട്
+bihar|vishwa ?shanti stupa.*vaishali|vaishali.*shanti stupa|stupa|25.9921|85.1150|1500|Vishwa Shanti Stupa/विश्व शांति स्तूप
+bihar|planetarium|तारामंडल|planterium|museum|25.6112|85.1322|1500|Indira Gandhi Planetarium/Patna Planetarium/Taramandal/तारामंडल
+bihar|glass.{0,5}bridge|nature safari|skywalk|park|25.0140|85.4240|5000|Glass Bridge Rajgir/Rajgir Glass Bridge/Glass Sky Bridge/Glass Bridge/Rajgir Nature Safari/Nature Safari
+bihar|(zoo|wildlife) safari|park|25.0140|85.4240|6000|Rajgir Zoo Safari/Zoo Safari Rajgir/Zoo Safari/Rajgir Wildlife Safari
+bihar|brahma?m? ?kund|ब्रह्म ?कुंड|kund|25.0210|85.4200|3000|Brahmakund/Brahma Kund/Brahmakund Rajgir/ब्रह्मकुंड
+bihar|मेंहदार|mahendr?a ?nath|महेंद्रनाथ मंदिर|temple|26.0129|84.3889|7000|Mahendranath Shiv Mandir/Mahendranath Temple/Mahendra Nath Mandir/Mehdar Shiv Mandir/महेंद्रनाथ मंदिर
