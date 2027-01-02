@@ -1,5 +1,5 @@
 {
-  "about": "Official live streams, added by hand. Each one needs: the channel that owns it, an official page of the place that shows or links the same stream (the evidence), and the place's position. A stream is shown in YouTube's own player and is never copied.",
+  "about": "Official live streams, added by hand. Each one needs: the channel that owns it, an official page that shows or links the same stream (the evidence), and the place's position. For a temple that is the temple's own page; for a city or nature camera, the channel of the camera's owner or of the broadcaster that runs it. A stream is shown in YouTube's own player and is never copied. `match` is for a channel with several streams, or whose streams start again under a new address: finder/refresh.mjs puts the address of the stream whose title has all those words in `video`.",
   "streams": [
     {
       "id": "yt:kashi-vishwanath",
@@ -420,6 +420,1417 @@
       "evidence": "One fixed camera over a yard and the road beside it, streamed on most days since early December 2026 under the same title, which names the road, the town and the district. Streams of a few minutes to about 12 hours; the latest was on 31 December 2026 (checked 1 Jan 2027). The channel does not say whose camera it is. The exact spot is not published and it is private property, so the pin is the town's.",
       "hours": "several hours, most days",
       "tz": "Asia/Kolkata"
+    },
+    {
+      "id": "yt:times-square-crossroads",
+      "name": "Times Square Crossroads",
+      "region": "New York City, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "KHy_n-EMWY8",
+      "match": [
+        "Times Square Crossroads"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Times Square Crossroads (New York City, NY)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:times-square-north",
+      "name": "Times Square, looking north",
+      "region": "New York City, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 40.7563,
+      "lon": -73.9865,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "ZxCeWQ3Lcig",
+      "match": [
+        "Times Square North"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Times Square North\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:brooklyn-bridge",
+      "name": "Brooklyn Bridge",
+      "about": "Camera that looks at the bridge. Pinned at the bridge",
+      "region": "New York City, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 40.711,
+      "lon": -74.0029,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "tErYxn2UM5Y",
+      "match": [
+        "Brooklyn Bridge"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Brooklyn Bridge Cam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:statue-of-liberty",
+      "name": "Statue of Liberty",
+      "about": "Camera that looks at the statue. Pinned at the statue",
+      "region": "New York City, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 40.6892,
+      "lon": -74.0445,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "o5Ie_LpZ9uk",
+      "match": [
+        "Statue of Liberty"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Statue of Liberty\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:911-memorial",
+      "name": "9/11 Memorial",
+      "region": "New York City, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 40.7115,
+      "lon": -74.0134,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "ZYQlLQHz2Mg",
+      "match": [
+        "9/11 Memorial"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"9/11 Memorial & Museum\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:washington-monument",
+      "name": "Washington Monument",
+      "region": "Washington, D.C., USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 38.8895,
+      "lon": -77.0353,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "mG2gAWY_Guw",
+      "match": [
+        "Washington Monument"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Washington Monument (Washington, D.C.)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:chicago-skydeck",
+      "name": "Chicago from the Skydeck",
+      "region": "Chicago, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 41.8789,
+      "lon": -87.6359,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "W9ghgZD6Ugw",
+      "match": [
+        "Chicago Skydeck"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Chicago Skydeck Cam (Chicago, IL)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Chicago"
+    },
+    {
+      "id": "yt:new-orleans-street",
+      "name": "Bourbon Street area",
+      "about": "Street in the French Quarter. Position approximate",
+      "region": "New Orleans, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 29.9584,
+      "lon": -90.0654,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "xqdukYhcGEU",
+      "match": [
+        "New Orleans Street"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live: New Orleans Street View\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Chicago"
+    },
+    {
+      "id": "yt:port-miami",
+      "name": "Port of Miami",
+      "region": "Miami, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 25.7781,
+      "lon": -80.1794,
+      "channel": "UCG8-xn6zUbEqmqlnsvrD33Q",
+      "channelName": "PTZtv",
+      "video": "euSfM2ZIFIs",
+      "match": [
+        "Port Miami"
+      ],
+      "official": "https://www.youtube.com/@PTZtv",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, PTZtv, under the title \"LIVE - Port Miami Webcam with VHF Marine Radio Feed from PTZtv\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:miami-airport",
+      "name": "Miami Airport runway",
+      "about": "Planes on runway 9/27, with tower radio",
+      "region": "Miami, USA",
+      "cc": "US",
+      "cat": "other",
+      "lat": 25.7959,
+      "lon": -80.287,
+      "channel": "UCG8-xn6zUbEqmqlnsvrD33Q",
+      "channelName": "PTZtv",
+      "video": "_GUsXnlVJmo",
+      "match": [
+        "Miami Airport"
+      ],
+      "official": "https://www.youtube.com/@PTZtv",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, PTZtv, under the title \"LIVE Miami Airport -- Watch runway 9/27 with tower radio traffic!\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/New_York"
+    },
+    {
+      "id": "yt:san-francisco-bay",
+      "name": "San Francisco Bay from Treasure Island",
+      "region": "San Francisco, USA",
+      "cc": "US",
+      "cat": "city",
+      "lat": 37.817,
+      "lon": -122.3714,
+      "channel": "UCegzBUd6-PYoO_v7gjJgufg",
+      "channelName": "Teleport.camera",
+      "video": "BSWhGNXxT9A",
+      "match": [
+        "San Francisco"
+      ],
+      "official": "https://www.youtube.com/@Teleport.camera",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Teleport.camera, under the title \"🔴 Mersea Restaurant LIVE Bay View · San Francisco Skyline, Golden Gate & Luxury Waterfront 🌉\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Los_Angeles"
+    },
+    {
+      "id": "yt:monterey-bay",
+      "name": "Monterey Bay",
+      "region": "California, USA",
+      "cc": "US",
+      "cat": "nature",
+      "lat": 36.6182,
+      "lon": -121.9018,
+      "channel": "UCnM5iMGiKsZg-iOlIO2ZkdQ",
+      "channelName": "Monterey Bay Aquarium",
+      "video": "fVa6-zCBR7A",
+      "match": [
+        "Monterey Bay Cam"
+      ],
+      "official": "https://www.youtube.com/@MontereyBayAquarium",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Monterey Bay Aquarium, under the title \"Live Monterey Bay Cam | Monterey Bay Aquarium\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Los_Angeles"
+    },
+    {
+      "id": "yt:mexico-zocalo",
+      "name": "Zócalo",
+      "region": "Mexico City, Mexico",
+      "cc": "MX",
+      "cat": "city",
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "channel": "UColBcWm6ybTbQnNuQS8JaKg",
+      "channelName": "webcamsdemexico",
+      "video": "_3HCFccLKCw",
+      "match": [
+        "Zócalo"
+      ],
+      "official": "https://www.youtube.com/@webcamsdemexico",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, webcamsdemexico, under the title \"En vivo Panorámica del Zócalo de la Ciudad de México\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Mexico_City"
+    },
+    {
+      "id": "yt:mexico-angel",
+      "name": "Angel of Independence",
+      "region": "Mexico City, Mexico",
+      "cc": "MX",
+      "cat": "city",
+      "lat": 19.427,
+      "lon": -99.1677,
+      "channel": "UColBcWm6ybTbQnNuQS8JaKg",
+      "channelName": "webcamsdemexico",
+      "video": "VOPK2lxWjlc",
+      "match": [
+        "Ángel de la Independencia",
+        "Paseo de la Reforma"
+      ],
+      "official": "https://www.youtube.com/@webcamsdemexico",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, webcamsdemexico, under the title \"Paseo de la Reforma en vivo. Monumento Ángel de la Independencia\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Mexico_City"
+    },
+    {
+      "id": "yt:mexico-bellas-artes",
+      "name": "Palacio de Bellas Artes",
+      "region": "Mexico City, Mexico",
+      "cc": "MX",
+      "cat": "city",
+      "lat": 19.4352,
+      "lon": -99.1412,
+      "channel": "UColBcWm6ybTbQnNuQS8JaKg",
+      "channelName": "webcamsdemexico",
+      "video": "m0cDJ8kSjxY",
+      "match": [
+        "Bellas Artes"
+      ],
+      "official": "https://www.youtube.com/@webcamsdemexico",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, webcamsdemexico, under the title \"Palacio de Bellas Artes en la Ciudad de México\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Mexico_City"
+    },
+    {
+      "id": "yt:popocatepetl",
+      "name": "Popocatépetl volcano",
+      "about": "The volcano, seen from Tlamacas",
+      "region": "Mexico",
+      "cc": "MX",
+      "cat": "nature",
+      "lat": 19.067,
+      "lon": -98.6283,
+      "channel": "UColBcWm6ybTbQnNuQS8JaKg",
+      "channelName": "webcamsdemexico",
+      "video": "xytHO8TgCBE",
+      "match": [
+        "Tlamacas"
+      ],
+      "official": "https://www.youtube.com/@webcamsdemexico",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, webcamsdemexico, under the title \"Volcán #Popocatépetl En Vivo | Vista Tlamacas, Estado de México\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Mexico_City"
+    },
+    {
+      "id": "yt:maho-beach",
+      "name": "Maho Beach and airport runway",
+      "region": "Sint Maarten",
+      "cc": "SX",
+      "cat": "other",
+      "lat": 18.0393,
+      "lon": -63.1203,
+      "channel": "UCRjMuOBDCfSsCNIe2p0_tdg",
+      "channelName": "SHOWME Caribbean",
+      "video": "iSeH45R-8R0",
+      "match": [
+        "Maho Beach"
+      ],
+      "official": "https://www.youtube.com/@SHOWMECaribbean",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, SHOWME Caribbean, under the title \"✈️  Maho Beach St Maarten | Princess Juliana Airport Beach 24/7 | Tortuga Cam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Lower_Princes"
+    },
+    {
+      "id": "yt:willemstad",
+      "name": "Handelskade, Willemstad",
+      "region": "Curaçao",
+      "cc": "CW",
+      "cat": "city",
+      "lat": 12.1047,
+      "lon": -68.9349,
+      "channel": "UCRjMuOBDCfSsCNIe2p0_tdg",
+      "channelName": "SHOWME Caribbean",
+      "video": "28U-t3fA9ks",
+      "match": [
+        "Handelskade"
+      ],
+      "official": "https://www.youtube.com/@SHOWMECaribbean",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, SHOWME Caribbean, under the title \"🚢 Handelskade | Curacao World Heritage | LIVE Cam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "America/Curacao"
+    },
+    {
+      "id": "yt:abbey-road",
+      "name": "Abbey Road Crossing",
+      "region": "London, UK",
+      "cc": "GB",
+      "cat": "city",
+      "lat": 51.532,
+      "lon": -0.1773,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "zMCea32gpmg",
+      "match": [
+        "Abbey Road"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Abbey Road Crossing (London, England)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/London"
+    },
+    {
+      "id": "yt:paris-eiffel",
+      "name": "Paris with the Eiffel Tower",
+      "about": "Rooftops of Paris with the Eiffel Tower in the distance. Pinned at the tower, not at the camera",
+      "region": "Paris, France",
+      "cc": "FR",
+      "cat": "city",
+      "lat": 48.8584,
+      "lon": 2.2945,
+      "channel": "UC5VvzLNELVAwuPiMWsr2cvQ",
+      "channelName": "Paris75Webcam",
+      "video": "QI-PPEW2Bgc",
+      "match": [
+        "Tour Eiffel"
+      ],
+      "official": "https://www.youtube.com/@Paris75Webcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Paris75Webcam, under the title \"Live Webcam - Vue de Paris avec la Tour Eiffel et la Tour Montparnasse\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Paris"
+    },
+    {
+      "id": "yt:rome-st-peters",
+      "name": "St. Peter's dome",
+      "about": "Street in the Prati quarter with St. Peter's dome. Pinned at the basilica, not at the camera",
+      "region": "Rome, Italy",
+      "cc": "IT",
+      "cat": "city",
+      "lat": 41.9022,
+      "lon": 12.4539,
+      "channel": "UC39iVqUHfqp2_TS_NTnruag",
+      "channelName": "Webcam Italia",
+      "video": "gXm3PGF4z0s",
+      "match": [
+        "San Pietro"
+      ],
+      "official": "https://www.youtube.com/@Webcam-Italia",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Webcam Italia, under the title \"Roma Live Cam - Rione Prati, Cupola di San Pietro\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Rome"
+    },
+    {
+      "id": "yt:venice-rialto",
+      "name": "Rialto Bridge",
+      "region": "Venice, Italy",
+      "cc": "IT",
+      "cat": "city",
+      "lat": 45.438,
+      "lon": 12.3359,
+      "channel": "UCMpn1qLudF-zb4M4bqxLIbw",
+      "channelName": "I Love You Venice",
+      "video": "nviU2HYj-Jc",
+      "match": [
+        "Rialto"
+      ],
+      "official": "https://www.youtube.com/@iloveyouvenice",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, I Love You Venice, under the title \"🔴 4k Venice Italy Live Cam - Rialto Bridge Live Streaming from Palazzo Bembo - Live Webcam - ライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Rome"
+    },
+    {
+      "id": "yt:venice-san-marco",
+      "name": "St. Mark's Basin",
+      "region": "Venice, Italy",
+      "cc": "IT",
+      "cat": "city",
+      "lat": 45.4325,
+      "lon": 12.34,
+      "channel": "UCMpn1qLudF-zb4M4bqxLIbw",
+      "channelName": "I Love You Venice",
+      "video": "ASqGNET31VY",
+      "match": [
+        "San Marco Basin"
+      ],
+      "official": "https://www.youtube.com/@iloveyouvenice",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, I Love You Venice, under the title \"🔴 Venice Live Cam - San Marco Basin in Live Streaming - Webcam en direct ベネチア ライブ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Rome"
+    },
+    {
+      "id": "yt:venice-guglie",
+      "name": "Ponte delle Guglie",
+      "region": "Venice, Italy",
+      "cc": "IT",
+      "cat": "city",
+      "lat": 45.4437,
+      "lon": 12.3253,
+      "channel": "UCMpn1qLudF-zb4M4bqxLIbw",
+      "channelName": "I Love You Venice",
+      "video": "mt7uE-n0YPI",
+      "match": [
+        "Guglie",
+        "Hotel Leone"
+      ],
+      "official": "https://www.youtube.com/@iloveyouvenice",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, I Love You Venice, under the title \"🔴 4K Live Cam of Ponte delle Guglie Venice - View from Hotel Leone Venezia  - Live stream ライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Rome"
+    },
+    {
+      "id": "yt:amsterdam-dam",
+      "name": "Dam Square",
+      "region": "Amsterdam, Netherlands",
+      "cc": "NL",
+      "cat": "city",
+      "lat": 52.3731,
+      "lon": 4.8926,
+      "channel": "UCWsoep0hJKhGbYosMeQIyXA",
+      "channelName": "Now4Rent",
+      "video": "Gd9d4q6WvUY",
+      "match": [
+        "De Dam"
+      ],
+      "official": "https://www.youtube.com/@Now4Rent",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Now4Rent, under the title \"Now4Rent.NL | Amsterdam De Dam | Pan Tilt Zoom Camera | Ultra HD (4K)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Amsterdam"
+    },
+    {
+      "id": "yt:rotterdam-erasmus",
+      "name": "Erasmus Bridge",
+      "region": "Rotterdam, Netherlands",
+      "cc": "NL",
+      "cat": "city",
+      "lat": 51.909,
+      "lon": 4.487,
+      "channel": "UChI_8BTUHgCBT4nI0Yqo6fA",
+      "channelName": "Rotterdam Make It Happen Live.",
+      "video": "nFozEhYTEMo",
+      "match": [
+        "Erasmusbrug, Kop van Zuid"
+      ],
+      "official": "https://www.youtube.com/@RotterdamMakeItHappen",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Rotterdam Make It Happen Live., under the title \"Live Stream - Erasmusbrug, Kop van Zuid, Cruise Terminal Rotterdam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Amsterdam"
+    },
+    {
+      "id": "yt:rotterdam-markthal",
+      "name": "Markthal and Cube Houses",
+      "region": "Rotterdam, Netherlands",
+      "cc": "NL",
+      "cat": "city",
+      "lat": 51.92,
+      "lon": 4.487,
+      "channel": "UChI_8BTUHgCBT4nI0Yqo6fA",
+      "channelName": "Rotterdam Make It Happen Live.",
+      "video": "pkhlm60zWyg",
+      "match": [
+        "Markthal"
+      ],
+      "official": "https://www.youtube.com/@RotterdamMakeItHappen",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Rotterdam Make It Happen Live., under the title \"Live Stream - Rotterdam Blaak - Markthal, Kubuswoningen en Binnenrotte\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Amsterdam"
+    },
+    {
+      "id": "yt:lucerne",
+      "name": "Lucerne",
+      "region": "Switzerland",
+      "cc": "CH",
+      "cat": "city",
+      "lat": 47.0515,
+      "lon": 8.3075,
+      "channel": "UCPXrtNyzerjndFhzPyJD7vA",
+      "channelName": "Tele1 - Zentralschweizer Fernsehen",
+      "video": "QIt1FaDMnQc",
+      "match": [
+        "Luzern live"
+      ],
+      "official": "https://www.youtube.com/@Tele1AG",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Tele1 - Zentralschweizer Fernsehen, under the title \"Luzern live - Lucerne live\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Zurich"
+    },
+    {
+      "id": "yt:lisbon",
+      "name": "Lisbon rooftops",
+      "about": "Old Lisbon and its castle. Pinned at the city centre, not at the camera",
+      "region": "Lisbon, Portugal",
+      "cc": "PT",
+      "cat": "city",
+      "lat": 38.7139,
+      "lon": -9.1394,
+      "channel": "UCjvtkjWwpnhgGv2nutFFr-A",
+      "channelName": "I love Lx",
+      "video": "tKIgNtEgLN0",
+      "match": [
+        "I love Lx"
+      ],
+      "official": "https://www.youtube.com/@IloveLx",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, I love Lx, under the title \"I love Lx Live Stream\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Lisbon"
+    },
+    {
+      "id": "yt:stockholm",
+      "name": "Stockholm from DN-skrapan",
+      "region": "Stockholm, Sweden",
+      "cc": "SE",
+      "cat": "city",
+      "lat": 59.3279,
+      "lon": 18.0167,
+      "channel": "UCdCuDRxgLpYAu3Mi-0GJYZQ",
+      "channelName": "MED - Mediateknik",
+      "video": "agY6ZaM1G_o",
+      "match": [
+        "DN-Skrapan"
+      ],
+      "official": "https://www.youtube.com/@MEDMediateknik",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, MED - Mediateknik, under the title \"MEDview: DN-Skrapan, Stockholm\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Europe/Stockholm"
+    },
+    {
+      "id": "yt:reykjavik-sky",
+      "name": "Reykjavík sky (northern lights)",
+      "about": "The night sky. Dark by day in summer and when there are no northern lights",
+      "region": "Iceland",
+      "cc": "IS",
+      "cat": "nature",
+      "lat": 64.1564,
+      "lon": -21.9447,
+      "channel": "UC6OWqjtFTsdtHAAuGWv1kPw",
+      "channelName": "Aurora Reykjavík The Northern Lights Center",
+      "video": "exshoGpNXZk",
+      "match": [
+        "Reykjavík"
+      ],
+      "official": "https://www.youtube.com/@aurorareykjavik",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Aurora Reykjavík The Northern Lights Center, under the title \"Live Aurora from Reykjavík Iceland\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Atlantic/Reykjavik"
+    },
+    {
+      "id": "yt:makkah",
+      "name": "Masjid al-Haram",
+      "about": "The Kaaba, live all day from the official channel of Saudi Quran TV",
+      "region": "Makkah, Saudi Arabia",
+      "cc": "SA",
+      "cat": "city",
+      "lat": 21.4225,
+      "lon": 39.8262,
+      "channel": "UCos52azQNBgW63_9uDJoPDA",
+      "channelName": "قناة القران الكريم",
+      "video": "IsJTAdC3-Jw",
+      "match": [
+        "Makkah Live"
+      ],
+      "official": "https://www.youtube.com/@SaudiQuranTv",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, قناة القران الكريم, under the title \"بث مباشر || قناة القرآن الكريم Makkah Live\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Riyadh"
+    },
+    {
+      "id": "yt:western-wall",
+      "name": "Western Wall",
+      "region": "Jerusalem",
+      "cc": "",
+      "cat": "city",
+      "lat": 31.7767,
+      "lon": 35.2345,
+      "channel": "UC6qrG3W8SMK0jior2olka3g",
+      "channelName": "EarthCam",
+      "video": "LAo1ww3zkkQ",
+      "match": [
+        "Western Wall"
+      ],
+      "official": "https://www.youtube.com/@earthcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live: Western Wall  (Jerusalem, Israel)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Jerusalem"
+    },
+    {
+      "id": "yt:sydney-harbour",
+      "name": "Sydney Harbour",
+      "region": "Sydney, Australia",
+      "cc": "AU",
+      "cat": "city",
+      "lat": -33.8523,
+      "lon": 151.2108,
+      "channel": "UCLav_kTu9PmAEChvGyrPbhQ",
+      "channelName": "WebcamSydney",
+      "video": "5uZa3-RMFos",
+      "match": [
+        "WebcamSydney 1"
+      ],
+      "official": "https://www.youtube.com/@webcamsydney",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, WebcamSydney, under the title \"WebcamSydney 1 Live Stream of Harbour 24/7 (~4K)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Australia/Sydney"
+    },
+    {
+      "id": "yt:hong-kong-peak",
+      "name": "Hong Kong from The Peak",
+      "about": "The city from Victoria Peak, with music",
+      "region": "Hong Kong",
+      "cc": "HK",
+      "cat": "city",
+      "lat": 22.2759,
+      "lon": 114.1455,
+      "channel": "UCNcY1o1xGgTX_19w0cXes9g",
+      "channelName": "HK360VR",
+      "video": "9XTwQdsWyZY",
+      "match": [
+        "The Peak"
+      ],
+      "official": "https://www.youtube.com/@hk360vr",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, HK360VR, under the title \"🔴【LIVE】 Hong Kong's ONLY 24/7 LIVE camera from The Peak with Relaxing Music BGM 24/7 實景直播 抒情背景音樂🎧\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Hong_Kong"
+    },
+    {
+      "id": "yt:singapore",
+      "name": "Downtown Singapore",
+      "about": "Towers of the city centre. Position approximate",
+      "region": "Singapore",
+      "cc": "SG",
+      "cat": "city",
+      "lat": 1.2868,
+      "lon": 103.8555,
+      "channel": "UCD-Hv0aJkZz0isAwOtFErVg",
+      "channelName": "SingReef",
+      "video": "rQ3VvxadJeo",
+      "match": [
+        "Downtown Singapore　"
+      ],
+      "official": "https://www.youtube.com/@SingReef",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, SingReef, under the title \"【LIVE CAMERA】Downtown Singapore　シンガポール　ライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Singapore"
+    },
+    {
+      "id": "yt:bangkok-sukhumvit",
+      "name": "Sukhumvit Soi 11",
+      "region": "Bangkok, Thailand",
+      "cc": "TH",
+      "cat": "city",
+      "lat": 13.7445,
+      "lon": 100.5563,
+      "channel": "UCmYyJaUxYiF5IbLx-0jFXHQ",
+      "channelName": "The Real Samui Webcam",
+      "video": "UemFRPrl1hk",
+      "match": [
+        "Soi 11",
+        "Bangkok"
+      ],
+      "official": "https://www.youtube.com/@TheRealSamuiWebcam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, The Real Samui Webcam, under the title \"🔴 El Gaucho | Soi 11 | Sukhumvit Road | Bangkok | Thailand | Live Street Webcam | 2160p 4K\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Bangkok"
+    },
+    {
+      "id": "yt:bali-jimbaran",
+      "name": "Jimbaran",
+      "about": "Wide view from the hill. Position approximate",
+      "region": "Bali, Indonesia",
+      "cc": "ID",
+      "cat": "nature",
+      "lat": -8.795,
+      "lon": 115.165,
+      "channel": "UCjc3XanPPTV1Ar1ec6ElXTg",
+      "channelName": "Bali Weather Live Stream",
+      "video": "L1duJDAqbJY",
+      "match": [
+        "Jimbaran"
+      ],
+      "official": "https://www.youtube.com/@Bali_Weather",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Bali Weather Live Stream, under the title \"Bali Weather Live Webcam | Wide 4K Panorama from Bukit Jimbaran\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Makassar"
+    },
+    {
+      "id": "yt:seoul-han-river",
+      "name": "Han River",
+      "about": "The river and its riverside road. Pinned at World Cup Bridge, not at the camera",
+      "region": "Seoul, South Korea",
+      "cc": "KR",
+      "cat": "city",
+      "lat": 37.557,
+      "lon": 126.884,
+      "channel": "UC4ueDZiC-xHAwql4QxVNQZg",
+      "channelName": "RIVERWORKER",
+      "video": "vk5BHoDxXf0",
+      "match": [
+        "SEOUL LIVE"
+      ],
+      "official": "https://www.youtube.com/@riverworker",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, RIVERWORKER, under the title \"서울 실시간 4K 한강 라이브🚗 24/7 SEOUL LIVE 韓國 ソウル ライブカメラ SKYline🌉🏙️ 여의도 서울달 마포 월드컵대교 한강공원 난지캠핑장 강변북로 LOFI\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Seoul"
+    },
+    {
+      "id": "yt:shibuya",
+      "name": "Shibuya Scramble Crossing",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.6595,
+      "lon": 139.7005,
+      "channel": "UCoQBJMzcwmXrRSHBFAlTsIw",
+      "channelName": "FNNプライムオンライン",
+      "video": "dfVK7ld38Ys",
+      "match": [
+        "Shibuya Scramble Crossing"
+      ],
+      "official": "https://www.youtube.com/@FNNnewsCH",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, FNNプライムオンライン, under the title \"【ライブ】いまの渋谷・スクランブル交差点　ライブカメラ　Shibuya Scramble Crossing - Tokyo, Japan　 Live Cam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:shibuya-center-gai",
+      "name": "Shibuya Center-gai",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.66,
+      "lon": 139.6989,
+      "channel": "UCfCxyg8waxuAPxa8WmBY49g",
+      "channelName": "渋谷センター商店街",
+      "video": "EaRgJQ--2eE",
+      "match": [
+        "マクドナルド前"
+      ],
+      "official": "https://www.youtube.com/@%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%95%86%E5%BA%97%E8%A1%97",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 渋谷センター商店街, under the title \"渋谷センター街 マクドナルド前 ライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:tokyo-tower",
+      "name": "Tokyo Tower",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.6586,
+      "lon": 139.7454,
+      "channel": "UCKyXyJMijwyBebgI9wmzFcw",
+      "channelName": "東京タワー公式チャンネル",
+      "video": "nu6NE55_X7A",
+      "match": [
+        "東京タワー"
+      ],
+      "official": "https://www.youtube.com/@TOKYOTOWER333",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 東京タワー公式チャンネル, under the title \"現在の東京タワーライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:tokyo-station",
+      "name": "Tokyo Station, Marunouchi side",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.6812,
+      "lon": 139.7645,
+      "channel": "UCoS1S0V-QdSl_xe29G8mKcQ",
+      "channelName": "大丸有協議会",
+      "video": "ZN4gh5IOowM",
+      "match": [
+        "東京駅"
+      ],
+      "official": "https://www.youtube.com/@%E5%A4%A7%E4%B8%B8%E6%9C%89%E3%81%BE%E3%81%A1%E3%81%A5%E3%81%8F%E3%82%8A%E5%8D%94%E8%AD%B0%E4%BC%9A-b5v",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 大丸有協議会, under the title \"東京駅丸の内口ライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:kabukicho",
+      "name": "Kabukicho crossing, Shinjuku",
+      "about": "The crossing at Kabukicho, from a rooftop",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.6937,
+      "lon": 139.7017,
+      "channel": "UCuv7xqb-jo3HEFMIVLTY_CA",
+      "channelName": "テイケイ公式チャンネル",
+      "video": "ErHJBXTmm2Q",
+      "match": [
+        "歌舞伎町 交差点"
+      ],
+      "official": "https://www.youtube.com/@Teikei_Official",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, テイケイ公式チャンネル, under the title \"【24Ｈ：LIVE】東京 新宿 歌舞伎町 交差点 ライブカメラ  / Tokyo  Shinjuku Kabukicho Live Camera【テイケイ屋上カメラ】　#靖国通り #４K #歌舞伎町\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:sensoji",
+      "name": "Sensō-ji Temple",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "temple",
+      "lat": 35.714,
+      "lon": 139.7967,
+      "channel": "UCcoV6OvUSQgSOVmjZjqmeXQ",
+      "channelName": "宗教法人 浅草寺 公式チャンネル (Sensoji Temple)",
+      "video": "HjRZNBm1kms",
+      "match": [
+        "to Main Hall"
+      ],
+      "official": "https://www.youtube.com/@sensojitemple1078",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 宗教法人 浅草寺 公式チャンネル (Sensoji Temple), under the title \"浅草寺の境内（本堂側）Precincts of Sensoji Temple (to Main Hall)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:skytree-sumida",
+      "name": "Skytree and the Sumida River",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.7101,
+      "lon": 139.804,
+      "channel": "UCkAB51Lbgor6SW8aE4S3zuQ",
+      "channelName": "東京ライブカメラ | Tokyo Live Cam",
+      "video": "xdjEmXaf8o8",
+      "match": [
+        "スカイツリー"
+      ],
+      "official": "https://www.youtube.com/@Tokyolive_NexSpark",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 東京ライブカメラ | Tokyo Live Cam, under the title \"東京ライブカメラ Tokyo live camera｜スカイツリー＆隅田川｜東東京の景色｜24時間配信\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:rainbow-bridge",
+      "name": "Rainbow Bridge and Odaiba",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.6305,
+      "lon": 139.7745,
+      "channel": "UCoQBJMzcwmXrRSHBFAlTsIw",
+      "channelName": "FNNプライムオンライン",
+      "video": "kGG1CaeQ9oM",
+      "match": [
+        "Rainbow Bridge"
+      ],
+      "official": "https://www.youtube.com/@FNNnewsCH",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, FNNプライムオンライン, under the title \"【ライブ】お台場・レインボーブリッジ - 首都高　ライブカメラ　Rainbow Bridge - Tokyo, Japan　 Live Cam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:haneda-t2",
+      "name": "Haneda Airport, Terminal 2",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "other",
+      "lat": 35.5508,
+      "lon": 139.788,
+      "channel": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+      "channelName": "ANNnewsCH",
+      "video": "Pmdk2kHf-l8",
+      "match": [
+        "Terminal2"
+      ],
+      "official": "https://www.youtube.com/@ANNnewsCH",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, ANNnewsCH, under the title \"【ライブ】羽田空港第2ターミナルを24時間配信中！  HANEDA,Tokyo International Airport Terminal2【LIVE】ANN/テレ朝\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:hamamatsucho-rail",
+      "name": "Trains at Hamamatsucho",
+      "region": "Tokyo, Japan",
+      "cc": "JP",
+      "cat": "other",
+      "lat": 35.6554,
+      "lon": 139.7571,
+      "channel": "UCRZMs9s1P6o0b1nGibmtkJA",
+      "channelName": "共同通信LiveCamera",
+      "video": "W0V8-6WrgBY",
+      "match": [
+        "浜松町"
+      ],
+      "official": "https://www.youtube.com/@fl5vf9kr5b",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 共同通信LiveCamera, under the title \"[Live] 東京・浜松町駅 ライブカメラ  Live Stream of Hamamatsu-cho  railway tracks Tokyo\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:arashiyama-bridge",
+      "name": "Near Togetsukyo Bridge, Arashiyama",
+      "about": "Street at the north end of the bridge",
+      "region": "Kyoto, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.014,
+      "lon": 135.6779,
+      "channel": "UCLpgVZwl9CaXierI3oq08mQ",
+      "channelName": "京都市観光協会_Live配信",
+      "video": "2WB7nCKjijg",
+      "match": [
+        "渡月橋"
+      ],
+      "official": "https://www.youtube.com/@DMOKYOTO_Live",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 京都市観光協会_Live配信, under the title \"【LIVE】京都 嵯峨嵐山 渡月橋北詰ライブ中継カメラ（京都市観光協会公式）／Saga Arashiyama, Kyoto Live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:arashiyama-bamboo",
+      "name": "Bamboo Path, Arashiyama",
+      "region": "Kyoto, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.017,
+      "lon": 135.6717,
+      "channel": "UCLpgVZwl9CaXierI3oq08mQ",
+      "channelName": "京都市観光協会_Live配信",
+      "video": "JLlY6Cg17cc",
+      "match": [
+        "竹林の小径"
+      ],
+      "official": "https://www.youtube.com/@DMOKYOTO_Live",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 京都市観光協会_Live配信, under the title \"【LIVE】京都 嵯峨嵐山  竹林の小径ライブ中継カメラ（京都市観光協会公式）／Bamboo forest path, Kyoto Live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:gion-hanamikoji",
+      "name": "Hanamikoji Street, Gion",
+      "region": "Kyoto, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 35.0018,
+      "lon": 135.7751,
+      "channel": "UCLpgVZwl9CaXierI3oq08mQ",
+      "channelName": "京都市観光協会_Live配信",
+      "video": "J3xHBUgWRqc",
+      "match": [
+        "花見小路"
+      ],
+      "official": "https://www.youtube.com/@DMOKYOTO_Live",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 京都市観光協会_Live配信, under the title \"【LIVE】京都衹園 花見小路（京都市観光協会公式）／Hanamikoji Street, Kyoto Live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:kiyomizu-zaka",
+      "name": "Kiyomizu-zaka",
+      "region": "Kyoto, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 34.9957,
+      "lon": 135.7806,
+      "channel": "UCyVf8FIJ-kFpzUadi7_tgZQ",
+      "channelName": "京都観光混雑状況Live",
+      "video": "cUnYPpK7ENk",
+      "match": [
+        "清水坂"
+      ],
+      "official": "https://www.youtube.com/@kyototouristspotlive",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 京都観光混雑状況Live, under the title \"【LIVE】京都 清水坂ライブ中継カメラ／Kiyomizu-zaka, Kyoto Live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:fushimi-inari",
+      "name": "Near Fushimi Inari Shrine",
+      "about": "The back approach to the shrine",
+      "region": "Kyoto, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 34.9675,
+      "lon": 135.7727,
+      "channel": "UCLpgVZwl9CaXierI3oq08mQ",
+      "channelName": "京都市観光協会_Live配信",
+      "video": "evMpyQnPwxQ",
+      "match": [
+        "伏見稲荷"
+      ],
+      "official": "https://www.youtube.com/@DMOKYOTO_Live",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 京都市観光協会_Live配信, under the title \"【LIVE】京都 伏見稲荷大社付近 裏参道ライブ中継カメラ／Fushimi Inari Shrine, Kyoto Live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:philosophers-path",
+      "name": "Philosopher's Path",
+      "region": "Kyoto, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.023,
+      "lon": 135.795,
+      "channel": "UCLpgVZwl9CaXierI3oq08mQ",
+      "channelName": "京都市観光協会_Live配信",
+      "video": "vR7q44PEhrM",
+      "match": [
+        "哲学の道"
+      ],
+      "official": "https://www.youtube.com/@DMOKYOTO_Live",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 京都市観光協会_Live配信, under the title \"【LIVE】京都  哲学の道ライブカメラ（京都市観光協会公式）／The Philosopher’s Path, Kyoto Live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:dotonbori",
+      "name": "Dotonbori",
+      "region": "Osaka, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 34.6689,
+      "lon": 135.5013,
+      "channel": "UCkKJhKO73xF1pK5h9R82ZGQ",
+      "channelName": "MBS NEWS",
+      "video": "6OgYfTMOmhY",
+      "match": [
+        "道頓堀"
+      ],
+      "official": "https://www.youtube.com/@mbsnews",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, MBS NEWS, under the title \"【LIVE】グリコ看板の「ランナーはどこへ？」　大阪・道頓堀ライブカメラ　Osaka Dotonbori #道頓堀 #天気 【生配信】\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:kobe-port-tower",
+      "name": "Kobe Port Tower and waterfront",
+      "region": "Kobe, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 34.6826,
+      "lon": 135.1867,
+      "channel": "UC1YsvhwhmQV5kfVMRpTVx-A",
+      "channelName": "神戸ウォーターフロント開発機構",
+      "video": "AU_2zfM4m68",
+      "match": [
+        "ポートタワー"
+      ],
+      "official": "https://www.youtube.com/@%E7%A5%9E%E6%88%B8%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E9%96%8B%E7%99%BA%E6%A9%9F",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 神戸ウォーターフロント開発機構, under the title \"【LIVE】神戸ウォーターフロント  ＃メリケンパーク＃神戸ポートタワー\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:fuji-kawaguchiko",
+      "name": "Mount Fuji from Lake Kawaguchi",
+      "region": "Yamanashi, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.5236,
+      "lon": 138.746,
+      "channel": "UCK9eHUAiJeNA2i_1TcgZcfw",
+      "channelName": "【KTV】ケーブルテレビ河口湖",
+      "video": "bdUbACCWmoY",
+      "match": [
+        "大石公園"
+      ],
+      "official": "https://www.youtube.com/@KawaguchikoTV",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 【KTV】ケーブルテレビ河口湖, under the title \"【LIVE】河口湖大石公園からの「富士山ライブカメラ」 \"mount fuji live camera\" from Lake Kawaguchiko Oishi Park  (Japan)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:fuji-oshino",
+      "name": "Mount Fuji from Oshino Hakkai",
+      "region": "Yamanashi, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.4602,
+      "lon": 138.8326,
+      "channel": "UCcuadYD11H2Eti8AEOP7Buw",
+      "channelName": "FujiyamaTV - FujigokoTV",
+      "video": "PxzwnWh1dKk",
+      "match": [
+        "忍野八海"
+      ],
+      "official": "https://www.youtube.com/@FujigokoTV",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, FujiyamaTV - FujigokoTV, under the title \"世界遺産富士山ライブカメラ(忍野八海から)[4K] - [4K]Mount Fuji webcams (Oshino Hakkai) from Japan. 【world heritage】\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:fuji-hakone",
+      "name": "Mount Fuji and Lake Ashi",
+      "region": "Hakone, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.1835,
+      "lon": 139.0436,
+      "channel": "UCEdkwjq31H4y3xfPST9ZFtg",
+      "channelName": "箱根ターンパイク株式会社 Official YouTube Channel",
+      "video": "maMMEh-2Bsk",
+      "match": [
+        "芦ノ湖"
+      ],
+      "official": "https://www.youtube.com/@officialyoutubechannel7270",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 箱根ターンパイク株式会社 Official YouTube Channel, under the title \"富士山・芦ノ湖ライブカメラ　～箱根大観山・アネスト岩田ターンパイク箱根より～　/　Mt. Fuji and Lake Ashinoko Live Camera - from Hakone, Japan\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:fuji-satta",
+      "name": "Mount Fuji from Satta Pass",
+      "region": "Shizuoka, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.072,
+      "lon": 138.5409,
+      "channel": "UCkUdb6wh-TE9MK7Q2VTE5-A",
+      "channelName": "静岡市さった峠 ライブカメラ",
+      "video": "GsD9QQEKSzQ",
+      "match": [
+        "さった峠"
+      ],
+      "official": "https://www.youtube.com/@%E9%9D%99%E5%B2%A1%E5%B8%82%E3%81%95%E3%81%A3%E3%81%9F%E5%B3%A0%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 静岡市さった峠 ライブカメラ, under the title \"【LIVE】静岡市さった峠　広重の富士山 / Mt. Fuji (World Heritage Site): Live Streaming in Shizuoka City\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:matsumoto-castle",
+      "name": "Matsumoto Castle",
+      "region": "Matsumoto, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 36.2386,
+      "lon": 137.9689,
+      "channel": "UCi4RF7aKUxthUM7U0PcGWIw",
+      "channelName": "【公式】国宝松本城 / National Treasure \"Matsumoto Castle\"",
+      "video": "w1x2kIMp5OQ",
+      "match": [
+        "松本城"
+      ],
+      "official": "https://www.youtube.com/@matsumoto-castle",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 【公式】国宝松本城 / National Treasure \"Matsumoto Castle\", under the title \"🔴松本城ライブカメラ#2「黒門」/Matsumoto Castle Live Cam#2 - View from \"Kuromon\" black gate.\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:miyajima",
+      "name": "Miyajima",
+      "region": "Hiroshima, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 34.296,
+      "lon": 132.3198,
+      "channel": "UCRnFGOp_mjaCYEhMzsE2iHA",
+      "channelName": "【公式】HOME広島ニュース",
+      "video": "ihLs7YihtSM",
+      "match": [
+        "宮島"
+      ],
+      "official": "https://www.youtube.com/@home-news",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 【公式】HOME広島ニュース, under the title \"【LIVE】宮島ライブカメラ/Miyajima live camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:kintaikyo",
+      "name": "Kintaikyo Bridge",
+      "region": "Iwakuni, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 34.1676,
+      "lon": 132.1783,
+      "channel": "UC_LC3G1PYFx3FzeOehzz-lg",
+      "channelName": "錦帯橋課公式チャンネル",
+      "video": "tHwWcSdBjjY",
+      "match": [
+        "錦帯橋"
+      ],
+      "official": "https://www.youtube.com/@MrKintaikyo",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 錦帯橋課公式チャンネル, under the title \"錦帯橋ライブカメラ　Kintaikyo Bridge Live Stream\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:hakodate",
+      "name": "Hakodate from the mountain",
+      "region": "Hakodate, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 41.7591,
+      "lon": 140.7044,
+      "channel": "UCwJceIUpEJAkS7mVUJoEmYg",
+      "channelName": "ＦＭいるか",
+      "video": "s--MDmshT3I",
+      "match": [
+        "函館山"
+      ],
+      "official": "https://www.youtube.com/@FM807MHz",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, ＦＭいるか, under the title \"【LIVE】函館山ライブカメラ ／ Mt. Hakodate Ropeway Live Camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:aso-kusasenri",
+      "name": "Mount Aso and Kusasenri",
+      "region": "Kumamoto, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 32.8829,
+      "lon": 131.055,
+      "channel": "UCey3hahtkbKG9VrXTSotZoQ",
+      "channelName": "自然公園財団 阿蘇支部",
+      "video": "-DDn7lAxR-8",
+      "match": [
+        "草千里"
+      ],
+      "official": "https://www.youtube.com/@%E8%87%AA%E7%84%B6%E5%85%AC%E5%9C%92%E8%B2%A1%E5%9B%A3%E9%98%BF%E8%98%87%E6%94%AF%E9%83%A8",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 自然公園財団 阿蘇支部, under the title \"阿蘇中岳・草千里 4Kライブカメラ / Aso Nakadake and Kusasenri 4K Live Camera\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:tottori-dunes",
+      "name": "Tottori Sand Dunes",
+      "region": "Tottori, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 35.54,
+      "lon": 134.228,
+      "channel": "UCIXdQ-7gi2UObkYiaUhn8Qw",
+      "channelName": "鳥取砂丘チャンネル",
+      "video": "u7Zib_9HbUU",
+      "match": [
+        "鳥取砂丘"
+      ],
+      "official": "https://www.youtube.com/@%E9%B3%A5%E5%8F%96%E7%A0%82%E4%B8%98%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 鳥取砂丘チャンネル, under the title \"【LIVE】鳥取砂丘ライブ「ワイド」カメラ Tottori Sand Dunes\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:dogo-onsen",
+      "name": "Dōgo Onsen",
+      "region": "Matsuyama, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 33.852,
+      "lon": 132.7864,
+      "channel": "UClAtpDytL1hmOUeiJaNrHlQ",
+      "channelName": "【公式】道後温泉",
+      "video": "4_k-COgxl5E",
+      "match": [
+        "道後温泉本館"
+      ],
+      "official": "https://www.youtube.com/@%E5%85%AC%E5%BC%8F%E9%81%93%E5%BE%8C%E6%B8%A9%E6%B3%89",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 【公式】道後温泉, under the title \"道後温泉本館ライブカメラ（正面カメラ）\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:koyasan",
+      "name": "Mount Kōya",
+      "region": "Wakayama, Japan",
+      "cc": "JP",
+      "cat": "temple",
+      "lat": 34.2132,
+      "lon": 135.5803,
+      "channel": "UCRIIrdFTB6jdToXF8KkJQFQ",
+      "channelName": "テレビ和歌山【公式】",
+      "video": "XXVXVSLbjAk",
+      "match": [
+        "高野山"
+      ],
+      "official": "https://www.youtube.com/@telewaka5ch",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, テレビ和歌山【公式】, under the title \"【LIVE】高野山 情報カメラ／テレビ和歌山\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:hakata-station",
+      "name": "Hakata Station",
+      "region": "Fukuoka, Japan",
+      "cc": "JP",
+      "cat": "city",
+      "lat": 33.5897,
+      "lon": 130.4189,
+      "channel": "UCaHr0a1x8zmQ1dxanCeuesA",
+      "channelName": "朝日新聞LIVE",
+      "video": "yETDDgrE2E4",
+      "match": [
+        "博多駅"
+      ],
+      "official": "https://www.youtube.com/@LIVE-hr9eo",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 朝日新聞LIVE, under the title \"【LIVE】福岡・博多駅前ライブカメラ　Hakata station in Fukuoka, Kyushu 하카타 역 라이브\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:cat-island",
+      "name": "Yushima, the \"cat island\"",
+      "region": "Kumamoto, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 32.6028,
+      "lon": 130.3379,
+      "channel": "UC9pARxM8ajMNB0rA8xBamLg",
+      "channelName": "湯島猫島ありのまま",
+      "video": "g-tfZ65pdn4",
+      "match": [
+        "猫島"
+      ],
+      "official": "https://www.youtube.com/@yushima_nekoshima_arinomama",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 湯島猫島ありのまま, under the title \"【熊本】湯島「猫島」定点ライブカメラ / Yushima \"Cat Island\" in Kumamoto Live Camera【湯島猫島ありのまま】\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:wombat-zoo",
+      "name": "Wombats at Satsukiyama Zoo",
+      "about": "The zoo's own wombats, by day",
+      "region": "Ikeda, Japan",
+      "cc": "JP",
+      "cat": "nature",
+      "lat": 34.829,
+      "lon": 135.429,
+      "channel": "UC3fDjbb2JVIX6rOLNNqctow",
+      "channelName": "【公式】五月山動物園 ウォンバットてれび",
+      "video": "m0zx7vPJtC0",
+      "match": [
+        "ウォンバット"
+      ],
+      "official": "https://www.youtube.com/@wombattv",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, 【公式】五月山動物園 ウォンバットてれび, under the title \"Satsukiyama DAYZOO　ウォンバットライブカメラ　～世界で唯一のウォンバットのライブ映像をお届け～\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Asia/Tokyo"
+    },
+    {
+      "id": "yt:kruger-skukuza",
+      "name": "Skukuza, Kruger National Park",
+      "region": "South Africa",
+      "cc": "ZA",
+      "cat": "nature",
+      "lat": -24.991,
+      "lon": 31.5968,
+      "channel": "UCuoNAKa3P0QR1Lw9QdpmoVg",
+      "channelName": "Africam",
+      "video": "QDcUbYHgme4",
+      "match": [
+        "Skukuza"
+      ],
+      "official": "https://www.youtube.com/@Africamvideos",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Africam, under the title \"Skukuza Live Wildlife Camera | Kruger Shalati, South Africa\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Africa/Johannesburg"
+    },
+    {
+      "id": "yt:tembe",
+      "name": "Tembe Elephant Park",
+      "about": "Wild animals at a waterhole or river. Pinned near the place, not at the camera",
+      "region": "South Africa",
+      "cc": "ZA",
+      "cat": "nature",
+      "lat": -26.9651,
+      "lon": 32.4652,
+      "channel": "UCuoNAKa3P0QR1Lw9QdpmoVg",
+      "channelName": "Africam",
+      "video": "gdrNUUf-cQw",
+      "match": [
+        "Tembe"
+      ],
+      "official": "https://www.youtube.com/@Africamvideos",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Africam, under the title \"Tembe Elephant Park | Wildlife Live Stream\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Africa/Johannesburg"
+    },
+    {
+      "id": "yt:mara-river",
+      "name": "Mara River crossing",
+      "about": "Wild animals at a waterhole or river. Pinned near the place, not at the camera",
+      "region": "Maasai Mara, Kenya",
+      "cc": "KE",
+      "cat": "nature",
+      "lat": -1.53,
+      "lon": 35.02,
+      "channel": "UCuoNAKa3P0QR1Lw9QdpmoVg",
+      "channelName": "Africam",
+      "video": "BaEFc79IMCA",
+      "match": [
+        "Mara River Main"
+      ],
+      "official": "https://www.youtube.com/@Africamvideos",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Africam, under the title \"LIVE: Mara River Main Crossing | Masai Mara Wildlife Cam 24/7\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Africa/Nairobi"
+    },
+    {
+      "id": "yt:amboseli",
+      "name": "Amboseli waterhole, Kilimanjaro",
+      "about": "Wild animals at a waterhole or river. Pinned near the place, not at the camera",
+      "region": "Kenya",
+      "cc": "KE",
+      "cat": "nature",
+      "lat": -2.74,
+      "lon": 37.25,
+      "channel": "UCuoNAKa3P0QR1Lw9QdpmoVg",
+      "channelName": "Africam",
+      "video": "XyPU5-pNg5E",
+      "match": [
+        "Tortilis"
+      ],
+      "official": "https://www.youtube.com/@Africamvideos",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, Africam, under the title \"Live from Tortilis Camp | Amboseli Waterhole with Mount Kilimanjaro\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Africa/Nairobi"
+    },
+    {
+      "id": "yt:namib-desert",
+      "name": "Namib Desert waterhole",
+      "about": "Wild animals at a waterhole or river. Pinned near the place, not at the camera",
+      "region": "Namibia",
+      "cc": "NA",
+      "cat": "nature",
+      "lat": -24.1163,
+      "lon": 15.9047,
+      "channel": "UC9X6gGKDv2yhMoofoeS7-Gg",
+      "channelName": "NamibiaCam",
+      "video": "ydYDqZQpim8",
+      "match": [
+        "Namib Desert"
+      ],
+      "official": "https://www.youtube.com/@NamibiaCam",
+      "evidence": "Live on the camera owner's or broadcaster's own channel, NamibiaCam, under the title \"Namibia: Live stream in the Namib Desert\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
+      "tz": "Africa/Windhoek"
     }
   ]
 }

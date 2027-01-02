@@ -60,7 +60,12 @@ count as "not checked", never as broken, and those two servers get fewer request
 
 Add it to `sources/youtube.json` with the channel id, the position, and `official`: a page of the
 place itself (its website) that shows or links the same stream. Without that page it is not added.
-A road or street camera must be streamed by its own owner, on the owner's own channel or website.
+A road, street, city or nature camera must be streamed by its own owner, or by the broadcaster that
+runs it, on their own channel or website, and that channel must allow embedding.
+
+Give `match` (words in the stream's title) with `video` when a channel has several streams or starts
+them again under new addresses. Every hour `.github/workflows/streams.yml` finds the new address of a
+stream that has moved (`finder/refresh.mjs`).
 
 ## The finder
 

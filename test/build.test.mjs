@@ -78,7 +78,7 @@ test('build: tiles, index, report and page from every source, with checks', asyn
   assert.equal(t.stale, 1, 'the DriveBC photo five hours old');
   assert.equal(t.untested, 1 + readList().length, 'the YouTube streams (live needs the API key) and the Finnish camera whose server refused the check (429)');
   assert.equal(t.providerOff, 1 + 1 + 1 + 1, 'fi removed, tfl unavailable, caltrans out of service, bc off');
-  assert.deepEqual(t.countries, ['CA', 'FI', 'GB', 'HK', 'IN', 'US']);
+  assert.deepEqual(t.countries, [...new Set(['CA', 'FI', 'GB', 'HK', 'IN', 'US', ...readList().map((e) => e.cc).filter(Boolean)])].sort());
   assert.equal(t.india, readList().filter((e) => e.cc === 'IN').length + PAGES.length);
   const on = report.sources.find((s) => s.id === 'on511');
   assert.equal(on.status, 'needs key');
