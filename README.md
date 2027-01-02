@@ -6,6 +6,7 @@ A GitHub Action rebuilds it every 3 hours and publishes it with GitHub Pages:
 - https://satyam8h.github.io/disha-live-data/ : a summary page with the latest counts
 - `v1/index.json` : every 4° square that has cameras, with counts, and the credits of each source
 - `v1/tiles/<x>_<y>.json` : the cameras in one square
+- `v1/world.json` : the live streams of places outside India, in one file, for the app's "Live around the world" list
 - `v1/report.json` : the coverage report (what is listed, what was seen working)
 
 ## What goes in, and what never does

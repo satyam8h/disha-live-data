@@ -18,6 +18,7 @@ import { normalize } from './lib/record.mjs';
 import { dedupe } from './lib/dedupe.mjs';
 import { pickForCheck, runChecks, reclassify } from './lib/check.mjs';
 import { buildTiles } from './lib/tiles.mjs';
+import { buildWorld } from './lib/world.mjs';
 import { buildReport } from './lib/report.mjs';
 import { renderPage } from './lib/page.mjs';
 import { SOURCES, REJECTED } from './sources.mjs';
@@ -121,6 +122,7 @@ export async function build(env = process.env) {
   fs.rmSync(path.join(OUT, 'v1'), { recursive: true, force: true });
   const { tiles, cells } = buildTiles(kept, status);
   for (const [key, list] of tiles) writeJSON(path.join(OUT, 'v1', 'tiles', `${key}.json`), { build: buildId, cell: key, cameras: list });
+  writeJSON(path.join(OUT, 'v1', 'world.json'), { build: buildId, generated, cameras: buildWorld(kept, status, youtube.readList()) });
   const srcMeta = {};
   for (const s of sources) if (s.published) srcMeta[s.id] = { ...SOURCES[s.id], key: undefined };
   writeJSON(path.join(OUT, 'v1', 'index.json'), {
