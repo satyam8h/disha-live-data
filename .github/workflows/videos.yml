@@ -3,7 +3,7 @@ name: Videos of places
 # Once a week: reads the lists of the official tourism channels (videos/channels.json) and works out which place each
 # video is about (videos/match.py). YouTube lets an app keep such lists for 30 days at most, so the files are made anew
 # each time, and Disha does not use files older than that. The result is one commit on the branch videos-data, which
-# build.yml puts on the site. Needs the YOUTUBE_API_KEY secret; takes about 180 of its 10,000 units, and no searches.
+# build.yml puts on the site. Needs the YOUTUBE_API_KEY secret; takes about 750 of its 10,000 units, and no searches.
 
 on:
   schedule:

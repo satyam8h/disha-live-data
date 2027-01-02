@@ -20,8 +20,11 @@ test('videos: titles go to the right place, or nowhere', () => {
 import csv,gzip,io,json,sys
 sys.path.insert(0,'videos')
 import match as m
-g=m.Gazetteer(list(csv.DictReader(io.TextIOWrapper(gzip.open('videos/gazetteer.csv.gz'),encoding='utf8'))))
-print(json.dumps([[r['name'] for r,*_ in m.match(g,s,t)] for s,t in json.load(sys.stdin)]))`;
+G={}
+def g(s):
+    if s not in G: G[s]=m.Gazetteer(list(csv.DictReader(io.TextIOWrapper(gzip.open(f'videos/places/{s}.csv.gz'),encoding='utf8'))),s)
+    return G[s]
+print(json.dumps([[r['name'] for s in ([s] if s!='*' else m.about(t)) for r,*_ in m.match(g(s),s,t)] for s,t in json.load(sys.stdin)]))`;
   const cases = [
     ['bihar', 'Baba Hariharnath Temple | The Spiritual Soul of Sonepur Mela, Bihar', /Hariharnath/],
     ['bihar', 'Darbhanga House, Patna | The Royal Heritage of Bihar on the Banks of the Ganga', /^Darbhanga House$/],
@@ -29,6 +32,11 @@ print(json.dumps([[r['name'] for r,*_ in m.match(g,s,t)] for s,t in json.load(sy
     ['kerala', 'Thangassery Fort | #RediscoverTheHeritage | Kerala 365 | Kerala Tourism', /Thangassery/], ['kerala', 'Munnar | #BucketListDestinations | Kerala 365 | Kerala Tourism', /^Munnar$/],
     ['kerala', 'Ambalappuzha Sreekrishna Temple | Kerala Temples Series #1', null], ['kerala', 'Prawns Ilayada | Malabar Cuisine | Kerala Culinary Tourism', null], ['bihar', 'महिला रोजगार योजना', null],
     ['bihar', 'Shri Abhay Kumar Singh, Tourism Secretary at Kesaria Stupa | Bihar Tourism', null], ['bihar', 'August in Bihar | Let Your Journey Set the Mood', null], ['kerala', 'Festivals of Kerala', null],
+    ['rajasthan', 'Discover Bhangarh Fort | Rajasthan Tourism | Rajasthan', /Bhangarh/], ['gujarat', 'Gir National Park | Khushboo Gujarat Ki - Hindi | Gujarat Tourism', /^Gir National Park$/], ['andhra_pradesh', 'Borra Caves | #andhrapradesh #travel', /^Borra Cave/],
+    ['uttar_pradesh', 'Monsoon Unveils the Most Enchanting Side of the Taj Mahal', /^Taj Mahal$/], ['ladakh', 'Pangong Tso', /angong/], ['karnataka', 'ಬೀದರ್ ಕೋಟೆ, ಬೀದರ್ ಜಿಲ್ಲೆ.', /Bidar Fort/],
+    ['*', 'Munnar || Kerala || Incredible India', /^Munnar$/], ['*', 'Different Faces Of India - Rich Culture Unplugged!', null],
+    ['andhra_pradesh', 'Why Andhra Pradesh Is Your Next Holiday Destination | Holiday in Andhra Pradesh', null], ['madhya_pradesh', 'Thank you, @someone, for sharing your amazing experience with us!', null], ['haryana', '#SurajKundKeKisse Episode 30 l Crafts from Cape Verde', null],
+    ['andhra_pradesh', 'MP C.M. Ramesh Garu Speech at Anakapalle Utsav Muthyalamma Palem Beach Event', null], ['jharkhand', 'Visit from Sikkim | Film City', null],
   ];
   const got = JSON.parse(execFileSync('python3', ['-c', py], { input: JSON.stringify(cases.map((c) => c.slice(0, 2))) }));
   cases.forEach(([, title, want], i) => (want ? assert.match(got[i].join(';'), want, title) : assert.deepEqual(got[i], [], title)));
