@@ -21,6 +21,12 @@ list, or an official stream:
 | Hong Kong Transport Department | photos, about every 2 min | DATA.GOV.HK terms |
 | DriveBC (British Columbia) | photos | Open Government Licence – BC |
 | Transport for NSW (Australia) | photos | Creative Commons Attribution |
+| Iowa DOT | live video streams and photos | CC BY 4.0 |
+| Maryland CHART | live video streams | Maryland open data, with acknowledgement |
+| Taiwan Highway Bureau | photos | Open Government Data License 1.0 |
+| City of Austin | photos | public domain |
+| City of Toronto | photos | Open Government Licence – Toronto |
+| City of Calgary | photos | Open Government Licence – City of Calgary |
 | Ontario 511 | photos (needs a free key) | Open Government Licence – Ontario |
 | YouTube, picked by hand | official live streams (temples, roads) | YouTube's player and terms |
 | AQI.in, picked by hand | a pin and a link to its live page, no picture (`sources/pages.json`) | feeds belong to AQI.in; link only |
