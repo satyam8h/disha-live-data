@@ -212,7 +212,7 @@ def main():
             k = k[:4]; n += len(k)
             reach = vs[0]['reach'] or {'district': 60000, 'city': 15000, 'town': 9000}.get(kind, 5000 if area else 15000 if re.search(r'reserve|protected|wild|lake|water$|island', kind) else 1500)
             names = [x for x in dict.fromkeys(x for o in vs for x in [o['name'], *o['names']]) if len(x) < 90][:12]
-            places.append({'la': vs[0]['lat'], 'lo': vs[0]['lon'], 'r': reach, **({'a': 1} if area else {}), 'n': names, 'v': [[o['v'], o['t'], o['s'], int(o['y'][:4]), o['c']] for o in k]})
+            places.append({'la': vs[0]['lat'], 'lo': vs[0]['lon'], 'r': reach, **({'a': 1} if area else {'k': next((x for x in ('beach', 'waterfall', 'temple', 'peak', 'hill', 'dam', 'museum', 'fort', 'palace', 'park', 'island', 'church', 'cave', 'lake') if x in kind), '')}), 'n': names, 'v': [[o['v'], o['t'], o['s'], int(o['y'][:4]), o['c']] for o in k]})
         json.dump({'at': at, 'by': {c['c']: c['name'] for c in chan.values() if c['state'] == st}, 'places': places}, open(os.path.join(sys.argv[2], f'{st}.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
         print(st, len(places), 'places')
     print(len(L), 'videos,', len({o['v'] for o in out}), 'matched,', n, 'shown', collections.Counter(o['why'] for o in out))
