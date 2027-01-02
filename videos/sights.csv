@@ -1,0 +1,206 @@
+state|title|kind|lat|lon|reach|names
+bihar|de[ov] s(ur|un)|देव सूर्य|temple|24.6588|84.4369|1500|Deo Surya Mandir Deo/Deo Sun Temple/Surya Mandir Deo/Sun Temple/देव सूर्य मंदिर/सूर्य मंदिर
+bihar|gurpa hill|hill|24.5469|85.3005|3000|Gurpa Mountain/Gurpa Hill/Gurpa Peak/गुरपा पर्वत
+bihar|valmiki tiger|\bVTR\b|wild|27.3710|84.3001|45000|Valmiki Tiger Reserve/Valmiki WLS/Tiger Reserve/Valmiki National park/Valmiki Wildlife Sanctuary/वाल्मीकि टाइगर रिजर्व
+bihar|iskcon temple|इस्कॉन मंदिर|temple|25.6081|85.1344|1500|ISKCON Temple Patna/ISKCON Temple/ISKCON Patna/ISKCON/इस्कॉन मंदिर
+bihar|hariharnath|हरिहरनाथ|temple|25.6843|85.1877|1500|Baba Hariharnath mandir/Hariharnath Temple/Hariharnath Mandir/हरिहरनाथ मंदिर
+bihar|सोमेश्वरनाथ धाम|someshwar ?nath|temple|26.5495|84.6657|2500|Someshwar Nath Dham/Someshwar Nath Mandir/Someshwarnath Temple/सोमेश्वरनाथ धाम
+bihar|बड़ी दरगाह|badi dargah|mosque|25.1813|85.5199|2000|Badi Dargah/Bari Dargah/Dargah of Makhdoom Sharfuddin/बड़ी दरगाह
+bihar|punaura|पुनौरा|temple|26.5874|85.4665|1500|Punaura Dham/Janki Janmabhoomi Mandir/Maa Sita Janmabhoomi Mandir Punaura Dham/पुनौरा धाम
+bihar|haleshwar|हेलेश्वर|temple|26.6338|85.4846|1500|Haleshwar Sthan/Haleshwarnath Temple/हलेश्वर स्थान
+bihar|shyama mai|श्यामा माई|temple|26.1605|85.8999|1500|Shyama Mai Temple/Shyama Kali Temple/श्यामा माई मंदिर
+bihar|ashoka?n? pillar.*vaishali|ashoka pillar . vaishali|kolhua|pillar|26.0140|85.1090|1500|Ashoka Pillar/Ashokan Pillar/Kolhua/अशोक स्तंभ
+bihar|rampurva|rampurwa|pillar|27.2700|84.4995|1500|Rampurwa Ashoka Pillars/Ashoka Pillar
+bihar|garib ?nath|गरीबनाथ|temple|26.1247|85.3914|1500|Shri Garib Nath Mandir/Baba Garib Nath Temple/Garibnath Temple/गरीबनाथ मंदिर
+bihar|jal mandir|temple|25.0914|85.5389|1500|Jal Mandir/Pawapuri Jal Mandir/जल मंदिर
+bihar|pandu pokhar|park|25.0260|85.4173|4500|Pandu Pokhar/PanduPokhar/पांडु पोखर
+bihar|ghora ?katora|lake|25.0180|85.4983|4000|Ghora katora lake/Ghora Katora/घोड़ा कटोरा झील
+bihar|(ruins|site|ancient) .*nalanda|nalanda university ruins|nalanda mahavihara|ruins|25.1368|85.4438|1500|Nalanda mahavihara/Nalanda Mahavihara/Nalanda University Ruins/Ruins of Nalanda University/Ancient Nalanda University/Archaeological Site of Nalanda Mahavihara/नालंदा महाविहार
+bihar|^(?!.*(vaishali|वैशाली)).*(vishwa ?shanti stupa|विश्व शांति स्तूप)|stupa|25.0045|85.4445|1500|Vishwa Shanti Stupa/World Peace Pagoda/Peace Pagoda/विश्व शांति स्तूप
+bihar|g[r]?idh[r]?a ?kuta|vulture peak|hill|25.0025|85.4490|1500|Griddhakuta/Gridhakuta Hill/Gridhakut/Vulture Peak/गृद्धकूट पर्वत
+bihar|hiuen tsang|memorial|25.1450|85.4540|2500|Xuan Zang Memorial/Hiuen Tsang Memorial Hall/Xuanzang Memorial Hall
+bihar|shringi rishi|temple|25.1677|86.0956|4000|Baba Shringirishi Dham/Shringi Rishi Dham/श्रृंगी ऋषि धाम
+bihar|jana?ki (temple|mandir)|जानकी मंदिर|temple|26.5955|85.4971|1500|janki mandir/Janaki Temple/Janki Mandir/जानकी मंदिर
+bihar|nagi.?nakti|nagi dam|wild|24.8143|86.4095|8000|Nagi Dam WLS/Nakti Dam WLS/Nagi Bird Sanctuary/Nakti Bird Sanctuary/Nagi Dam Bird Sanctuary/Nakti Dam Bird Sanctuary
+bihar|kumhrar|park|25.5991|85.1850|1500|Kumhrar Excavation Park/Kumhrar Park/Kumhrar/कुम्हरार
+bihar|hari ?mandir ji|हरिमंदिर|harmandir|gurudwara|25.5961|85.2298|1500|Takht Shri Harmandir Ji Patna Sahib/Takht Sri Harimandir Ji/Takhat Sri Patna Sahib/तख्त श्री हरिमंदिर जी पटना साहिब
+bihar|सीता कुंड.*मुंगेर|sita kund.*munger|kund|25.3683|86.5375|3000|Sitakund/Sita Kund/सीता कुंड
+bihar|badi patan ?devi|बड़ी पटन देवी|temple|25.6053|85.2063|1500|Patan Devi/Shaktipeeth Bari Patan Devi Mandir/Shri Badi Patan Devi Temple/Badi Patan Devi/पटन देवी/बड़ी पटन देवी मंदिर
+bihar|राजनगर .*काली|rajnagar|palace|26.4048|86.1717|1500|Rajnagar Palace/Navlakha Palace/Rajnagar Kali Temple/Rajnagar Kali Mandir/नौलखा महल, मधुबनी
+bihar|bh[ie]+m ?bandh|भीमबांध|wild|25.1486|86.3579|18000|Bhimbandh WLS/Bhimbandh Wildlife Sanctuary/Bhimbandh/भीमबांध अभयारण्य
+bihar|patna zoo|sanjay gandhi|park|25.5992|85.1005|1800|Sanjay Gandhi Jaivik Udyan/Patna Zoo/Sanjay Gandhi Biological Park/संजय गांधी जैविक उद्यान
+bihar|rajdhani vatika|eco park.{0,4}patna|patna.{0,4}eco park|park|25.6018|85.1151|1500|Rajdhani Vatika/Eco park/Eco Park Patna/ECO Park Patna/राजधानी वाटिका
+bihar|bhitiharwa|math|27.2387|84.4895|1500|Bhitiharwa (Champaran) Gandhi Ashram/Bhitiharwa Ashram/Bhitiharwa Gandhi Ashram/भितिहरवा आश्रम
+bihar|kesar?iya stupa|kesaria stupa|केसरिया स्तूप|stupa|26.3342|84.8549|1500|Kesariya stupa/Kesaria Stupa/केसरिया स्तूप
+bihar|vikramshila.*(dolphin|sanctuary)|dolphins? .*vikramshila|wild|25.2876|86.9899|15000|Vikramshila Gangetic Dolphin WLS/Vikramshila Gangetic Dolphin Sanctuary/Vikramshila Dolphin Sanctuary
+bihar|bihar museum|बिहार संग्रहालय|museum|25.6078|85.1204|1500|Bihar Museum/बिहार संग्रहालय
+bihar|patna museum|पटना संग्रहालय|museum|25.6125|85.1330|1500|Patna Museum/पटना संग्रहालय
+bihar|golghar|गोलघर|memorial|25.6203|85.1395|1500|Golghar/गोलघर
+bihar|rohtas ?gar?h|रोहतासगढ़|fort|24.6234|83.9178|4000|Rohtasgarh Fort/रोहतास दुर्ग
+bihar|shergarh|fort|24.8303|83.7303|2500|Shergarh Fort
+bihar|mandar (hill|parvat)|मंदार पर्वत|hill|24.8400|87.0330|3000|Mandar Parvat/Mandar Hill/Mandar Hills/मंदार पर्वत
+bihar|brahma?yoni|bramhayoni|brahmayoni|hill|24.7702|84.9846|2000|Brahmayoni Hill/Brahmayoni Temple/Brahmayoni/ब्रह्मयोनि
+bihar|venuvan|japani? (mandir|temple).*rajgir|temple|25.0157|85.4156|1500|Venuvan Japanese temple/Japanese Temple
+bihar|veerayatan|museum|25.0135|85.4090|3000|Veerayatan/Veerayatan Museum
+bihar|kundalpur|temple|25.1475|85.4480|1500|Kundalpur Digamber Jain Temple/Kundalpur Mandir/Kundalpur Jain Temple
+bihar|kanwar lake|kabartal|lake|25.6100|86.1400|9000|Kanwar Lake Bird Sanctuary/Kanwar Lake/Kabar Taal/कांवर झील
+bihar|lachhuar|temple|24.9147|86.0147|2500|Lachhuar Shwetambar Jain Temple/Lachhuar Temple
+bihar|kusheshwar|कुशेश्वर|temple|25.8324|86.2805|3000|Kusheshwar Asthan/Kusheshwar Nath Temple/कुशेश्वर स्थान
+bihar|odh?a?h?ni ?dam|odhni lake|dam|24.8349|86.8137|3000|Odhni Dam/Odhani Dam/ओढ़नी डैम
+kerala|muzhap+ilang+ad|beach|11.7944|75.4433|4000|Muzhappilangad Beach/Muzhappilangad Drive-in Beach/Muzhappilangad/മുഴപ്പിലങ്ങാട്
+bihar|vishwa ?shanti stupa.*vaishali|vaishali.*shanti stupa|stupa|25.9921|85.1150|1500|Vishwa Shanti Stupa/विश्व शांति स्तूप
+bihar|planetarium|तारामंडल|planterium|museum|25.6112|85.1322|1500|Indira Gandhi Planetarium/Patna Planetarium/Taramandal/तारामंडल
+bihar|glass.{0,5}bridge|nature safari|skywalk|park|25.0140|85.4240|5000|Glass Bridge Rajgir/Rajgir Glass Bridge/Glass Sky Bridge/Glass Bridge/Rajgir Nature Safari/Nature Safari
+bihar|(zoo|wildlife) safari|park|25.0140|85.4240|6000|Rajgir Zoo Safari/Zoo Safari Rajgir/Zoo Safari/Rajgir Wildlife Safari
+bihar|brahma?m? ?kund|ब्रह्म ?कुंड|kund|25.0210|85.4200|3000|Brahmakund/Brahma Kund/Brahmakund Rajgir/ब्रह्मकुंड
+bihar|मेंहदार|mahendr?a ?nath|महेंद्रनाथ मंदिर|temple|26.0129|84.3889|7000|Mahendranath Shiv Mandir/Mahendranath Temple/Mahendra Nath Mandir/Mehdar Shiv Mandir/महेंद्रनाथ मंदिर
+gujarat|\bgir (national|forest)|lions? .*\bgir\b|lion cubs in gir|playful lion|national_park|21.1243|70.8242|25000|Gir National Park/Gir National Park and Wildlife Sanctuary/Sasan Gir/Gir Forest National Park
+gujarat|sun temple.*modhera|modhera sun temple|glow of modhera|temple|23.5834|72.1331|1500|Modhera Sun Temple/Sun Temple, Modhera/Modhera Sun temple/Sun Temple
+gujarat|bhavnath (mahadev )?temple|temple|21.5274|70.5018|2500|Bhavnath Mahadev Temple/Shri Bhavnath Mahadev Mandir Girnar/Bhavnath Mahadev Mandir/Bhavnath Temple
+gujarat|^girnar\b(?!.*(bhavnath|safari))|peak|21.5275|70.5333|4000|Girnar/Girnar Hills/Mount Girnar/Girnar Hill
+gujarat|pavagadh|temple|22.4616|73.5119|3500|Kalika Mata Temple/Pavagadh/Pavagadh Hill/Mahakali Temple/Kalika Mata Mandir/Mahakali Mandir
+gujarat|mahabat (khan )?maqbara|tomb|21.5272|70.4602|1500|Mahabat Maqbara/Mahabat Khan Maqbara/Mahabat Maqbara Palace/Bahauddin Maqbara
+gujarat|chamunda mata.*chotila|temple|22.4199|71.2101|2500|Chotila Chamunda Mata Temple/Chamunda Mata Temple/Chotila/Chamunda Mataji Temple
+gujarat|atal bridge|bridge|23.0230|72.5740|2000|Atal Bridge/Atal Pedestrian Bridge/Atal Foot Over Bridge
+gujarat|wild ass sanctuary|protected|23.3500|71.6333|60000|Indian Wild Ass Sanctuary/Wild Ass Sanctuary/Wild Ass Wildlife Sanctuary/Indian Wild Ass Wildlife Sanctury
+gujarat|nal ?sarovar|lake|22.8100|72.0450|15000|Nal Sarovar Bird Sanctuary/Nal Sarovar/Nalsarovar Bird Sanctuary/Nal Sarovar Lake
+gujarat|marine national park|national_park|22.4700|69.6200|45000|Marine National Park/Marine National Park, Gulf of Kutch/Gulf of Kutch Marine National Park
+gujarat|hatkeshwar.*(vadnagar|temple)|temple|23.7869|72.6347|2000|Hatkeshwar Mahadev Heritage Temple/Hatkeshwar Mahadev Temple/Hatkeshwar Temple
+gujarat|^narayan sarovar|lake|23.6736|68.5396|3000|Narayan Sarovar/Narayan Sarovar Temple
+gujarat|sudar(sh|s)an setu|bridge|22.4560|69.0850|5000|Sudarshan Setu/Okha Beyt Dwarka Signature Bridge/Signature Bridge
+gujarat|dinosaur (fossil park|museum)|park|23.0565|73.3435|6000|Balasinor Dinosaur Fossil Park/Dinosaur Fossil Park/Dinosaur Museum/Raiyoli Dinosaur Fossil Park
+gujarat|aa?ina mahal|palace|23.2553|69.6687|1500|Aina Mahal/Aaina Mahal
+gujarat|bai harir|stepwell|23.0407|72.6054|1500|Dada Hari Step Well/Bai Harir Vav/Dada Harir Stepwell/Bai Harir ni Vav/Dada Hari Vav
+gujarat|nageshwar temple|temple|22.3359|69.0870|3000|Nageshwar Jyotirlinga/Nageshwar Temple/Nageshwar Mahadev Temple/Nageshvara Jyotirlinga
+andhra_pradesh|kailasagiri|park|17.7492|83.3418|3000|Kailasagiri/Kailasagiri Park/Kailasagiri Hill/Kailasagiri Hills
+andhra_pradesh|bheemili beach|beach|17.8905|83.4555|3500|Bheemili Beach/Bheemunipatnam Beach/Bhimili Beach
+andhra_pradesh|sea harrier museum|museum|17.7172|83.3284|1500|VMRDA Sea Harrier Museum/Sea Harrier Museum
+andhra_pradesh|^rk beach|beach|17.7142|83.3237|3000|RK Beach/Ramakrishna Beach/Rama Krishna Beach/R K Beach
+andhra_pradesh|vontimitta|temple|14.3938|79.0265|2000|Sri Kodandarama Temple/Kodandarama Temple/Vontimitta Kodandarama Temple/Sri Kodanda Rama Swamy Temple
+goa|fort aguada|fort|15.4920|73.7737|2000|Fort Aguada/Aguada Fort/Aguada Fortress/Aguada Jail Museum/Fort Aguada Jail Museum
+goa|palolem beach|beach|15.0100|74.0230|3000|Palolem Beach/Palolem
+karnataka|ka(u)?pu? beach|beach|13.2250|74.7360|3000|Kaup Beach/Kapu Beach
+karnataka|lotus mahal|palace|15.3203|76.4714|1500|Lotus Mahal/Kamala Mahal
+karnataka|durga temple.*aihole|aihole.*durga temple|temple|16.0206|75.8820|1500|Durga temple/Durga Temple/Durga Temple, Aihole
+karnataka|anjanadri|hill|15.3521|76.4705|2500|Anjanadri Hill/Anjanadri Hills/Anjanadri Betta/Anjaneya Hill/Anjaneya Temple
+karnataka|karinje(sh|s)w?ara|temple|12.9141|75.0596|12000|Sri Karinjeshwara Temple/Karinjeshwara Temple/Karinja Temple
+karnataka|varanga jain|temple|13.3962|75.0085|2000|Varanga Kere Basadi/Varanga Jain Temple/Kere Basadi/Varanga Jain Basadi
+karnataka|malpe beach|beach|13.3580|74.7010|3500|Malpe Beach
+karnataka|mattu beach|beach|13.2700|74.7320|4000|Mattu Beach
+karnataka|tadiandamol|peak|12.2176|75.6088|7000|Tadiandamol/Tadiandamol Peak/Thadiyandamol
+karnataka|doddagaddavalli|temple|13.0985|76.0036|2500|Lakshmi Devi Temple/Lakshmi Temple, Doddagaddavalli/Lakshmi Devi Temple, Doddagaddavalli/Lakshmidevi Temple
+karnataka|hosaholalu|temple|12.6423|76.4790|1500|Laxminarayana temple, Hosaholalu/Lakshminarayana Temple/Lakshminarayana Temple, Hosaholalu
+karnataka|mallalli|waterfall|12.6812|75.7237|3000|Mallalli Falls/Mallalli Waterfalls
+karnataka|devh?anahalli fort|fort|13.2493|77.7099|1500|Devanahalli Fort
+karnataka|\bom beach|beach|14.5191|74.3223|2500|Om Beach
+karnataka|murd[a-z]*shwara? .*temple|temple|14.0939|74.4850|2000|Murudeshwara Temple/Murudeshwar Temple/Murdeshwar Temple
+karnataka|keshava temple somanath|somanathapura temple|temple|12.2757|76.8816|1500|Keshava Temple/Chennakeshava Temple/Keshava Temple, Somanathapura/Chennakesava Temple, Somanathapura
+karnataka|belur[u]? channakeshava|temple|13.1629|75.8605|1500|Chennakeshava Temple/Channakeshava Temple/Chennakesava Temple, Belur
+jammu_and_kashmir|tulip (garden|bloom)|garden|34.0967|74.8809|2000|Indira Gandhi Memorial Tulip Garden/Tulip Garden/Model Floriculture Center
+jammu_and_kashmir|gurez|valley|34.6450|74.7082|30000|Gurez Valley/Gurais Valley/Gurez
+jammu_and_kashmir|glorious verinag|garden|33.5362|75.2490|2000|Verinag Mughal Garden/Verinag Spring/Verinag/Verinag Garden
+jharkhand|baba baidyanath|बैद्यनाथ धाम|देवघर धाम|temple|24.4927|86.6999|1500|Baidyanathdham/Baidyanath Dham/Baba dham/Baidyanath Temple/Baba Baidyanath Dham/बैद्यनाथ धाम
+jharkhand|tilaiya dam|dam|24.3243|85.5210|9000|Tilaiya Dam/Tilaiya Dam Reservoir
+jharkhand|^jonha falls|waterfall|23.3420|85.6084|2000|Jonha Falls/Gautamdhara Falls
+jharkhand|rock garden ranchi|park|23.4036|85.3132|1500|Rock Garden
+jharkhand|त्रिकुट पर्वत|hill|24.4983|86.8369|3000|Trikut Hill/Trikut Parvat/Trikuta Parvata/Trikut Pahar
+ladakh|^shanti stupa|stupa|34.1738|77.5749|1500|Shanti Stupa
+ladakh|hemis national park|national_park|33.9000|77.4500|45000|Hemis National Park/Hemis Naional Park
+ladakh|thiskey monastery|monastery|34.0567|77.6667|2000|Thiksey Gompa/Thiksey Monastery
+madhya_pradesh|\bpench\b|national_park|21.7391|79.3368|25000|Pench National Park/Pench Tiger Reserve/Pench WLS/Indira Priyadarshini Pench National Park
+madhya_pradesh|sharda.*(maihar|temple)|maihar.*sharda|मैहर|temple|24.2786|80.7153|7000|Maa Sharda Mandir/Sharda Mata Mandir/Maa Sharda Devi Temple/Sharda Devi Temple/Maihar Mata Mandir/Maa Sharda Temple
+madhya_pradesh|bhoj(eshwar|pur).*(mahadev|shiv)|भोजपुर शिव|temple|23.1003|77.5800|1500|Bhojeshwar/Bhojeshwar Temple/Bhojpur Temple/Bhojpur Shiv Mandir/Bhojeshwar Mahadev Temple
+madhya_pradesh|harsiddhi|हरसिद्धि|temple|23.1845|75.7650|1500|Harsiddhi Temple/Harsiddhi Mata Temple/Maa Harsiddhi Temple/Harsiddhi Mata Mandir
+madhya_pradesh|chaturbhuj temple.*(orchha|devotion)|temple|25.3501|78.6399|1500|Chaturbhuj Temple/Chaturbhuj Temple, Orchha
+madhya_pradesh|la(ksh|x)mi ?narayan temple.*orchha|orchha.*la(ksh|x)mi ?narayan temple|temple|25.3545|78.6345|2000|Lakshmi Narayan Temple/Laxmi Narayan Temple/Lakshminarayan Temple
+madhya_pradesh|dharm?m?a?rajeshwar|temple|24.1940|75.4989|2000|Dharmrajeshwar/Dharmarajeshwar Temple/Dhamnar Brahmanical Caves/Dhamnar Caves
+madhya_pradesh|ekatma? dham|statue of oneness|monument|22.2470|76.1470|4000|Statue of Oneness/Ekatma Dham
+madhya_pradesh|rajwada (palace|&)|splendour at rajwada|palace|22.7180|75.8548|1500|Rajwada Palace/Rajwada/Rajwada palace
+madhya_pradesh|खजराना|temple|22.7312|75.9081|1500|Khajrana Ganesh Mandir/Khajrana Ganesh Temple/खजराना गणेश मंदिर
+madhya_pradesh|bhopal tribal museum|unique tribal museum|^tribal museum अब|museum|23.2344|77.3848|1500|Madhya Pradesh Tribal Museum/Tribal museum/Tribal Museum
+madhya_pradesh|manav sangrahalaya|museum|23.2329|77.3788|2500|Indira Gandhi Rashtriya Manav Sangrahalaya/Museum of Man/National Museum of Mankind
+madhya_pradesh|bee falls? pachmarhi|waterfall|22.4743|78.4082|2000|Bee Fall/Bee Falls
+madhya_pradesh|mahakal(eshwar)? temple.*ujjain|ujjain.*mahakal(eshwar)? temple|temple|23.1828|75.7683|1500|Mahakaleshwar Jyotirlinga/Mahakaleshwar Temple/Shri Mahakaleshwar Temple/Mahakaleshwar Jyotirlinga Temple
+madhya_pradesh|neelkantheswar temple|नीलकंठेश्वर.*(उदय|विदिशा|मंदिर)|temple|23.9003|78.0533|4000|Neelkantheshwar Temple/Nilkantheshwara Temple/Udayeshwar Temple/Neelkantheshwar Mandir/Udayeshvara Temple
+madhya_pradesh|ghughwa|park|23.1129|80.6144|3000|Ghughua Fossil National Park/Ghughua Fossil Park/Ghughwa Fossil Park/National Fossil Park
+madhya_pradesh|gandhi sagar wildlife|protected|24.6200|75.6500|25000|Gandhi Sagar Sanctuary/Gandhi Sagar Wildlife Sanctuary/Gandhi Sagar WLS
+madhya_pradesh|infantry museum|infantry the ultimate|museum|22.5560|75.7600|5000|Infantry Museum/Infantry Museum, Mhow
+madhya_pradesh|jam gate|monument|22.3572|75.7354|3000|Jam Gate/Jaam Gate
+madhya_pradesh|chintaman.*sehore|temple|23.2100|77.0700|5000|Chintaman Ganesh Temple/Chintaman Siddh Ganesh Temple/Shri Chintaman Ganesh Mandir/Siddh Ganesh Mandir
+madhya_pradesh|^(bagh caves|बाघ गुफाएं)|cave|22.3227|74.8062|3000|Bagh Caves/Bagh Gufa/बाघ गुफाएं
+madhya_pradesh|mala devi temple|temple|23.6589|78.1137|2000|Maladevi temple/Mala Devi Temple
+madhya_pradesh|sonagiri|temple|25.7170|78.3870|4000|Sonagiri/Sonagiri Jain Temple/Sonagiri Jain Temples/Shri Digambar Jain Siddha Kshetra Sonagiri
+madhya_pradesh|bhimbetka|bhimbekta|archaeological|22.9384|77.6133|2000|Bhimbetka Rock Shelters/Rock Shelters of Bhimbetka/Bhimbetka rock shelters/Bhimbetka Caves/Bhimbetka
+madhya_pradesh|sanjay.?dubri|national_park|23.9807|81.6367|35000|Sanjay National Park/Sanjay Dubri Tiger Reserve/Sanjay Dubri National Park
+madhya_pradesh|kachnar.*(temple|city)|कचनार|temple|23.1900|79.9030|2000|Kachnar City Shiv Temple/Kachnar Shiv Mandir/Shiv Temple Kachnar City/Kachnar City Shiva Temple
+madhya_pradesh|jahangir mahal orchha|palace|25.3506|78.6442|1500|Jahangiri Mahal/Jahangir Mahal/Citadel of Jahangir
+maharashtra|ajanta caves|cave|20.5525|75.7008|2500|Ajanta Caves
+maharashtra|gh?rishneshwar|temple|20.0249|75.1698|1500|Ghrishneshwar Mandir/Grishneshwar Temple/Ghrishneshwar Temple/Grishneshwar Jyotirlinga Temple
+maharashtra|vastu sangrahalaya|museum|18.9269|72.8327|1500|Chhatrapati Shivaji Maharaj Vastu Sangrahalaya/CSMVS/Prince of Wales Museum
+maharashtra|gandhi teerth|museum|20.9445|75.5532|2000|Gandhi Teerth
+maharashtra|raigad fort(?!.*shivrajyabhishek)|fort|18.2358|73.4466|2500|Raigad Fort/Raigad
+maharashtra|ballaleshwar|temple|18.5352|73.2239|1500|Shri Ballaleshwar Ashtavinayak Temple/Ballaleshwar Pali/Ballaleshwar Temple/Ballaleshwar Devasthan Pali Prasad
+maharashtra|kunkeshwar.*temple|temple|16.3345|73.3910|2000|Kunkeshwar Temple/Shri Kunkeshwar Temple/Kunkeshwar Shiva Temple/Kunkeshwar Mandir
+maharashtra|bhogave beach|beach|15.9544|73.5061|3000|Bhogave Beach
+maharashtra|devbagh? beach|beach|15.9850|73.4960|3500|Devbag Beach/Devbagh Beach
+maharashtra|kashid beach|beach|18.4430|72.9010|3000|Kashid Beach
+maharashtra|anjarle beach|beach|17.8480|73.0850|3000|Anjarle Beach
+maharashtra|shiroda beach|beach|15.7660|73.6680|3500|Shiroda Beach
+maharashtra|^lal mahal|palace|18.5187|73.8567|1000|Lal Mahal
+maharashtra|shinde chhatri|memorial|18.4916|73.8973|1500|Shinde Chhatri/Mahadji Shinde Chhatri
+maharashtra|babulnath|temple|18.9587|72.8087|1500|Babulnath Temple/Babulnath Mandir/Babulnath/Shri Babulnath Temple
+maharashtra|shiv mandir in ambarnath|temple|19.1986|73.1766|1500|Shiv Mandir, Ambarnath/Shiv Mandir/Ambarnath Temple/Ambreshwar Shiva Temple
+maharashtra|parali vaijanath|temple|18.8428|76.5354|1500|Shri Vaijnath Temple/Parli Vaijnath Temple/Vaijnath Jyotirlinga Temple/Shri Vaijnath Jyotirlinga Mandir
+maharashtra|tadoba (national|tiger)|national_park|20.3000|79.3600|30000|Tadoba Andhari National Park/Tadoba-Andhari Tiger Reserve/Tadoba National Park/Tadoba Andhari Tiger Reserve
+maharashtra|^film city|attraction|19.1583|72.8901|3000|Dadasaheb Phalke Film City/Film City/Dadasaheb Phalke Chitranagari
+maharashtra|sai baba mandir|temple|19.7662|74.4774|1500|Shri Sai Baba Samadhi Mandir/Sai Baba Temple/Shri Saibaba Temple/Sai Baba Mandir/Samadhi Mandir
+maharashtra|baneshwar temple|temple|18.2557|73.8740|1500|Baneshwar/Baneshwar Temple/Banesvar Mandir
+maharashtra|ganapatipule|beach|17.1467|73.2698|2500|Ganpatipule Beach/Ganpatipule/Ganapatipule Beach
+maharashtra|varadvinayak|temple|18.8105|73.3013|1500|Varadvinayak Ashtavinayak Temple/Varad vinayak temple Mahad/Varadvinayak Temple
+maharashtra|markanda mahadev|temple|19.9944|79.8663|2000|Markanda Temple Complex/Markandeshwar Temple/Markanda Mahadev Temple
+odisha|^sim(i)?lipal|national_park|21.8048|86.3798|40000|Simlipal National Park/Similipal National Park/Similipal Tiger Reserve
+odisha|^chilika|lake|19.7000|85.3200|30000|Chilika Lake/Chilika/Chilka Lake
+odisha|shanti stupa.*dhauli|stupa|20.1924|85.8394|1500|Shanti stupa/Dhauli Shanti Stupa/Shanti Stupa/Dhauli Giri
+rajasthan|^kumbhalgarh(?!.*sanctuary)|fort|25.1481|73.5828|2500|Kumbhalgarh/Kumbhalgarh Fort
+rajasthan|harsh(nath)? (mahadev|parvat)|temple|27.4998|75.1723|2500|Harsh Nath Temple/Harshnath Temple/Harshnath Mahadev Temple/Harsh Parvat
+rajasthan|patwon ki haveli|palace|26.9163|70.9148|1000|Patwon Ki Haveli/Patwa Haveli/Patwa Haveli (government museum)/Kothari's Patwa Haveli museum
+rajasthan|geparnath|waterfall|25.0596|75.7217|2500|Geparnath temple and canyon/Geparnath Waterfall/Geparnath Mahadev Temple/Geparnath
+rajasthan|^jhalana leopard|protected|26.8650|75.8350|7000|Jhalana Leopard Reserve/Jhalana Leopard Safari/Jhalana Leopard Safari Park
+rajasthan|lodurva jain|temple|26.9867|70.8046|2500|Lodurva Jain Temple/Lodrawa Jain Temple/Lodhruva Jain Temple
+rajasthan|sajjangarh monsoon|palace|24.5932|73.6395|1500|Sajjan Garh - Monsoon Palace/Monsoon Palace/Sajjangarh/Sajjangarh Palace/Sajjan Garh
+rajasthan|garh ganesh|temple|26.9454|75.8270|1500|Garh Ganesh Temple/Garh Ganesh Ji Temple
+rajasthan|tal chh?appar|protected|27.7950|74.4350|8000|Tal Chhapar Sanctuary/Tal Chappar Sanctuary/Tal Chhapar Wildlife Sanctuary
+rajasthan|karni mata temple in udaipur|temple|24.5660|73.6893|1500|Shri Manshapurna Karni Mata Temple/Karni Mata Temple
+rajasthan|chulgiri|temple|26.8909|75.8605|1500|Chulgiri Digamber Jain Temple/Chulgiri Jain Temple/Chulgiri
+rajasthan|sambhar lake|lake|26.9500|75.0132|20000|Sambhar Salt Lake/Sambhar Lake
+tamil_nadu|^pamban bridge|bridge|9.2825|79.2080|3000|Pamban Bridge/New Pamban Bridge/Annai Indira Gandhi Road Bridge
+tamil_nadu|koonthankulam|protected|8.4938|77.7608|8000|Koonthankulam Bird Sanctuary/Koonthankulam-Kadankulam WLS/Koothankulam Bird Sanctuary
+telangana|durgam ch|lake|17.4310|78.3900|2500|Durgam Cheruvu/Durgam Cheruvu Lake/Secret Lake
+telangana|^yadadri temple|temple|17.5848|78.9442|2500|Yadagirigutta Temple/Yadagiri Gutta/Sri Lakshmi Narasimha Swamy Temple/Yadadri Temple/Yadadri Lakshmi Narasimha Swamy Temple
+telangana|srisailam dam|dam|16.0867|78.8972|4000|Srisailam Dam
+tripura|buddhist stupa of boxana|stupa|23.6116|91.1670|4000|Boxanagar Buddhist Stupa/Boxanagar Stupa/Buddhist Stupa
+tripura|unakoti|archaeological|24.3166|92.0666|2500|Unakoti/Unakoti Heritage Site
+uttar_pradesh|taj mahal(?!.*(museum|mahotsav))|monument|27.1750|78.0421|1500|Taj Mahal
+uttar_pradesh|buland|monument|27.0943|77.6628|1500|Buland Darwaza/Fatehpur Sikri
+uttar_pradesh|गोरखनाथ मंदिर|temple|26.7740|83.3577|1500|Gorakhnath Temple/Gorakhnath Math/Gorakhnath Mandir/गोरखनाथ मंदिर
+uttar_pradesh|^📍?panki temple|temple|26.4691|80.2379|1500|Panki Panchmukhi Hanuman Mandir/Panki Hanuman Mandir/Panki Temple
+uttar_pradesh|surabhi kund|lake|27.4671|77.4361|1500|Surabhi Kunda/Surabhi Kund
+uttar_pradesh|gorakhpur railway museum|museum|26.7560|83.3850|4000|Railway Museum/Rail Museum/Gorakhpur Railway Museum
+uttarakhand|valley of flowers|valley|30.7280|79.6050|9000|Valley of Flowers National Park/Valley of Flowers
+uttarakhand|tu(n)?gh?nath temple|temple|30.4889|79.2172|2000|Tungnath/Tungnath Temple/Tungnath Mandir/Panch Kedar third stop
+uttarakhand|birthi falls|waterfall|30.0400|80.1600|4000|Birthi Falls/Birthi Waterfall/Birthi Fall
+uttarakhand|har ki dun|valley|31.1506|78.4282|7000|Har Ki Dun/Har Ki Dun Valley/Har Ki Doon
+uttarakhand|^om parvat|peak|30.1969|81.0327|5000|Om Parvat
+uttarakhand|dobra chanti|bridge|30.4200|78.4200|8000|Dobra Chanti Bridge/Dobra-Chanti Bridge/Dobra Chanti Suspension Bridge
+uttarakhand|tehri lake(?!.*cabinet)|lake|30.4200|78.4600|15000|Tehri Lake/Tehri Dam Lake
+uttarakhand|^darma valley|valley|30.2000|80.5000|25000|Darma Valley
+west_bengal|samten choling|monastery|27.0117|88.2506|1500|Dunggon Samten Choling monastery/Ghoom Monastery/Samten Choling Monastery/Ghum Monastery
+west_bengal|jagannath dham|temple|21.6242|87.5104|2500|Jagannath Temple, Digha/Jagannath Temple/Digha Jagannath Temple/Jagannath Dham
+west_bengal|maithon dam|dam|23.7860|86.8120|5000|Maithon Dam
+west_bengal|^(experience )?ayodhya hills|hill|23.2000|86.1200|12000|Ayodhya Hills/Ajodhya Hills/Ayodhya Pahar/Ajodhya Pahar
+haryana|tikkar taal|lake|30.6950|77.1150|6000|Tikkar Taal/Tikkar Tal
+haryana|morni hills|hill|30.6667|77.0833|12000|Morni Hill Tract/Morni Hills/Morni
+haryana|anubhav kendra|अनुभव केंद्र|museum|29.9620|76.7714|2500|Jyotisar Anubhav Kendra/Mahabharat Anubhav Kendra/Jyotisar
+chhattisgarh|kuleshwar mahadev|temple|20.9621|81.8712|2000|Kuleshwar Temple/Kuleshwar Mahadev Temple/Kuleshwar Mahadev Mandir
+delhi|qut[ua]b minar|monument|28.5244|77.1855|1500|Qutb Minar/Qutub Minar/Qutab Minar/Qutub Minar Complex
+bihar|^bapu tower|museum|25.5922|85.1139|1500|Bapu Tower

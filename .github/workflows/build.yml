@@ -118,6 +118,15 @@ jobs:
           test -s /tmp/places/v1/index.json
           rm -rf /tmp/places/.git && cp -r /tmp/places _site/places
 
+      # Videos of places from the official tourism channels, made once a week by videos.yml.
+      - name: Add the videos of places
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          rm -rf /tmp/videos
+          git clone --quiet --depth 1 --branch videos-data "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/videos
+          rm -rf /tmp/videos/.git && mkdir -p _site/videos && cp -r /tmp/videos _site/videos/v1
+
       # What people who use the app agree on about places ("Is this place here?"). See answers/judge.mjs.
       - name: Add what people say about places
         continue-on-error: true
