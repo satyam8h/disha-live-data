@@ -1,5 +1,5 @@
 {
-  "about": "Official live streams, added by hand. Each one needs: the channel that owns it, an official page that shows or links the same stream (the evidence), and the place's position. For a temple that is the temple's own page; for a city or nature camera, the channel of the camera's owner or of the broadcaster that runs it. A stream is shown in YouTube's own player and is never copied. `match` is for a channel with several streams, or whose streams start again under a new address: finder/refresh.mjs puts the address of the stream whose title has all those words in `video`.",
+  "about": "Official live streams, added by hand. Each one needs: the channel that owns it, an official page that shows or links the same stream (the evidence), and the place's position. For a temple that is the temple's own page; for a city or nature camera, the channel of the camera's owner or of the broadcaster that runs it. A stream is shown in YouTube's own player and is never copied. `match` is for a channel with several streams, or whose streams start again under a new address: finder/refresh.mjs puts the address of the stream whose title has all those words in `video`. `pick` puts a place among the first ones of the app's Live around the world list (1 is the first).",
   "streams": [
     {
       "id": "yt:kashi-vishwanath",
@@ -455,7 +455,8 @@
       ],
       "official": "https://www.youtube.com/@earthcam",
       "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Times Square North\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "America/New_York"
+      "tz": "America/New_York",
+      "pick": 2
     },
     {
       "id": "yt:brooklyn-bridge",
@@ -493,7 +494,8 @@
       ],
       "official": "https://www.youtube.com/@earthcam",
       "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Statue of Liberty\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "America/New_York"
+      "tz": "America/New_York",
+      "pick": 6
     },
     {
       "id": "yt:911-memorial",
@@ -767,7 +769,8 @@
       ],
       "official": "https://www.youtube.com/@earthcam",
       "evidence": "Live on the camera owner's or broadcaster's own channel, EarthCam, under the title \"EarthCam Live:  Abbey Road Crossing (London, England)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Europe/London"
+      "tz": "Europe/London",
+      "pick": 11
     },
     {
       "id": "yt:paris-eiffel",
@@ -823,7 +826,8 @@
       ],
       "official": "https://www.youtube.com/@iloveyouvenice",
       "evidence": "Live on the camera owner's or broadcaster's own channel, I Love You Venice, under the title \"🔴 4k Venice Italy Live Cam - Rialto Bridge Live Streaming from Palazzo Bembo - Live Webcam - ライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Europe/Rome"
+      "tz": "Europe/Rome",
+      "pick": 4
     },
     {
       "id": "yt:venice-san-marco",
@@ -1007,7 +1011,8 @@
       ],
       "official": "https://www.youtube.com/@SaudiQuranTv",
       "evidence": "Live on the camera owner's or broadcaster's own channel, قناة القران الكريم, under the title \"بث مباشر || قناة القرآن الكريم Makkah Live\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Asia/Riyadh"
+      "tz": "Asia/Riyadh",
+      "pick": 3
     },
     {
       "id": "yt:western-wall",
@@ -1043,7 +1048,8 @@
       ],
       "official": "https://www.youtube.com/@webcamsydney",
       "evidence": "Live on the camera owner's or broadcaster's own channel, WebcamSydney, under the title \"WebcamSydney 1 Live Stream of Harbour 24/7 (~4K)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Australia/Sydney"
+      "tz": "Australia/Sydney",
+      "pick": 7
     },
     {
       "id": "yt:hong-kong-peak",
@@ -1062,7 +1068,8 @@
       ],
       "official": "https://www.youtube.com/@hk360vr",
       "evidence": "Live on the camera owner's or broadcaster's own channel, HK360VR, under the title \"🔴【LIVE】 Hong Kong's ONLY 24/7 LIVE camera from The Peak with Relaxing Music BGM 24/7 實景直播 抒情背景音樂🎧\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Asia/Hong_Kong"
+      "tz": "Asia/Hong_Kong",
+      "pick": 10
     },
     {
       "id": "yt:singapore",
@@ -1156,7 +1163,8 @@
       ],
       "official": "https://www.youtube.com/@FNNnewsCH",
       "evidence": "Live on the camera owner's or broadcaster's own channel, FNNプライムオンライン, under the title \"【ライブ】いまの渋谷・スクランブル交差点　ライブカメラ　Shibuya Scramble Crossing - Tokyo, Japan　 Live Cam\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Asia/Tokyo"
+      "tz": "Asia/Tokyo",
+      "pick": 1
     },
     {
       "id": "yt:shibuya-center-gai",
@@ -1192,7 +1200,8 @@
       ],
       "official": "https://www.youtube.com/@TOKYOTOWER333",
       "evidence": "Live on the camera owner's or broadcaster's own channel, 東京タワー公式チャンネル, under the title \"現在の東京タワーライブカメラ\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Asia/Tokyo"
+      "tz": "Asia/Tokyo",
+      "pick": 5
     },
     {
       "id": "yt:tokyo-station",
@@ -1447,7 +1456,8 @@
       ],
       "official": "https://www.youtube.com/@mbsnews",
       "evidence": "Live on the camera owner's or broadcaster's own channel, MBS NEWS, under the title \"【LIVE】グリコ看板の「ランナーはどこへ？」　大阪・道頓堀ライブカメラ　Osaka Dotonbori #道頓堀 #天気 【生配信】\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Asia/Tokyo"
+      "tz": "Asia/Tokyo",
+      "pick": 12
     },
     {
       "id": "yt:kobe-port-tower",
@@ -1483,7 +1493,8 @@
       ],
       "official": "https://www.youtube.com/@KawaguchikoTV",
       "evidence": "Live on the camera owner's or broadcaster's own channel, 【KTV】ケーブルテレビ河口湖, under the title \"【LIVE】河口湖大石公園からの「富士山ライブカメラ」 \"mount fuji live camera\" from Lake Kawaguchiko Oishi Park  (Japan)\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Asia/Tokyo"
+      "tz": "Asia/Tokyo",
+      "pick": 9
     },
     {
       "id": "yt:fuji-oshino",
@@ -1830,7 +1841,8 @@
       ],
       "official": "https://www.youtube.com/@NamibiaCam",
       "evidence": "Live on the camera owner's or broadcaster's own channel, NamibiaCam, under the title \"Namibia: Live stream in the Namib Desert\", and that channel lets other sites embed it (watched playing on 2 Jan 2027).",
-      "tz": "Africa/Windhoek"
+      "tz": "Africa/Windhoek",
+      "pick": 8
     }
   ]
 }
