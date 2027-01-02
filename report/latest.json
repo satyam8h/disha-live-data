@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T01:08:28.443Z",
-  "build": "202701020108",
+  "generated": "2027-01-02T07:12:38.766Z",
+  "build": "202701020712",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,29 +15,29 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 7728,
-    "entries": 7455,
-    "duplicatesRemoved": 3,
-    "uniqueCameras": 7452,
-    "views": 8886,
+    "providerRows": 13066,
+    "entries": 12536,
+    "duplicatesRemoved": 4,
+    "uniqueCameras": 12532,
+    "views": 14254,
     "byKind": {
-      "photo": 4381,
+      "photo": 8262,
       "clip": 823,
-      "live": 2227,
+      "live": 3426,
       "page": 21
     },
     "verified": {
-      "live": 951,
-      "liveAlsoPlayableWithHlsJs": 947,
-      "liveWithWorkingPhoto": 947,
+      "live": 1410,
+      "liveAlsoPlayableWithHlsJs": 1406,
+      "liveWithWorkingPhoto": 1152,
       "clip": 823,
-      "photo": 5376
+      "photo": 6133
     },
     "externalOnly": 21,
-    "stale": 3,
-    "failing": 2,
-    "untested": 276,
-    "providerOff": 273,
+    "stale": 89,
+    "failing": 19,
+    "untested": 4037,
+    "providerOff": 488,
     "invalid": 0,
     "countries": [
       "AU",
@@ -46,12 +46,13 @@
       "GB",
       "HK",
       "IN",
+      "TW",
       "US"
     ],
     "india": 47
   },
   "checks": {
-    "thisBuild": 1500,
+    "thisBuild": 2969,
     "fullCheck": false,
     "perSourceBudget": 250
   },
@@ -60,18 +61,18 @@
       "id": "fintraffic",
       "name": "Fintraffic road weather cameras",
       "status": "ok",
-      "rows": 808,
-      "published": 808,
+      "rows": 807,
+      "published": 807,
       "skipped": 0,
       "invalid": 0,
-      "ms": 662,
-      "entries": 808,
-      "views": 2263,
+      "ms": 711,
+      "entries": 807,
+      "views": 2262,
       "kinds": {
-        "photo": 808
+        "photo": 807
       },
       "classes": {
-        "photo": 806,
+        "photo": 805,
         "stale": 2
       },
       "licence": "CC BY 4.0",
@@ -85,7 +86,7 @@
       "published": 823,
       "skipped": 66,
       "invalid": 0,
-      "ms": 431,
+      "ms": 248,
       "entries": 823,
       "views": 823,
       "kinds": {
@@ -105,7 +106,7 @@
       "published": 3456,
       "skipped": 185,
       "invalid": 0,
-      "ms": 7327,
+      "ms": 10106,
       "entries": 3456,
       "views": 3456,
       "kinds": {
@@ -113,8 +114,8 @@
         "live": 2201
       },
       "classes": {
-        "photo": 2504,
-        "live": 947,
+        "photo": 2487,
+        "live": 964,
         "failing": 2,
         "untested": 2,
         "stale": 1
@@ -130,7 +131,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 113,
+      "ms": 164,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -150,7 +151,7 @@
       "published": 1051,
       "skipped": 21,
       "invalid": 0,
-      "ms": 169,
+      "ms": 766,
       "entries": 1051,
       "views": 1051,
       "kinds": {
@@ -170,7 +171,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 533,
+      "ms": 120,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -181,6 +182,139 @@
       },
       "licence": "Creative Commons Attribution",
       "credit": "Source: Transport for NSW, Creative Commons Attribution"
+    },
+    {
+      "id": "iowa",
+      "name": "Iowa DOT traffic cameras",
+      "status": "ok",
+      "rows": 837,
+      "published": 795,
+      "skipped": 42,
+      "invalid": 0,
+      "ms": 227,
+      "entries": 795,
+      "views": 1083,
+      "kinds": {
+        "live": 675,
+        "photo": 120
+      },
+      "classes": {
+        "untested": 545,
+        "photo": 42,
+        "failing": 14,
+        "live": 194
+      },
+      "licence": "CC BY 4.0",
+      "credit": "Camera: Iowa Department of Transportation, CC BY 4.0"
+    },
+    {
+      "id": "maryland",
+      "name": "Maryland CHART traffic cameras",
+      "status": "ok",
+      "rows": 554,
+      "published": 524,
+      "skipped": 30,
+      "invalid": 0,
+      "ms": 73,
+      "entries": 524,
+      "views": 524,
+      "kinds": {
+        "live": 524
+      },
+      "classes": {
+        "live": 248,
+        "untested": 274,
+        "failing": 2
+      },
+      "licence": "Maryland open data: free to distribute, with acknowledgement of the State of Maryland",
+      "credit": "Camera: State of Maryland, MDOT State Highway Administration (CHART)"
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan provincial highway cameras",
+      "status": "ok",
+      "rows": 2382,
+      "published": 2381,
+      "skipped": 0,
+      "invalid": 0,
+      "ms": 1937,
+      "entries": 2381,
+      "views": 2381,
+      "kinds": {
+        "photo": 2381
+      },
+      "classes": {
+        "untested": 2143,
+        "photo": 238
+      },
+      "licence": "Open Government Data License, version 1.0 (Taiwan)",
+      "credit": "Source: Highway Bureau, MOTC, Taiwan, under the Open Government Data License, version 1.0"
+    },
+    {
+      "id": "austin",
+      "name": "Austin traffic cameras",
+      "status": "ok",
+      "rows": 1011,
+      "published": 826,
+      "skipped": 185,
+      "invalid": 0,
+      "ms": 1021,
+      "entries": 826,
+      "views": 826,
+      "kinds": {
+        "photo": 826
+      },
+      "classes": {
+        "photo": 166,
+        "stale": 84,
+        "untested": 576
+      },
+      "licence": "Public domain",
+      "credit": "Camera: City of Austin, Texas (data.austintexas.gov)"
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto traffic cameras",
+      "status": "ok",
+      "rows": 336,
+      "published": 336,
+      "skipped": 0,
+      "invalid": 0,
+      "ms": 188,
+      "entries": 336,
+      "views": 336,
+      "kinds": {
+        "photo": 336
+      },
+      "classes": {
+        "photo": 112,
+        "untested": 223,
+        "stale": 1
+      },
+      "licence": "Open Government Licence – Toronto",
+      "credit": "Contains information licensed under the Open Government Licence – Toronto"
+    },
+    {
+      "id": "calgary",
+      "name": "Calgary traffic cameras",
+      "status": "ok",
+      "rows": 219,
+      "published": 219,
+      "skipped": 0,
+      "invalid": 0,
+      "ms": 496,
+      "entries": 219,
+      "views": 219,
+      "kinds": {
+        "photo": 219
+      },
+      "classes": {
+        "photo": 217,
+        "stale": 1,
+        "failing": 1
+      },
+      "licence": "Open Government Licence – City of Calgary",
+      "credit": "Contains information licensed under the Open Government Licence – City of Calgary"
     },
     {
       "id": "on511",
@@ -207,7 +341,7 @@
       "published": 26,
       "skipped": 0,
       "invalid": 0,
-      "ms": 87,
+      "ms": 94,
       "entries": 26,
       "views": 26,
       "kinds": {
@@ -279,6 +413,18 @@
       "why": "Its terms ask each publisher to register, and limit commercial use."
     },
     {
+      "name": "Delaware (DelDOT) and Alabama (ALGO Traffic) cameras",
+      "why": "Their video plays, but neither says that other apps may use it."
+    },
+    {
+      "name": "Virginia, Pennsylvania and National Highways (England) cameras",
+      "why": "Each asks for a signed agreement or a licence first."
+    },
+    {
+      "name": "Spain (DGT) cameras",
+      "why": "Published as free of charge, but the conditions of use are left blank. Waiting for a clear answer."
+    },
+    {
       "name": "Commercial webcam sites without an API",
       "why": "No permission to embed or list them."
     }
@@ -299,6 +445,11 @@
       {
         "id": "ca:d11-c086i15westbernardodrivepomerdo",
         "of": "ca:d11-c085nb15justnorthofranchobernardoroad",
+        "why": "same feed"
+      },
+      {
+        "id": "tw:CCTV-28-0760-033-002",
+        "of": "tw:CCTV-28-0760-023-001",
         "why": "same feed"
       }
     ],
