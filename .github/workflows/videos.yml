@@ -1,0 +1,27 @@
+name: Videos of places
+
+on:
+  push:
+    branches: [videos]
+    paths: ['videos/fetch.mjs', 'videos/channels.json']
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: node videos/fetch.mjs list.json
+      - name: Keep the list for a look, on a branch of its own that is thrown away later
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan videos-list && git rm -rfq --cached . && git add -f list.json && git commit -qm "List" && git push -qf origin videos-list
