@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T07:12:38.766Z",
-  "build": "202701020712",
+  "generated": "2027-01-02T07:44:43.188Z",
+  "build": "202701020744",
   "definitions": {
     "entries": "Rows read from the providers that passed the checks on position, name and https media.",
     "uniqueCameras": "Entries left after removing the same camera listed twice (same id, same feed address, or same place and name in two sources). These are what the app shows.",
@@ -15,39 +15,58 @@
     "providerOff": "Cameras the provider itself marks as off, removed or out of service; left out of the app."
   },
   "totals": {
-    "providerRows": 13066,
-    "entries": 12536,
+    "providerRows": 13143,
+    "entries": 12613,
     "duplicatesRemoved": 4,
-    "uniqueCameras": 12532,
-    "views": 14254,
+    "uniqueCameras": 12609,
+    "views": 14331,
     "byKind": {
       "photo": 8262,
       "clip": 823,
-      "live": 3426,
+      "live": 3503,
       "page": 21
     },
     "verified": {
-      "live": 1410,
-      "liveAlsoPlayableWithHlsJs": 1406,
-      "liveWithWorkingPhoto": 1152,
+      "live": 1928,
+      "liveAlsoPlayableWithHlsJs": 1847,
+      "liveWithWorkingPhoto": 1341,
       "clip": 823,
-      "photo": 6133
+      "photo": 6698
     },
     "externalOnly": 21,
-    "stale": 89,
-    "failing": 19,
-    "untested": 4037,
+    "stale": 190,
+    "failing": 38,
+    "untested": 2911,
     "providerOff": 488,
     "invalid": 0,
     "countries": [
       "AU",
       "CA",
+      "CH",
+      "CW",
       "FI",
+      "FR",
       "GB",
       "HK",
+      "ID",
       "IN",
+      "IS",
+      "IT",
+      "JP",
+      "KE",
+      "KR",
+      "MX",
+      "NA",
+      "NL",
+      "PT",
+      "SA",
+      "SE",
+      "SG",
+      "SX",
+      "TH",
       "TW",
-      "US"
+      "US",
+      "ZA"
     ],
     "india": 47
   },
@@ -65,7 +84,7 @@
       "published": 807,
       "skipped": 0,
       "invalid": 0,
-      "ms": 711,
+      "ms": 490,
       "entries": 807,
       "views": 2262,
       "kinds": {
@@ -86,7 +105,7 @@
       "published": 823,
       "skipped": 66,
       "invalid": 0,
-      "ms": 248,
+      "ms": 284,
       "entries": 823,
       "views": 823,
       "kinds": {
@@ -106,7 +125,7 @@
       "published": 3456,
       "skipped": 185,
       "invalid": 0,
-      "ms": 10106,
+      "ms": 8837,
       "entries": 3456,
       "views": 3456,
       "kinds": {
@@ -114,11 +133,11 @@
         "live": 2201
       },
       "classes": {
-        "photo": 2487,
-        "live": 964,
-        "failing": 2,
+        "photo": 2483,
+        "live": 969,
         "untested": 2,
-        "stale": 1
+        "stale": 1,
+        "failing": 1
       },
       "licence": "Public data published by Caltrans for third-party use",
       "credit": "Camera: Caltrans (California Department of Transportation)"
@@ -131,7 +150,7 @@
       "published": 1015,
       "skipped": 0,
       "invalid": 0,
-      "ms": 164,
+      "ms": 211,
       "entries": 1015,
       "views": 1015,
       "kinds": {
@@ -151,7 +170,7 @@
       "published": 1051,
       "skipped": 21,
       "invalid": 0,
-      "ms": 766,
+      "ms": 780,
       "entries": 1051,
       "views": 1051,
       "kinds": {
@@ -171,7 +190,7 @@
       "published": 252,
       "skipped": 1,
       "invalid": 0,
-      "ms": 120,
+      "ms": 52,
       "entries": 252,
       "views": 252,
       "kinds": {
@@ -191,7 +210,7 @@
       "published": 795,
       "skipped": 42,
       "invalid": 0,
-      "ms": 227,
+      "ms": 116,
       "entries": 795,
       "views": 1083,
       "kinds": {
@@ -199,10 +218,11 @@
         "photo": 120
       },
       "classes": {
-        "untested": 545,
-        "photo": 42,
-        "failing": 14,
-        "live": 194
+        "live": 386,
+        "photo": 82,
+        "untested": 295,
+        "failing": 29,
+        "stale": 3
       },
       "licence": "CC BY 4.0",
       "credit": "Camera: Iowa Department of Transportation, CC BY 4.0"
@@ -215,16 +235,16 @@
       "published": 524,
       "skipped": 30,
       "invalid": 0,
-      "ms": 73,
+      "ms": 53,
       "entries": 524,
       "views": 524,
       "kinds": {
         "live": 524
       },
       "classes": {
-        "live": 248,
-        "untested": 274,
-        "failing": 2
+        "live": 492,
+        "untested": 24,
+        "failing": 8
       },
       "licence": "Maryland open data: free to distribute, with acknowledgement of the State of Maryland",
       "credit": "Camera: State of Maryland, MDOT State Highway Administration (CHART)"
@@ -237,15 +257,15 @@
       "published": 2381,
       "skipped": 0,
       "invalid": 0,
-      "ms": 1937,
+      "ms": 1508,
       "entries": 2381,
       "views": 2381,
       "kinds": {
         "photo": 2381
       },
       "classes": {
-        "untested": 2143,
-        "photo": 238
+        "photo": 481,
+        "untested": 1900
       },
       "licence": "Open Government Data License, version 1.0 (Taiwan)",
       "credit": "Source: Highway Bureau, MOTC, Taiwan, under the Open Government Data License, version 1.0"
@@ -258,16 +278,16 @@
       "published": 826,
       "skipped": 185,
       "invalid": 0,
-      "ms": 1021,
+      "ms": 464,
       "entries": 826,
       "views": 826,
       "kinds": {
         "photo": 826
       },
       "classes": {
-        "photo": 166,
-        "stale": 84,
-        "untested": 576
+        "photo": 318,
+        "stale": 182,
+        "untested": 326
       },
       "licence": "Public domain",
       "credit": "Camera: City of Austin, Texas (data.austintexas.gov)"
@@ -280,15 +300,15 @@
       "published": 336,
       "skipped": 0,
       "invalid": 0,
-      "ms": 188,
+      "ms": 224,
       "entries": 336,
       "views": 336,
       "kinds": {
         "photo": 336
       },
       "classes": {
-        "photo": 112,
-        "untested": 223,
+        "photo": 245,
+        "untested": 90,
         "stale": 1
       },
       "licence": "Open Government Licence – Toronto",
@@ -302,16 +322,15 @@
       "published": 219,
       "skipped": 0,
       "invalid": 0,
-      "ms": 496,
+      "ms": 222,
       "entries": 219,
       "views": 219,
       "kinds": {
         "photo": 219
       },
       "classes": {
-        "photo": 217,
-        "stale": 1,
-        "failing": 1
+        "photo": 218,
+        "stale": 1
       },
       "licence": "Open Government Licence – City of Calgary",
       "credit": "Contains information licensed under the Open Government Licence – City of Calgary"
@@ -337,19 +356,19 @@
       "id": "youtube",
       "name": "Official live streams on YouTube",
       "status": "ok",
-      "rows": 26,
-      "published": 26,
+      "rows": 103,
+      "published": 103,
       "skipped": 0,
       "invalid": 0,
-      "ms": 94,
-      "entries": 26,
-      "views": 26,
+      "ms": 235,
+      "entries": 103,
+      "views": 103,
       "kinds": {
-        "live": 26
+        "live": 103
       },
       "classes": {
         "untested": 22,
-        "live": 4
+        "live": 81
       },
       "licence": "Shown in YouTube’s own player under YouTube’s terms",
       "credit": "Stream shown with YouTube’s player; it belongs to its channel"
@@ -362,7 +381,7 @@
       "published": 21,
       "skipped": 0,
       "invalid": 0,
-      "ms": 0,
+      "ms": 1,
       "entries": 21,
       "views": 0,
       "kinds": {
